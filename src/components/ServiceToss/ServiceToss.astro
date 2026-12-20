@@ -1,0 +1,71 @@
+---
+import Artist from './Artist.astro';
+import './toss.css';
+// Edit the four labels, descriptions and destinations here. Match service to your form option.
+const services = [
+ {type:'web', title:'Websites', text:'From a single landing page to a full online store.', href:'#solutions', action:'Compare websites', service:''},
+ {type:'ai', title:'AI agents', text:'Answer questions and book appointments, even after hours.', href:'#contact', action:'Plan my agent', service:'AI Agent Development'},
+ {type:'banner', title:'Banners', text:'Launch a sale with custom posters and social graphics.', href:'#contact', action:'Design my banner', service:'Banner Design'},
+ {type:'logo', title:'Logos', text:'A distinctive mark for your storefront, packaging and screens.', href:'#contact', action:'Create my logo', service:'Logo Design'}
+];
+---
+<section id="services" class="toss" aria-labelledby="toss-title">
+  <div class="toss-inner">
+    <header class="toss-top">
+      <h2 id="toss-title">Our <span>services.</span></h2>
+      <button hidden class="toss-replay" type="button" aria-label="Replay service toss">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v7h7M4 10a8.5 8.5 0 1 1 2 8"/></svg> Replay
+      </button>
+    </header>
+    <div class="toss-stage">
+      <div class="toss-artist" aria-hidden="true"><Artist /></div>
+      {services.map(({type,title,text,href,service,action},i)=>(
+        <div class:list={['toss-slot', 'toss-'+type]}>
+          <a class="toss-link" href={href} data-select-service={service || undefined}>
+            <span class="toss-drawing" aria-hidden="true">
+              {type==='web' && <svg viewBox="0 0 116 112">
+                <g transform="rotate(-12 54 56)"><rect x="7" y="19" width="93" height="74" rx="11" fill="#372c76" stroke="#a89bfa"/>
+                <rect x="14" y="12" width="94" height="73" rx="11" fill="#dad8ff" stroke="white"/>
+                <path d="M15 32h92" stroke="#6452ab"/><path d="M24 22h.1M32 22h.1M40 22h.1" stroke="#6b54ce" stroke-width="4"/>
+                <rect x="21" y="39" width="80" height="39" rx="6" fill="#6452d9"/>
+                <path d="M45 48 33 58l12 10m28 -20 12 10 -12 10m-10 -22 -8 24" stroke="white" stroke-width="4"/></g>
+                <path class="toss-detail" d="M71 67 80 103 88 93 97 103 103 97 94 87 108 84Z" fill="#f9f7ff" stroke="#19143f" stroke-width="3"/>
+              </svg>}
+              {type==='ai' && <svg viewBox="0 0 116 112">
+                <path d="M12 60c0-25 14-39 38-39h17q37 0 37 34v5q0 29-34 29H52L27 103l3-17Q12 81 12 60Z" fill="#8575ff" stroke="#d8deff" stroke-width="2"/>
+                <rect x="22" y="35" width="72" height="42" rx="21" fill="#17154c" stroke="#aeb1ff" stroke-width="2"/>
+                <g class="toss-detail" stroke="#a0ffff" stroke-width="5"><path d="M37 54v5m10-13v20m11-25v29m11-21v14m10-10v7"/></g>
+                <path d="M90 2Q92 20 106 22Q92 23 90 41Q87 23 74 22Q88 20 90 2" fill="white"/>
+              </svg>}
+              {type==='banner' && <svg viewBox="0 0 116 112">
+                <g transform="rotate(13 62 56)"><rect x="30" y="13" width="70" height="85" rx="5" fill="#7661f0" stroke="#beb4ff"/><path d="M89 22V86" stroke="white" stroke-width="4"/></g>
+                <g class="toss-detail"><g transform="rotate(-10 52 55)"><rect x="12" y="9" width="69" height="90" rx="5" fill="#ffccb3" stroke="#fff4df"/>
+                <path d="M20 21H61M20 29H48" stroke="#342063" stroke-width="5"/>
+                <path d="M46 35 50 51 67 41 60 58 77 63 59 68 66 85 50 75 46 93 41 75 24 85 32 68 15 63 32 58 24 41 41 51Z" fill="#6a3bd5"/>
+                <circle cx="46" cy="63" r="9" fill="#ffdcc4"/></g></g>
+              </svg>}
+              {type==='logo' && <svg viewBox="0 0 116 112">
+                <g stroke="#e5d6ff" stroke-width="1.6"><circle cx="58" cy="56" r="44" stroke-dasharray="3 4"/>
+                <path d="M11 80Q32 9 100 30M9 43l43-39M64 108l45-39"/>
+                <g fill="#f3eaff"><rect x="7" y="76" width="7" height="7"/><rect x="97" y="26" width="7" height="7"/></g></g>
+                <g transform="translate(58 56)"><g class="toss-detail">
+                  {[0,60,120,180,240,300].map((n,i)=><path transform={'rotate('+n+')'} d="M0 -6Q-22 -8 -14 -37Q15 -35 0 -6" fill={i%2?'#a484ff':'#f0e4ff'}/>)}
+                </g></g></svg>}
+            </span>
+            <div class="toss-copy">
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span class="toss-action">{action} <b aria-hidden="true">↗</b></span>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+    <a href="#contact" class="toss-invite">Need a combination? <strong>Get a custom quote ↗</strong></a>
+  </div>
+</section>
+<script>
+  import { setupToss } from './toss.js';
+  setupToss();
+  document.addEventListener('astro:page-load', setupToss);
+</script>

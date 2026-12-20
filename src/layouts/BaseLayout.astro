@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import '../styles/responsive.css';
+
+import SEO from '../components/layout/SEO.astro';
+import Navbar from '../components/navigation/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import CustomCursor from '../components/ui/CustomCursor.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  hideNav?: boolean;
+}
+
+const { title, description, noindex, hideNav = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEO title={title} description={description} noindex={noindex} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="ambient-mesh" aria-hidden="true"></div>
+    <div class="grain-layer" aria-hidden="true"></div>
+    <CustomCursor />
+    {!hideNav && <Navbar />}
+
+    <main id="main-content" style="position:relative; z-index:5;">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import { initMotionEngine } from '../scripts/motion';
+      initMotionEngine();
+      document.addEventListener('astro:after-swap', initMotionEngine);
+    </script>
+  </body>
+</html>

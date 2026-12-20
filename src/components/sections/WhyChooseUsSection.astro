@@ -1,0 +1,133 @@
+---
+import { whyChooseBenefits } from '../../data/services';
+---
+
+<section id="why-us" class="why-sec section-pad">
+  <div class="shell why-inner">
+    <div class="why-sticky" data-reveal="left">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Why Choose Us</span>
+      </div>
+      <h2 class="section-title">
+        Good Design Gets Attention.<br />
+        <span class="gradient-text">Great Experiences Build Business.</span>
+      </h2>
+      <p class="section-sub">
+        Thoughtful craft, clear communication, and modern engineering focused on
+        real outcomes for your brand.
+      </p>
+
+      <svg viewBox="0 0 260 64" fill="none" class="why-graphic" aria-hidden="true">
+        <path d="M2 52C52 52 72 14 128 24C178 33 206 8 258 10" stroke="url(#wcg)" stroke-width="2.5" stroke-linecap="round" class="scroll-scale-line" />
+        <circle cx="128" cy="24" r="5" fill="#8257FF" />
+        <circle cx="258" cy="10" r="5" fill="#BAA5FF" />
+        <defs>
+          <linearGradient id="wcg" x1="2" y1="52" x2="258" y2="10" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4169FF" />
+            <stop offset="0.5" stop-color="#8257FF" />
+            <stop offset="1" stop-color="#BAA5FF" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="benefits-grid" data-stagger-group>
+      {whyChooseBenefits.map((benefit) => (
+        <article class="benefit-card glass-card spotlight-surface" data-stagger-item>
+          <span class="benefit-idx">{benefit.index}</span>
+          <h3 class="benefit-title">{benefit.title}</h3>
+          <p class="benefit-detail">{benefit.detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.8rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 980px) {
+    .why-inner {
+      grid-template-columns: 0.88fr 1.12fr;
+    }
+
+    .why-sticky {
+      position: sticky;
+      top: calc(var(--nav-height) + 2rem);
+    }
+  }
+
+  .why-sticky {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.1rem, 1.45rem + 2.6vw, 3.7rem);
+    line-height: 1.02;
+    letter-spacing: -0.036em;
+  }
+
+  .section-sub {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 38ch;
+  }
+
+  .why-graphic {
+    width: 260px;
+    height: auto;
+    margin-top: 0.5rem;
+    opacity: 0.9;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 620px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .benefit-card {
+    padding: 1.45rem 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform 260ms var(--ease-out-expo);
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .benefit-idx {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-highlight);
+  }
+
+  .benefit-title {
+    font-size: 1.14rem;
+    letter-spacing: -0.02em;
+  }
+
+  .benefit-detail {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.58;
+  }
+</style>

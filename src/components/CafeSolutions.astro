@@ -1,0 +1,109 @@
+---
+// Compare the same business with a menu site and an ordering site.
+// Change the starting prices here. Keep "service" matched to the quote form.
+const offers = [
+  { type: 'Static', service: 'Static Website', example: 'Show your menu', price: '₹5,000', accent: 'peach' },
+  { type: 'Dynamic', service: 'Dynamic Website', example: 'Take orders online', price: '₹10,000+', accent: 'mint' }
+];
+---
+<section class="cafe-solutions" id="solutions" aria-labelledby="cafe-title">
+  <div class="cafe-width">
+    <div class="cafe-stage">
+      <h2 id="cafe-title">Choose the right website<br />for <span>your business.</span></h2>
+      <div class="cafe-scene" aria-hidden="true">
+        <img src="/cafe/street-1774.webp" width="1774" height="887"
+          srcset="/cafe/street-960.webp 960w, /cafe/street-1774.webp 1774w"
+          sizes="(max-width: 580px) 135vw, (max-width: 790px) 780px, (max-width: 1230px) 90vw, 1100px"
+          alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="cafe-options">
+        {offers.map(({type, service, example, price, accent}) => (
+          <div class:list={['cafe-choice',accent]}>
+            <h3>{type} <span>Website</span></h3>
+            <p>{example}</p>
+            <a class="cafe-price" href="#contact" data-select-service={service}
+              aria-label={'From '+price+' — request a '+service.toLowerCase()+' quote'}>
+              <span>From {price}</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  /* Same local font URL as the hero. All changes stay in this component. */
+  @font-face{font-family:CafeDisplay;src:url('/midnight/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  .cafe-solutions,.cafe-solutions *{box-sizing:border-box}
+  #solutions.cafe-solutions{
+    color:#faf9ff;background:linear-gradient(180deg,#080615,#080519 56%,#060415);
+    padding:clamp(18px,3vw,44px) 0;scroll-margin-top:36px;
+    font-family:CafeDisplay,system-ui,sans-serif;text-align:center;
+  }
+  .cafe-width{width:min(95%,1160px,max(900px,151svh));margin-inline:auto;container:cafe / inline-size}
+  .cafe-stage{
+    display:grid;isolation:isolate;position:relative;overflow:hidden;
+    background:#070319;border-radius:clamp(16px,2.1cqw,26px);
+    box-shadow:0 0 0 1px #b498ff29,0 18px 54px -32px #3815a85e;
+  }
+  #cafe-title,.cafe-choice h3,.cafe-choice p{margin:0;padding:0;color:inherit;font-family:inherit;text-transform:none}
+  #cafe-title{z-index:1;font-size:4.48cqw;line-height:1.005;letter-spacing:-.055em;font-weight:830;padding:2.15cqw 0 0}
+  #cafe-title span{color:#c39afd;background:linear-gradient(108deg,#d8c6ff,#ab8bff 48%,#eda9f4);background-clip:text;-webkit-text-fill-color:transparent}
+  .cafe-scene{pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .cafe-scene img{
+    display:block;width:94%;height:auto;max-width:none;position:absolute;
+    bottom:0;left:3%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 94%,transparent);
+  }
+  .cafe-options{display:grid;grid-template-columns:20.5% 20.5%;justify-content:space-between;align-items:center;
+    padding-block:4.2cqw 12.4cqw}
+  .cafe-choice{display:flex;align-items:center;flex-flow:column;min-width:0}
+  .peach{--tone:#ffb79f;--tint:#ffdbb8}
+  .mint{--tone:#52eed6;--tint:#a6fff2}
+  .cafe-choice h3{font-size:3.62cqw;font-weight:820;letter-spacing:-.054em;line-height:1.02}
+  .cafe-choice h3 span{display:block}
+  .cafe-choice p{font-size:max(.875rem,1.49cqw);letter-spacing:-.035em;font-weight:540;line-height:1.25;margin:.86cqw 0 1.3cqw}
+  .cafe-price{
+    color:#0a0814;background:linear-gradient(105deg,var(--tone),var(--tint) 58%,var(--tone));
+    display:inline-flex;align-items:center;justify-content:center;min-height:max(44px,4cqw);max-width:100%;
+    border-radius:99px;gap:.48em;padding:.55em .9em;font-size:max(.875rem,1.58cqw);
+    font-weight:760;line-height:1.2;letter-spacing:-.045em;text-decoration:none;
+    box-shadow:inset 0 1px 0 #ffffff80,0 6px 18px #08031644;
+    touch-action:manipulation;
+  }
+  .cafe-price svg{width:1.04em;height:1.04em;flex:none}
+  .cafe-price:focus-visible{outline:3px solid white;outline-offset:4px}
+  .cafe-price:hover{background:var(--tint);color:#09061a}
+  .cafe-price:active{background:var(--tone)}
+  /* Put both price links in the same row beneath the scene on narrow screens. */
+  @container cafe (max-width: 748px) {
+    .cafe-stage{display:flex;flex-direction:column}
+    #cafe-title{font-size:clamp(1.24rem,6.95cqw,2.55rem);padding:6cqw .1em 0;line-height:1.045}
+    .cafe-scene{position:relative;inset:auto;aspect-ratio:1.85;z-index:0;margin-top:1.5cqw;
+      mask-image:linear-gradient(transparent,#000 9%,#000 79%,transparent)}
+    .cafe-scene img{width:139%;left:-22%;bottom:0;mask-image:none}
+    .cafe-options{grid-template-columns:1fr 1fr;gap:1.6cqw;padding:0 2cqw 6cqw;position:relative}
+    .cafe-choice h3{font-size:clamp(1.23rem,6.4cqw,2.1rem);line-height:1.03}
+    .cafe-choice p{font-size:clamp(.78rem,3.65cqw,1.05rem);margin:1.8cqw 0 3.3cqw}
+    .cafe-price{font-size:clamp(.8rem,3.81cqw,1.1rem);padding:.6em .72em;gap:.34em;min-height:max(44px,2.8em)}
+  }
+  @container cafe (min-width: 510px) and (max-width: 748px){
+    #cafe-title{padding-top:4cqw}
+    .cafe-scene{aspect-ratio:2.36}
+    .cafe-scene img{width:110%;left:-7%}
+    .cafe-choice h3{font-size:4.4cqw}
+    .cafe-choice h3 span{display:inline}
+    .cafe-options{padding-bottom:4cqw}
+    .cafe-choice p{margin:1.25cqw 0 2cqw}
+  }
+  @container cafe (max-width:285px){
+    .cafe-options{grid-template-columns:1fr;gap:1rem}
+    .cafe-choice h3 span{display:inline}
+  }
+  @media(forced-colors:active){
+    #cafe-title span{-webkit-text-fill-color:currentColor}
+    .cafe-price{border:2px solid LinkText}
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+import './midnight.css';
+
+interface Props {
+  brand?: string;
+  price?: number;
+}
+const { brand = '[BRAND NAME]', price = 5000 } = Astro.props;
+const amount = price.toLocaleString('en-IN');
+const artwork = '/midnight/service-art.webp';
+const navigation = ['Services','Process','Pricing','FAQ'];
+// The supplied artwork measures 1672 by 941. Each outline follows the visible
+// edge of one print. Coordinates are relative to the image, never the viewport.
+// Desktop and mobile use the same four links and the same cached WebP.
+const prints = [
+  {
+    label:'Websites', href:'#solutions', selection:'', rotation:-6,
+    points:[[37,544],[38,536],[41,530],[47,526],[54,524],[456,469],[464,469],[472,473],[477,481],[479,501],[461,503],[454,505],[449,511],[446,519],[426,841],[96,886],[89,886],[82,883],[79,877]],
+    video:{
+      clipClass:'mn-web-video-clip',
+      posterClass:'mn-web-poster',
+      videoClass:'mn-web-video',
+      tintClass:'mn-web-tint',
+      webm:'/midnight/websites-loop.webm',
+      mp4:'/midnight/websites-loop.mp4',
+      poster:'/midnight/websites-poster.webp',
+    }
+  },
+  {
+    label:'AI Agents', href:'#contact', selection:'AI Agent Development', rotation:-3,
+    points:[[426,842],[446,518],[448,512],[453,506],[461,503],[832,464],[840,465],[846,469],[850,477],[849,490],[811,820],[807,829],[799,835],[442,859],[435,858],[429,853]],
+    video:{
+      clipClass:'mn-ai-video-clip',
+      posterClass:'mn-ai-poster',
+      videoClass:'mn-ai-video',
+      tintClass:'mn-ai-tint',
+      webm:'/midnight/ai-agents-v2.webm',
+      mp4:'/midnight/ai-agents-v2.mp4',
+      poster:'/midnight/ai-agents-v2-poster.webp',
+    }
+  },
+  {
+    label:'Banners', href:'#contact', selection:'Banner Design', rotation:2,
+    points:[[849,490],[1223,480],[1232,481],[1238,486],[1241,493],[1240,501],[1195,841],[1191,851],[1185,856],[1177,858],[818,847],[812,843],[808,835],[807,825]],
+    video:{
+      clipClass:'mn-banner-video-clip',
+      posterClass:'mn-banner-poster',
+      videoClass:'mn-banner-video',
+      tintClass:'mn-banner-tint',
+      webm:'/midnight/banners-loop.webm',
+      mp4:'/midnight/banners-loop.mp4',
+      poster:'/midnight/banners-poster.webp',
+    }
+  },
+  {
+    label:'Logos', href:'#contact', selection:'Logo Design', rotation:6,
+    points:[[1240,501],[1625,532],[1633,535],[1638,541],[1640,550],[1579,880],[1575,889],[1568,894],[1560,894],[1185,855],[1191,851],[1195,841]],
+    video:{
+      clipClass:'mn-logo-video-clip',
+      posterClass:'mn-logo-poster',
+      videoClass:'mn-logo-video',
+      tintClass:'mn-logo-tint',
+      webm:'/midnight/logos-loop.webm',
+      mp4:'/midnight/logos-loop.mp4',
+      poster:'/midnight/logos-poster.webp',
+    }
+  }
+];
+// Crop in CSS at layout time. These are separate, focusable links, including
+// on narrow screens. No desktop-only image map or absolute pixel hit boxes.
+function frame(points:number[][], rotation:number, index:number) {
+  const xs = points.map(p=>p[0]), ys = points.map(p=>p[1]);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs)-x, h = Math.max(...ys)-y;
+  const pct=(n:number,d:number)=> (100*n/d).toFixed(5)+'%';
+  const poly = points.map(([u,v])=>pct(u-x,w)+' '+pct(v-y,h)).join(',');
+  return [
+    '--w:'+pct(w,1672), '--left:'+pct(x,1672), '--top:'+pct(y-440,501),
+    '--ratio:'+w+'/'+h, '--cut:polygon('+poly+')',
+    '--size:'+pct(1672,w)+' '+pct(941,h),
+    '--position:'+pct(x,1672-w)+' '+pct(y,941-h),
+    '--rotation:'+rotation+'deg','--order:'+index
+  ].join(';');
+}
+---
+<section id="home" class="midnight" aria-labelledby="midnight-title">
+  <div class="mn-frame">
+    <header class="mn-header">
+      <a class="mn-brand" href="#home" aria-label={brand+' home'}>
+        <svg width="47" height="34" viewBox="0 0 47 34" fill="none" aria-hidden="true">
+          <path fill="#fafafa" d="M0 25 18 0H33L15 25Z"/>
+          <path fill="#a89af7" d="M15 34 33 9H47L29 34Z"/>
+        </svg>
+        <span>{brand}</span>
+      </a>
+      <nav class="mn-links" aria-label="Main">
+        {navigation.map(label=><a href={'#'+label.toLowerCase()}>{label}</a>)}
+      </nav>
+      <a class="mn-quote" href="#contact">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4 M4 4H20V20"/></svg></a>
+      <details class="mn-menu">
+        <summary aria-label="Navigation menu"><span></span><span></span></summary>
+        <nav aria-label="Mobile">
+          {navigation.map(label=><a href={'#'+label.toLowerCase()}>{label}</a>)}
+          <a href="#contact">Get a quote ↗</a>
+        </nav>
+      </details>
+    </header>
+    <div class="mn-copy">
+      <!-- Edit these words as live HTML. -->
+      <h1 id="midnight-title"><span>Make your business</span> <span>impossible to miss.</span></h1>
+      <div class="mn-actions">
+        <a class="mn-start" href="#contact">Start a project <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21 21 3 M4 3H21V20"/></svg></a>
+        <a class="mn-price" href="#pricing">Websites from <span class="mn-money"><span class="mn-rupee">₹</span><svg aria-hidden="true" viewBox="0 0 21 26"><path d="M1 2H20 M1 8H20 M3 2H7C18 2 17 15 7 15H3L14 25" fill="none" stroke="currentColor" stroke-width="2.7"/></svg>{amount}</span></a>
+      </div>
+    </div>
+    <div class="mn-stage" role="group" aria-label="Explore our services">
+      <!-- Keep the original glow and floor outside the cards. Cut out the
+           interiors so lifting a card never reveals another copy underneath. -->
+      <svg class="mn-floor" viewBox="0 440 1672 501" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="mn-floor-outline">
+            <path clip-rule="evenodd" d="M0 440H1672V941H0Z M37 544 Q36 526 54 524 L456 469 Q475 466 477 481 L479 501 832 464 Q851 463 849 490 L1223 480 Q1244 479 1240 501 L1625 532 Q1642 533 1640 550 L1579 880 Q1577 896 1560 894 L1185 855 1177 858 818 847 Q807 846 807 825 L442 859 Q424 859 426 841 L96 886 Q81 889 79 877Z"/>
+          </clipPath>
+        </defs>
+        <image href={artwork} x="0" y="0" width="1672" height="941" clip-path="url(#mn-floor-outline)"/>
+      </svg>
+      {prints.map(({points,rotation,label,selection,href,video},i)=>(
+        <div class="mn-slot" style={frame(points,rotation,i)}>
+          <a class="mn-art" href={href} aria-label={label} data-select-service={selection || undefined}>
+            {video && (
+              <span class={video.clipClass} aria-hidden="true">
+                <img
+                  class={video.posterClass}
+                  src={video.poster}
+                  alt=""
+                  width="720"
+                  height="406"
+                  decoding="async"
+                />
+                <video
+                  class={`mn-card-video ${video.videoClass}`}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                  poster={video.poster}
+                  disablepictureinpicture
+                  disableremoteplayback
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <source src={video.webm} type="video/webm" />
+                  <source src={video.mp4} type="video/mp4" />
+                </video>
+                <span class={video.tintClass}></span>
+              </span>
+            )}
+            <span class="mn-service-name">{label} ↗</span>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  // Keep the narrow-screen disclosure accessible without a menu dependency.
+  function setupMidnight(){
+    const menu = document.querySelector<HTMLDetailsElement>('.mn-menu');
+    if (!menu || menu.dataset.ready) return;
+    menu.dataset.ready='1';
+    const abort=new AbortController();
+    const options={signal:abort.signal};
+    const close=()=>{menu.open=false};
+    document.addEventListener('click',event=>{
+      const el=event.target as Element;
+      if(menu.open && (!menu.contains(el)||el.closest('a'))) close();
+    }, options);
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && menu.open){close();menu.querySelector('summary')?.focus()}
+    }, options);
+    document.addEventListener('focusin',event=>{
+      if(menu.open && !menu.contains(event.target as Node)) close();
+    },options);
+    document.addEventListener('astro:before-swap',()=>{abort.abort();delete menu.dataset.ready},{once:true});
+  }
+  function setupHeroVideos(){
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll<HTMLVideoElement>('.mn-card-video').forEach((video) => {
+      if (video.dataset.ready) return;
+      video.dataset.ready = '1';
+      if (reduced.matches) {
+        video.pause();
+        return;
+      }
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      const playSafely = () => {
+        video.muted = true;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+      if (video.readyState >= 2) playSafely();
+      else video.addEventListener('canplay', playSafely, { once: true });
+      video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        playSafely();
+      });
+      video.addEventListener('error', () => {
+        video.style.opacity = '0';
+      });
+    });
+  }
+  setupMidnight();
+  setupHeroVideos();
+  document.addEventListener('astro:page-load', () => {
+    setupMidnight();
+    setupHeroVideos();
+  });
+</script>

@@ -1,0 +1,367 @@
+---
+import { siteConfig } from '../../config/site';
+import BrandLogo from '../ui/BrandLogo.astro';
+---
+
+<header class="float-nav-wrap" data-site-nav>
+  <div class="float-nav shell-nav">
+    <a href="/#home" class="nav-brand" aria-label={`${siteConfig.brandName} — Home`}>
+      <BrandLogo size={32} />
+      <span class="nav-brand-name">{siteConfig.brandName}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      {siteConfig.navigation.map((item, i) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { 'is-active': i === 0 }]}
+          data-nav-link
+          data-section={item.sectionId}
+        >
+          <span>{item.label}</span>
+          <span class="nav-underline" aria-hidden="true"></span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <a href="/#contact" class="btn-fx btn-gradient nav-cta" data-magnetic>
+        <span>Get a Quote</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        data-menu-toggle
+      >
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Fullscreen Mobile Navigation Drawer -->
+<div
+  id="mobile-drawer"
+  class="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+  data-mobile-drawer
+>
+  <div class="drawer-content shell">
+    <div class="drawer-top">
+      <a href="/#home" class="nav-brand" data-drawer-close>
+        <BrandLogo size={36} />
+        <span class="nav-brand-name">{siteConfig.brandName}</span>
+      </a>
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Close navigation menu">
+        <span>Close</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <nav class="drawer-links" aria-label="Mobile menu links">
+      {siteConfig.navigation.map((item, idx) => (
+        <a href={item.href} class="drawer-link" data-drawer-link style={`--i:${idx};`}>
+          <span class="drawer-idx">0{idx + 1}</span>
+          <span class="drawer-label">{item.label}</span>
+          <span class="drawer-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="drawer-bottom">
+      <div class="drawer-status">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>{siteConfig.contact.availability}</span>
+      </div>
+      <a href="/#contact" class="btn-fx btn-gradient" data-drawer-close>
+        <span>Get a Free Quote</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .float-nav-wrap {
+    position: fixed;
+    top: 0.9rem;
+    left: 0;
+    right: 0;
+    z-index: var(--z-nav);
+    padding-inline: clamp(0.75rem, 2.6vw, 2.5rem);
+    pointer-events: none;
+    transition: transform 420ms var(--ease-out-expo);
+  }
+
+  .float-nav {
+    pointer-events: auto;
+    max-width: 82rem;
+    margin-inline: auto;
+    height: 4.1rem;
+    padding-inline: clamp(0.95rem, 2vw, 1.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: var(--radius-pill);
+    background: rgba(16, 16, 20, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 18px 44px -24px rgba(0, 0, 0, 0.85);
+    transition:
+      background-color 360ms ease,
+      border-color 360ms ease,
+      box-shadow 360ms ease;
+  }
+
+  .float-nav-wrap.is-scrolled .float-nav {
+    background: rgba(10, 10, 14, 0.82);
+    border-color: rgba(186, 165, 255, 0.22);
+    box-shadow: 0 22px 50px -24px rgba(65, 105, 255, 0.28);
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .nav-brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.96rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 960px) {
+    .nav-links {
+      display: flex;
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding-block: 0.35rem;
+    transition: color 220ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--text-primary);
+  }
+
+  .nav-underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient-signature);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 320ms var(--ease-out-expo);
+  }
+
+  .nav-link:hover .nav-underline,
+  .nav-link.is-active .nav-underline {
+    transform: scaleX(1);
+  }
+
+  .nav-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .nav-cta {
+    display: none;
+    padding: 0.65rem 1.3rem;
+    min-height: 40px;
+    font-size: 0.84rem;
+  }
+
+  @media (min-width: 640px) {
+    .nav-cta {
+      display: inline-flex;
+    }
+  }
+
+  .nav-burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    width: 42px;
+    height: 42px;
+    padding-inline: 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+  }
+
+  @media (min-width: 960px) {
+    .nav-burger {
+      display: none;
+    }
+  }
+
+  .burger-line {
+    display: block;
+    height: 1.5px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 300ms var(--ease-out-expo), width 260ms ease;
+  }
+
+  .burger-line:first-child {
+    width: 100%;
+  }
+
+  .burger-line:last-child {
+    width: 68%;
+  }
+
+  .nav-burger.is-open .burger-line:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+    width: 100%;
+  }
+
+  .nav-burger.is-open .burger-line:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+    width: 100%;
+  }
+
+  /* Fullscreen Mobile Drawer */
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    background: rgba(7, 7, 9, 0.96);
+    backdrop-filter: blur(22px);
+    opacity: 0;
+    pointer-events: none;
+    clip-path: circle(0% at 92% 4%);
+    transition:
+      clip-path 560ms var(--ease-in-out-expo),
+      opacity 280ms ease;
+    overflow-y: auto;
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    clip-path: circle(150% at 92% 4%);
+  }
+
+  .drawer-content {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 1.5rem 2.2rem;
+    gap: 2.5rem;
+  }
+
+  .drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.05rem;
+    min-height: 44px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .drawer-links {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .drawer-link {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 420ms ease,
+      transform 460ms var(--ease-out-expo),
+      color 220ms ease;
+    transition-delay: calc(var(--i) * 45ms + 100ms);
+  }
+
+  .mobile-drawer.is-open .drawer-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .drawer-link:hover {
+    color: var(--accent-highlight);
+  }
+
+  .drawer-idx {
+    font-size: 0.76rem;
+    color: var(--accent-highlight);
+    font-weight: 600;
+  }
+
+  .drawer-label {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 8vw, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  .drawer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .drawer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+</style>

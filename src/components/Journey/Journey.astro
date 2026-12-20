@@ -1,0 +1,50 @@
+---
+import './journey.css';
+import { lines } from './scenes.js';
+// Edit the process copy and island light colours here. Keep the six stages in order.
+const steps = [
+  ['Discuss','We listen to your goals, learn about your customers and decide what the project needs to do.','#ff80bf'],
+  ['Plan','You get a clear plan with the features, timing and cost agreed before work begins.','#50eafb'],
+  ['Design','We turn the plan into layouts, colours and interactions you can see and refine.','#ff984f'],
+  ['Develop','We build the experience for phones and desktops and connect the tools your business uses.','#77aaff'],
+  ['Refine','We review the work together, check the details on different screens and make the agreed changes.','#50e8ab'],
+  ['Launch','We publish the site, check it on the live domain and show you how to keep it up to date.','#ffd15b']
+];
+---
+<section id="process" class="jny" aria-labelledby="jny-title">
+  <div class="jny-inner">
+    <header class="jny-head">
+      <p class="jny-eye"><i></i>How we work</p>
+      <h2 id="jny-title">From idea <span>to reality.</span></h2>
+    </header>
+    <div class="jny-map" role="group" aria-label="Follow the six stages in order. Select a finished stage to revisit it.">
+      <svg class="jny-way" aria-hidden="true" overflow="visible">
+        <path class="jny-bloom"/><path class="jny-rail"/><path class="jny-light"/><path class="jny-dash"/>
+      </svg>
+      {steps.map(([name,_,tint],i)=>
+        <button type="button" class="jny-stop" aria-label={'0'+(i+1)+' '+name} style={'--tint:'+tint+';--col:'+(i%3)*50+'%;--row:'+Math.floor(i/3)*100+'%;--idx:'+i} aria-pressed={String(i===0) as 'true'|'false'}>
+          <span class="jny-tag"><b>0{i+1}</b> {name}</span>
+          <span class="jny-location" aria-hidden="true">
+            <span class="jny-art"></span>
+            {i===0 ? <span class="jny-voice" hidden></span> : <canvas class="jny-overlay" width="512" height="512"></canvas>}
+            <span class="jny-readout" hidden></span>
+          </span>
+        </button>
+      )}
+      <div class="jny-tip" role="status" aria-live="polite" hidden></div>
+      <canvas class="jny-guide" width="416" height="360" aria-hidden="true"></canvas>
+    </div>
+    <div class="jny-foot">
+      <div class="jny-info" aria-live="polite" aria-atomic="true">
+        {steps.map(([name,copy,tint],i)=><p style={'--tint:'+tint}><strong>0{i+1} · {name}</strong> {copy}{i===0 && <span class="jny-dialogue">{lines.map((line,n)=><span><b>{n%2?'Client':'Designer'}</b> {line}</span>)}</span>}</p>)}
+      </div>
+      <div class="jny-sr" role="status" aria-live="polite" data-speech></div>
+      <div class="jny-controls">
+        <button type="button" data-tour><span aria-hidden="true">▶</span> <span>Play all</span></button>
+        <button type="button" data-replay aria-label="Replay this stage" title="Replay this stage">↻</button>
+        <button type="button" data-pause aria-label="Pause motion" title="Pause motion">Ⅱ</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>import './load.js';</script>

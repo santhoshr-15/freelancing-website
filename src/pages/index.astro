@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MidnightHero from '../components/Midnight/MidnightHero.astro';
+import ServicesMarquee from '../components/sections/ServicesMarquee.astro';
+import ServiceToss from '../components/ServiceToss/ServiceToss.astro';
+import '../components/ServiceToss/rhythm.css';
+import WebsiteSolutionsSection from '../components/sections/WebsiteSolutionsSection.astro';
+import Journey from '../components/Journey/Journey.astro';
+import PricingSection from '../components/sections/PricingSection.astro';
+import WhyChooseUsSection from '../components/sections/WhyChooseUsSection.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout hideNav={true}>
+  <Fragment slot="head">
+    <link rel="preload" href="/midnight/montserrat.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" as="image" href="/midnight/service-art.webp" fetchpriority="high" />
+  </Fragment>
+
+  <MidnightHero brand={siteConfig.brandName} price={5000} />
+  <ServicesMarquee />
+  <ServiceToss />
+  <WebsiteSolutionsSection />
+  <Journey />
+  <PricingSection />
+  <WhyChooseUsSection />
+  <FaqSection />
+  <ContactSection />
+</BaseLayout>

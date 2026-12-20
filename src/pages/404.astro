@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout title={`404 — Page Not Found | ${siteConfig.brandName}`} noindex>
+  <section class="nf-sec">
+    <div class="shell nf-inner">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Error 404</span>
+      </div>
+      <h1 class="nf-code gradient-text">404</h1>
+      <p class="nf-copy">
+        This page could not be found. Let&apos;s take you back to the main experience.
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn-fx btn-gradient" data-magnetic>
+          <span>Return Home</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="/#services" class="btn-fx btn-glass" data-magnetic>
+          <span>Explore Services</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf-sec {
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-height);
+  }
+
+  .nf-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+  }
+
+  .nf-code {
+    font-size: clamp(6rem, 22vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+  }
+
+  .nf-copy {
+    font-size: var(--text-xl);
+    color: var(--text-secondary);
+    max-width: 38ch;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 0.4rem;
+  }
+</style>

@@ -1,0 +1,349 @@
+---
+import { pricingPlans, pricingNote, pricingClarification, customQuoteServices } from '../../config/pricing';
+---
+
+<section id="pricing" class="pricing-sec section-pad">
+  <div class="pricing-ambient" aria-hidden="true"></div>
+
+  <div class="shell pricing-inner">
+    <div class="pricing-head" data-reveal="scale">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Website Pricing</span>
+      </div>
+      <h2 class="section-title">
+        Premium Quality.<br />
+        <span class="gradient-text">Transparent Pricing.</span>
+      </h2>
+      <p class="section-sub">
+        Choose a starting point that fits your business. We&apos;ll customize the
+        solution around your requirements.
+      </p>
+    </div>
+
+    <div class="pricing-grid" data-stagger-group>
+      {pricingPlans.map((plan) => (
+        <article
+          class:list={['price-card glass-card spotlight-surface', { 'is-popular': plan.highlighted }]}
+          data-tilt="5"
+          data-stagger-item
+        >
+          {plan.badge && (
+            <div class="popular-badge">
+              <span>{plan.badge}</span>
+            </div>
+          )}
+
+          <div class="price-head">
+            <h3 class="plan-name">{plan.name}</h3>
+            <p class="plan-summary">{plan.summary}</p>
+          </div>
+
+          <div class="price-amount-block">
+            <span class="price-prefix">{plan.pricePrefix}</span>
+            <p class="price-figure">
+              <span class="price-currency">{plan.currencySymbol}</span>
+              <span data-count-to={plan.priceAmount}>{plan.priceAmount.toLocaleString('en-IN')}</span>
+              {plan.priceSuffix && <span class="price-suffix">{plan.priceSuffix}</span>}
+            </p>
+          </div>
+
+          <ul class="plan-features">
+            {plan.features.map((feat) => (
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="price-cta-wrap">
+            <a
+              href="#contact"
+              class:list={['btn-fx price-cta', plan.highlighted ? 'btn-gradient' : 'btn-glass']}
+              data-select-service={plan.inquiryService}
+              data-magnetic
+              data-cursor="Select"
+            >
+              <span>{plan.ctaLabel}</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="pricing-notes" data-reveal="rise">
+      <p class="pricing-main-note">{pricingNote}</p>
+      <p class="pricing-sub-note">{pricingClarification}</p>
+      <div class="custom-quote-row">
+        <span class="custom-label">Custom quotation pricing:</span>
+        <div class="custom-pills">
+          {customQuoteServices.map((svc) => (
+            <a href="#contact" class="custom-pill" data-select-service={svc}>
+              {svc}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-sec {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-ambient {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    width: min(88vw, 900px);
+    height: 520px;
+    background: radial-gradient(
+      ellipse,
+      rgba(130, 87, 255, 0.16),
+      rgba(65, 105, 255, 0.08) 45%,
+      transparent 72%
+    );
+    filter: blur(55px);
+    pointer-events: none;
+  }
+
+  .pricing-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.8rem, 5vw, 4.2rem);
+  }
+
+  .pricing-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.15rem;
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+    line-height: 1;
+    letter-spacing: -0.036em;
+  }
+
+  .section-sub {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    max-width: 68rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 820px) {
+    .pricing-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+  }
+
+  .price-card {
+    padding: clamp(1.75rem, 3.2vw, 2.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.65rem;
+    transition: transform 280ms var(--ease-out-expo), box-shadow 360ms ease;
+  }
+
+  .price-card.is-popular {
+    background: linear-gradient(160deg, rgba(65, 105, 255, 0.14), rgba(130, 87, 255, 0.12) 48%, rgba(16, 16, 20, 0.88));
+    border-color: rgba(186, 165, 255, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 32px 80px -30px rgba(130, 87, 255, 0.48);
+  }
+
+  .popular-badge {
+    align-self: flex-start;
+    padding: 0.36rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-signature);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #ffffff;
+    box-shadow: 0 8px 20px -6px rgba(130, 87, 255, 0.75);
+  }
+
+  .price-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .plan-name {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.03em;
+  }
+
+  .plan-summary {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .price-amount-block {
+    padding-block: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .price-prefix {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .price-figure {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 1.8rem + 2.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.12rem;
+  }
+
+  .price-currency {
+    font-size: 0.68em;
+    color: var(--accent-highlight);
+  }
+
+  .price-suffix {
+    color: var(--accent-violet);
+  }
+
+  .plan-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+    flex: 1;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.2);
+    border: 1px solid rgba(186, 165, 255, 0.38);
+    color: var(--accent-highlight);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .price-cta-wrap {
+    margin-top: 0.4rem;
+  }
+
+  .price-cta {
+    width: 100%;
+    padding: 1.05rem 1.8rem;
+  }
+
+  .pricing-notes {
+    max-width: 52rem;
+    margin-inline: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.65rem 1.8rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .pricing-main-note {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .pricing-sub-note {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    max-width: 58ch;
+  }
+
+  .custom-quote-row {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 1rem;
+  }
+
+  .custom-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .custom-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .custom-pill {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.12);
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    color: var(--accent-highlight);
+    transition: background 220ms ease, color 220ms ease;
+  }
+
+  .custom-pill:hover {
+    background: var(--gradient-signature);
+    color: #fff;
+  }
+</style>

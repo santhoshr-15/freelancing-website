@@ -1,0 +1,631 @@
+---
+import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from '../../config/site';
+
+const serviceOptions = [
+  'Static Website',
+  'Dynamic Website',
+  'AI Agent Development',
+  'Banner Design',
+  'Logo Design',
+  'Website Redesign',
+  'Other Requirements',
+];
+
+const budgetOptions = [
+  'Below ₹5,000',
+  '₹5,000 – ₹10,000',
+  '₹10,000 – ₹25,000',
+  '₹25,000 – ₹50,000',
+  'Above ₹50,000',
+  'Need a Custom Quote',
+];
+
+const directWa = buildWhatsAppUrl(`Hi ${siteConfig.brandName}, I'd like to discuss a project.`);
+const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
+---
+
+<section
+  id="contact"
+  class="contact-sec section-pad"
+  data-wa-number={siteConfig.contact.whatsappNumber}
+  data-brand-name={siteConfig.brandName}
+>
+  <div class="shell contact-inner">
+    <div class="contact-left" data-reveal="left">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Contact &amp; Project Enquiry</span>
+      </div>
+
+      <h2 class="contact-title">
+        Have an Idea?<br />
+        <span class="gradient-text">Let&apos;s Make It Happen.</span>
+      </h2>
+
+      <p class="contact-sub">
+        Tell us what you need, and let&apos;s create something exceptional together.
+      </p>
+
+      {(directWa || directMail) && (
+        <div class="contact-direct business-links">
+          {directWa && (
+            <a href={directWa} target="_blank" rel="noopener noreferrer" class="direct-card glass-card">
+              <span class="direct-label">WhatsApp</span>
+              <span class="direct-val">Chat on WhatsApp ↗</span>
+            </a>
+          )}
+
+          {directMail && (
+            <a href={directMail} class="direct-card glass-card">
+              <span class="direct-label">Email</span>
+              <span class="direct-val">{siteConfig.contact.email}</span>
+            </a>
+          )}
+        </div>
+      )}
+
+      <div class="contact-note-box">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <p>Select a service and budget to prepare your custom quotation or prefilled WhatsApp enquiry.</p>
+      </div>
+    </div>
+
+    <div class="contact-right glass-card spotlight-surface" data-reveal="scale">
+      <form class="enquiry-form" novalidate data-enquiry-form>
+        <!-- Quick Interactive Service Selection Chips -->
+        <div class="chips-group">
+          <span class="chips-label">Select Required Service *</span>
+          <div class="chips-wrap" role="group" aria-label="Required service options">
+            {serviceOptions.map((opt) => (
+              <button
+                type="button"
+                class="svc-chip"
+                data-service-chip={opt}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <input id="c-name" name="fullName" type="text" class="f-input" placeholder=" " required autocomplete="name" aria-describedby="err-name" />
+            <label for="c-name" class="f-label">Full Name *</label>
+            <p id="err-name" class="f-err" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <input id="c-biz" name="businessName" type="text" class="f-input" placeholder=" " autocomplete="organization" />
+            <label for="c-biz" class="f-label">Business Name</label>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <input id="c-email" name="email" type="email" class="f-input" placeholder=" " required autocomplete="email" aria-describedby="err-email" />
+            <label for="c-email" class="f-label">Email Address *</label>
+            <p id="err-email" class="f-err" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <input id="c-wa" name="whatsapp" type="tel" class="f-input" placeholder=" " required autocomplete="tel" aria-describedby="err-wa" />
+            <label for="c-wa" class="f-label">WhatsApp Number *</label>
+            <p id="err-wa" class="f-err" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="enquiry-service" class="f-static">Required Service *</label>
+            <select id="enquiry-service" name="service" class="f-select" required aria-describedby="err-service">
+              <option value="">Choose a service…</option>
+              {serviceOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
+            <p id="err-service" class="f-err" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="c-budget" class="f-static">Estimated Budget *</label>
+            <select id="c-budget" name="budget" class="f-select" required aria-describedby="err-budget">
+              <option value="">Choose a budget range…</option>
+              {budgetOptions.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
+            <p id="err-budget" class="f-err" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <textarea id="c-req" name="requirements" rows="4" class="f-input f-textarea" placeholder=" " required aria-describedby="err-req"></textarea>
+          <label for="c-req" class="f-label">Project Requirements *</label>
+          <p id="err-req" class="f-err" role="alert" hidden></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-fx btn-gradient submit-btn" data-magnetic>
+            <span>Get My Free Quote</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button type="button" class="btn-fx btn-glass" data-wa-preview data-magnetic>
+            <span>Prepare WhatsApp Enquiry</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Output feedback box (never fabricates a sent email) -->
+        <div class="form-feedback" data-form-feedback role="status" aria-live="polite" hidden>
+          <p class="fb-title" data-fb-title></p>
+          <p class="fb-body" data-fb-body></p>
+          <pre class="fb-preview" data-fb-preview hidden></pre>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="btn-fx btn-glass" data-copy-summary hidden>
+              <span>Copy enquiry</span>
+            </button>
+            <a class="btn-fx btn-gradient fb-link" data-fb-link target="_blank" rel="noopener noreferrer" hidden>
+              <span>Open in WhatsApp</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#contact');
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
+  const serviceSelect = document.querySelector<HTMLSelectElement>('#enquiry-service');
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-service-chip]');
+  const waBtn = document.querySelector<HTMLButtonElement>('[data-wa-preview]');
+  const feedback = document.querySelector<HTMLElement>('[data-form-feedback]');
+  const fbTitle = document.querySelector<HTMLElement>('[data-fb-title]');
+  const fbBody = document.querySelector<HTMLElement>('[data-fb-body]');
+  const fbPreview = document.querySelector<HTMLElement>('[data-fb-preview]');
+  const fbLink = document.querySelector<HTMLAnchorElement>('[data-fb-link]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-summary]');
+
+  const syncChips = (val: string) => {
+    chips.forEach((chip) => {
+      const active = chip.dataset.serviceChip === val;
+      chip.classList.toggle('is-selected', active);
+      chip.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  const clearStale = (el?: EventTarget | null) => {
+    if (feedback && !feedback.hidden) {
+      feedback.hidden = true;
+      if (fbPreview) fbPreview.textContent = '';
+      if (fbLink) fbLink.removeAttribute('href');
+    }
+    const input = el as HTMLElement | null;
+    if (input?.getAttribute?.('aria-invalid') === 'true') {
+      const errId = input.getAttribute('aria-describedby');
+      if (errId) setErr(errId, null);
+      input.setAttribute('aria-invalid', 'false');
+    }
+  };
+
+  form?.addEventListener('input', (e) => clearStale(e.target));
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const val = chip.dataset.serviceChip || '';
+      if (serviceSelect) serviceSelect.value = val;
+      syncChips(val);
+      clearStale(serviceSelect);
+    });
+  });
+
+  serviceSelect?.addEventListener('change', () => {
+    syncChips(serviceSelect.value);
+    clearStale(serviceSelect);
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!fbPreview?.textContent) return;
+    const span = copyBtn.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(fbPreview.textContent);
+      if (span) span.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(fbPreview);
+      const sel = window.getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+      if (span) span.textContent = 'Selected — press Ctrl+C';
+    }
+    setTimeout(() => {
+      if (span) span.textContent = 'Copy enquiry';
+    }, 2400);
+  });
+
+  const setErr = (id: string, msg: string | null) => {
+    const el = document.querySelector<HTMLElement>(`#${id}`);
+    if (!el) return;
+    if (msg) {
+      if (el.textContent !== msg) el.textContent = msg;
+      el.hidden = false;
+      document.querySelector(`[aria-describedby="${id}"]`)?.setAttribute('aria-invalid', 'true');
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+      document.querySelector(`[aria-describedby="${id}"]`)?.setAttribute('aria-invalid', 'false');
+    }
+  };
+
+  const buildSummaryMessage = () => {
+    if (!form) return { valid: false, message: '' };
+    const fd = new FormData(form);
+    const fullName = String(fd.get('fullName') || '').trim();
+    const businessName = String(fd.get('businessName') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const whatsapp = String(fd.get('whatsapp') || '').trim();
+    const service = String(fd.get('service') || '').trim();
+    const budget = String(fd.get('budget') || '').trim();
+    const requirements = String(fd.get('requirements') || '').trim();
+
+    let valid = true;
+    if (fullName.length < 2) { setErr('err-name', 'Please enter your full name.'); valid = false; } else setErr('err-name', null);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('err-email', 'Please enter a valid email address.'); valid = false; } else setErr('err-email', null);
+    if (whatsapp.replace(/[^\d]/g, '').length < 7) { setErr('err-wa', 'Please enter a valid WhatsApp number.'); valid = false; } else setErr('err-wa', null);
+    if (!service) { setErr('err-service', 'Please select a required service.'); valid = false; } else setErr('err-service', null);
+    if (!budget) { setErr('err-budget', 'Please choose an estimated budget range.'); valid = false; } else setErr('err-budget', null);
+    if (requirements.length < 10) { setErr('err-req', 'Please briefly describe your requirements (min 10 chars).'); valid = false; } else setErr('err-req', null);
+
+    const brand = section?.dataset.brandName || '[BRAND NAME]';
+    const message = [
+      `Hello ${brand},`,
+      `I would like a quote for: ${service || '(not specified)'}`,
+      `Estimated Budget: ${budget || '(not specified)'}`,
+      `Name: ${fullName || '-'}`,
+      businessName ? `Business: ${businessName}` : '',
+      email ? `Email: ${email}` : '',
+      whatsapp ? `WhatsApp: ${whatsapp}` : '',
+      `Requirements: ${requirements || '-'}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    return { valid, message };
+  };
+
+  const showFeedback = (title: string, body: string, message?: string) => {
+    if (!feedback || !fbTitle || !fbBody || !fbPreview || !fbLink) return;
+    fbTitle.textContent = title;
+    fbBody.textContent = body;
+
+    if (message) {
+      fbPreview.textContent = message;
+      fbPreview.hidden = false;
+      if (copyBtn) copyBtn.hidden = false;
+      const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
+      if (digits) {
+        fbLink.href = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+        fbLink.hidden = false;
+      } else {
+        fbLink.hidden = true;
+      }
+    } else {
+      fbPreview.hidden = true;
+      fbLink.hidden = true;
+      if (copyBtn) copyBtn.hidden = true;
+    }
+
+    feedback.hidden = false;
+    feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { valid, message } = buildSummaryMessage();
+    if (!valid) return;
+    const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
+    showFeedback(
+      'Your enquiry details are ready.',
+      digits
+        ? 'Review your summary below or click Open in WhatsApp to send it directly.'
+        : 'Form validation passed. Add your business WhatsApp number and email in src/config/site.ts to enable one-click sending. Meanwhile, your formatted enquiry is ready below:',
+      message
+    );
+  });
+
+  waBtn?.addEventListener('click', () => {
+    const { valid, message } = buildSummaryMessage();
+    if (!valid) return;
+    const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
+    if (digits) {
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    } else {
+      showFeedback(
+        'Prefilled WhatsApp message ready',
+        'Configure whatsappNumber in src/config/site.ts to open WhatsApp automatically. Here is the formatted enquiry message:',
+        message
+      );
+    }
+  });
+</script>
+
+<style>
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 980px) {
+    .contact-inner {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .contact-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+  }
+
+  .contact-title {
+    font-size: var(--text-3xl);
+    line-height: 1;
+    letter-spacing: -0.036em;
+  }
+
+  .contact-sub {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 38ch;
+  }
+
+  .contact-direct {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 520px) {
+    .contact-direct {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .direct-card {
+    padding: 1.15rem 1.3rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .direct-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .direct-val {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .direct-muted {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .contact-note-box {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    padding-top: 0.35rem;
+  }
+
+  .contact-right {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .chips-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .chips-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .svc-chip {
+    padding: 0.48rem 0.95rem;
+    min-height: 38px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+
+  .svc-chip:hover {
+    border-color: rgba(186, 165, 255, 0.55);
+    color: var(--text-primary);
+  }
+
+  .svc-chip.is-selected {
+    background: var(--gradient-signature);
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  @media (min-width: 620px) {
+    .form-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .f-input {
+    width: 100%;
+    padding: 1.25rem 1rem 0.65rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    transition: border-color 240ms ease, box-shadow 240ms ease, background 240ms ease;
+  }
+
+  .f-input:focus {
+    outline: none;
+    border-color: var(--accent-violet);
+    background: rgba(130, 87, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(130, 87, 255, 0.18);
+  }
+
+  .f-label {
+    position: absolute;
+    left: 1rem;
+    top: 0.98rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 220ms var(--ease-out-expo), color 220ms ease;
+  }
+
+  .f-input:focus ~ .f-label,
+  .f-input:not(:placeholder-shown) ~ .f-label {
+    transform: translateY(-0.62rem) scale(0.75);
+    color: var(--accent-highlight);
+    font-weight: 600;
+  }
+
+  .f-static {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .f-select {
+    width: 100%;
+    padding: 0.78rem 0.95rem;
+    min-height: 46px;
+    border-radius: 12px;
+    background: #121218;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .f-select:focus {
+    outline: none;
+    border-color: var(--accent-violet);
+    box-shadow: 0 0 0 3px rgba(130, 87, 255, 0.18);
+  }
+
+  .f-textarea {
+    resize: vertical;
+    min-height: 112px;
+  }
+
+  .f-err {
+    font-size: 0.78rem;
+    color: #ff8b94;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding-top: 0.35rem;
+  }
+
+  .submit-btn {
+    padding: 1rem 2rem;
+  }
+
+  .form-feedback {
+    margin-top: 0.4rem;
+    padding: 1.2rem 1.35rem;
+    border-radius: 12px;
+    background: rgba(130, 87, 255, 0.12);
+    border: 1px solid rgba(186, 165, 255, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .fb-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent-highlight);
+  }
+
+  .fb-body {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .fb-preview {
+    width: 100%;
+    margin: 0;
+    padding: 0.85rem;
+    border-radius: 8px;
+    background: rgba(7, 7, 9, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    font-family: var(--font-sans);
+  }
+</style>

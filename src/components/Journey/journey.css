@@ -1,0 +1,135 @@
+@font-face{font-family:JourneyDisplay;src:url('/midnight/montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+#process.jny{position:relative;isolation:isolate;overflow:clip;scroll-margin-top:0;
+  font-family:JourneyDisplay,system-ui,sans-serif;color:#faf9ff;
+  background:radial-gradient(ellipse at 52% 47%,#291456ab,transparent 63%),linear-gradient(175deg,#060415,#09051d 67%,#090617);}
+.jny *{box-sizing:border-box}
+.jny-inner{width:min(94%,1150px,max(915px,131svh));margin:auto;padding:clamp(22px,3.8svh,64px) 0;container-type:inline-size}
+.jny-head{text-align:center;position:relative;z-index:2;pointer-events:none}
+.jny .jny-eye{font-size:clamp(11px,1.15cqw,16px);font-weight:720;letter-spacing:.18em;text-transform:uppercase;display:flex;gap:.8em;align-items:center;justify-content:center;color:#dcceff;margin:0 0 .68em}
+.jny-eye i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 6px 3px #aa5bff,0 0 20px 5px #7333df}
+#jny-title{color:#f8f7ff;font-size:clamp(28px,5.85cqw,76px);font-weight:820;line-height:1.04;letter-spacing:-.057em;margin:0}
+#jny-title span{background:linear-gradient(105deg,#d4c5ff,#9d81ff 70%,#c990ff);background-clip:text;color:transparent}
+.jny-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,30%);justify-content:space-between;margin:1.4cqw auto 0;row-gap:1.1cqw}
+.jny-way{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke-linecap:round;pointer-events:none}
+.jny-bloom{stroke:#8842fa;stroke-width:10;filter:blur(6px)}
+.jny-rail{stroke:#8c48fd;stroke-width:6}
+.jny-light{stroke:#decaff;stroke-width:1.8}
+.jny-dash{stroke:white;stroke-width:3;stroke-dasharray:6 155;animation:jny-path 3s linear 1}
+@keyframes jny-path{to{stroke-dashoffset:-322}}
+.jny button{appearance:none;cursor:pointer;background:none;border:0;color:inherit;font-family:inherit;padding:0;touch-action:manipulation}
+.jny button:focus-visible{outline:3px solid #cfc1ff;outline-offset:4px}
+.jny .jny-stop{display:block;position:relative;aspect-ratio:1.015;width:100%;border-radius:18%;isolation:isolate;overflow:visible;line-height:1.1;text-align:left}
+.jny-stop:before,.jny-stop:after{content:'';position:absolute;inset:8% -9% -5%;background:radial-gradient(ellipse,var(--tint),transparent 67%);opacity:.09;transition:opacity .4s;z-index:-1}
+.jny-stop:after{inset:79% 5% -1%;opacity:.18}
+.jny-stop[aria-pressed=true]:before{opacity:.24}
+.jny-stop[aria-pressed=true]:after{opacity:.45}
+.jny-tag{position:absolute;z-index:3;top:4%;left:7%;font-size:clamp(16px,2.2cqw,29px);font-weight:780;letter-spacing:-.055em;display:flex;align-items:center;gap:.3em;white-space:nowrap;text-shadow:0 2px 8px #070313,0 1px 3px #070313}
+.jny-tag b{font-size:.72em;color:var(--tint);font-weight:760;letter-spacing:-.045em}
+.jny-stop:first-of-type .jny-tag,.jny-stop:nth-of-type(3) .jny-tag{left:50%;transform:translateX(-24%)}
+.jny-stop:nth-of-type(3) .jny-tag{left:37%;transform:translateX(-44%)}
+.jny-tag:after{position:absolute;content:"";bottom:-.26em;left:0;width:100%;height:2px;border-radius:100%;background:var(--tint);box-shadow:0 0 9px var(--tint);transform:scaleX(0);transition:transform .32s;transform-origin:left}
+.jny-stop[aria-pressed=true] .jny-tag:after{transform:scaleX(1)}
+.jny-location,.jny-overlay,.jny-art{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;display:block;pointer-events:none;overflow:visible}
+.jny-art{background:none}
+.jny[data-near] .jny-art{background:url('/journey/islands.webp') var(--col) var(--row)/300% 200% no-repeat}
+.jny-overlay{height:auto}
+.jny-guide{display:block;position:absolute;z-index:4;top:0;left:0;pointer-events:none;will-change:transform;transform-origin:0 0}
+.jny-foot{margin:1.2cqw 1.5cqw 0;display:flex;gap:1.6em;align-items:center;justify-content:space-between;border-top:1px solid #c4afff30;padding-top:1.2em}
+.jny .jny-info p{font:500 clamp(14px,1.38cqw,17px)/1.55 JourneyDisplay,sans-serif;letter-spacing:-.018em;color:#d6d2e7;margin:0;max-width:70ch}
+.jny-info strong{font-weight:740;color:var(--tint);margin-right:.48em}
+.jny-info p[hidden],.jny:not([data-mounted]) .jny-controls,.jny-controls button[hidden]{display:none}
+.jny-controls{display:flex;gap:8px;align-items:center;flex:none}
+.jny-controls button{border:1px solid #c5b3ff55;border-radius:28px;min-width:44px;height:44px;background:#1a1430;font-size:20px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:.6em}
+.jny-controls [data-tour]{background:#b6a4ff;color:#100925;font-size:14px;font-weight:730;padding:0 18px}
+.jny-controls [data-tour] span:first-child,.jny-controls [data-pause]{font-size:13px}
+.jny-controls button:hover{border-color:#fff}
+.jny-controls button:disabled{opacity:.5;cursor:default}
+.jny[data-still] *,.jny[data-still] *:after,.jny[data-still] *:before{animation-play-state:paused!important}
+@media(max-width:760px){
+ .jny-inner{width:min(94%,570px);padding:27px 0}
+ .jny-map{grid-template-columns:repeat(2,48%);row-gap:1cqw;margin-top:4cqw}
+ .jny .jny-stop{aspect-ratio:.99}
+ #jny-title{font-size:8.25cqw}
+ .jny-tag{font-size:3.94cqw;left:4%}
+ .jny-stop:first-of-type .jny-tag{left:49%}
+ .jny-foot{margin-top:2cqw;display:grid;gap:13px;justify-items:center;text-align:center;padding-top:13px}
+ .jny-info{min-height:4.6em}
+ .jny .jny-info p{font-size:14px}
+ .jny-controls{justify-content:center}
+ .jny-bloom{stroke-width:5;filter:blur(3px)}
+ .jny-rail{stroke-width:3}
+ .jny-light{stroke-width:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .jny *,.jny *:after,.jny *:before{animation:none!important;transition:none!important}
+ .jny .jny-controls{display:none}
+}
+@media(forced-colors:active){#jny-title span{color:CanvasText}.jny-tag{background:Canvas}.jny-stop[aria-pressed=true]{outline:2px solid Highlight}}
+@media(prefers-reduced-motion:no-preference){
+ .jny-enter .jny-location{animation:jny-arrive .52s cubic-bezier(.15,.83,.24,1.02) backwards;animation-delay:calc(var(--idx,0)*.065s)}
+}
+@keyframes jny-arrive{from{opacity:.25;transform:translateY(8%)}to{opacity:1;transform:none}}
+/* Keep the switchback clear of the step titles on compact displays. */
+.jny #jny-title{font-family:JourneyDisplay,system-ui,sans-serif}
+.jny-stop:nth-of-type(4) .jny-tag,.jny-stop:nth-of-type(5) .jny-tag{left:13%}
+@media(max-width:760px){
+ .jny-map{row-gap:3cqw}
+ .jny-stop:nth-of-type(4) .jny-tag{left:5%}
+ .jny-stop:nth-of-type(5) .jny-tag{left:14%}
+ .jny-stop:nth-of-type(3) .jny-tag{left:40%}
+}
+/* The screen is drawn over the gold desktop. Only the active layer changes. */
+.jny-stop:nth-of-type(6) .jny-art{background:url('/journey/publish.webp') 50% 50%/100% 100% no-repeat}
+.jny [hidden]{display:none!important}
+.jny-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.jny-voice,.jny-readout,.jny-tip{
+  position:absolute;pointer-events:none;font-family:JourneyDisplay,system-ui,sans-serif;
+  text-align:center;letter-spacing:-.023em;line-height:1.25;font-weight:700;z-index:7;
+}
+.jny-voice{bottom:73%;left:8%;min-width:38%;max-width:96%;background:#fff;color:#21122a;
+  font-size:clamp(13px,1.44cqw,17px);border-radius:1.25em;padding:.53em .86em;
+  box-shadow:0 3px 16px #18051b88,0 0 23px #f992cd38}
+.jny-voice:after{content:'';position:absolute;bottom:-.46em;left:31%;width:1.08em;height:.65em;
+  background:inherit;clip-path:polygon(0 0,100% 0,17% 100%)}
+.jny-voice[data-side=client]{right:0;left:auto}
+.jny-voice[data-side=client]:after{left:auto;right:25%;transform:scaleX(-1)}
+.jny-readout{left:50%;bottom:9.5%;width:max-content;max-width:100%;padding:.5em .85em;
+  transform:translateX(-50%);border-radius:.85em;color:#fff;background:#0c0925f5;
+  border:1px solid color-mix(in srgb,var(--tint) 65%,transparent);
+  box-shadow:0 4px 14px #040319a6;font-size:clamp(12px,1.26cqw,15px);white-space:nowrap}
+.jny-stop:nth-of-type(4) .jny-readout{font-family:ui-monospace,monospace;color:#b7e3ff;font-weight:600;letter-spacing:-.04em}
+.jny-stop:nth-of-type(6) .jny-readout{color:#ffe49e}
+.jny-stop[data-done] .jny-tag:before,.jny-stop[data-next] .jny-tag:before{
+  content:'✓';font-size:.6em;display:grid;place-items:center;color:#0a0720;background:var(--tint);
+  border-radius:100%;width:1.34em;height:1.34em;position:absolute;left:calc(100% + .5em);top:.24em;text-shadow:none}
+.jny-stop[data-next] .jny-tag:before{content:'→';color:var(--tint);background:#171329;border:1px solid currentColor}
+.jny-stop[data-nudge] .jny-tag{color:var(--tint)}
+.jny-stop[data-nudge]:before{opacity:.4}
+.jny-tip{position:absolute;transform:translateX(-50%);width:max-content;max-width:min(94%,24em);
+  padding:.72em 1.05em;color:#f9f6ff;background:linear-gradient(125deg,#352469,#1a1434);
+  font-size:clamp(13px,1.38cqw,16px);border:1px solid #b39aff;box-shadow:0 4px 24px #080019cc,0 0 22px #a273ff55;border-radius:1.1em}
+.jny-tip:not([hidden]):before{content:'✦';color:#d4bbff;margin-right:.55em}
+.jny-stop[data-done]:not([aria-pressed=true]) .jny-tag:before{opacity:.86}
+@media(prefers-reduced-motion:no-preference){
+ .jny-tip:not([hidden]),.jny-readout:not([hidden]){animation:jny-prompt .23s ease-out backwards}
+ .jny-voice[data-side=guide]{animation:jny-hello .23s ease-out both;transform-origin:30% bottom}
+ .jny-voice[data-side=client]{animation:jny-reply .23s ease-out both;transform-origin:78% bottom}
+ @keyframes jny-hello{from{opacity:.1;transform:scale(.9) translateY(3px)}}
+ @keyframes jny-reply{from{opacity:.1;transform:scale(.9) translateY(3px)}}
+ @keyframes jny-prompt{from{opacity:0;transform:translate(-50%,7px)}}
+}
+@media(max-width:760px){
+ .jny-voice{font-size:clamp(12px,3.45cqw,16px);left:1%;padding:.32em .52em;bottom:71.6%;max-width:100%}
+ .jny-readout{font-size:clamp(11px,3.27cqw,14px);padding:.45em .6em}
+ .jny-stop:first-of-type .jny-tag{left:46%;top:1%}
+ .jny-tip{font-size:13px}
+}
+.jny-dialogue{display:none}
+@media(prefers-reduced-motion:reduce){
+ .jny-dialogue{display:grid;gap:3px;margin-top:10px;text-align:left}
+ .jny-dialogue b{color:var(--tint);margin-right:.4em}
+}
+@media(max-width:355px){
+ .jny-voice{font-size:12px;letter-spacing:-.04em;white-space:nowrap}
+ .jny-readout{font-size:11px;padding-inline:.38em}
+}

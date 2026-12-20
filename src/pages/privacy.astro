@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${siteConfig.brandName}`}
+  description={`Privacy policy for ${siteConfig.brandName}.`}
+>
+  <section class="legal-sec section-pad">
+    <div class="shell legal-inner">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Legal</span>
+      </div>
+      <h1 class="legal-title">Privacy Policy</h1>
+      <p class="legal-updated">Last updated: December 2026</p>
+
+      <div class="legal-card glass-card">
+        <h2>1. Overview</h2>
+        <p>
+          This website represents <strong>{siteConfig.brandName}</strong> and provides
+          information about website design, AI agent development, banner design, and
+          logo design services.
+        </p>
+
+        <h2>2. Enquiry Form Data</h2>
+        <p>
+          In this current static build, project enquiry forms are validated locally in
+          your browser and do not automatically transmit or store data on a remote
+          database. If you choose to send a prefilled WhatsApp message or email, that
+          communication takes place through the respective external platform.
+        </p>
+
+        <h2>3. Local Assets &amp; Tracking</h2>
+        <p>
+          Typography and visual assets are self-hosted directly within the site build.
+          No third-party advertising trackers are included in this release.
+        </p>
+
+        <h2>4. External Services</h2>
+        <p>
+          Clicking WhatsApp or email contact links directs you to external applications
+          that operate under their own privacy policies.
+        </p>
+
+        <a href="/#contact" class="btn-fx btn-gradient" style="width:fit-content; margin-top:0.75rem;">
+          <span>Back to Enquiry</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-sec {
+    padding-top: calc(var(--nav-height) + clamp(3rem, 6vw, 5rem));
+  }
+
+  .legal-inner {
+    max-width: 56rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .legal-title {
+    font-size: var(--text-display);
+  }
+
+  .legal-updated {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .legal-card {
+    padding: clamp(1.6rem, 3.2vw, 2.8rem);
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .legal-card h2 {
+    font-size: var(--text-xl);
+    margin-top: 0.75rem;
+  }
+
+  .legal-card h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-card p {
+    font-size: var(--text-base);
+    line-height: 1.72;
+    color: var(--text-secondary);
+  }
+</style>

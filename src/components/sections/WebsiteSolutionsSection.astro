@@ -1,0 +1,642 @@
+---
+const staticIdeal = [
+  'Small Businesses',
+  'Clinics & Hospitals',
+  'Restaurants & Cafés',
+  'Personal Brands',
+  'Service Providers',
+  'Local Shops',
+  'Portfolio Websites',
+];
+
+const dynamicIdeal = [
+  'E-commerce Stores',
+  'Online Booking Systems',
+  'Food Delivery Platforms',
+  'Customer Portals',
+  'Educational Platforms',
+  'Business Management Systems',
+  'Membership Websites',
+];
+---
+
+<section id="solutions" class="ws-section section-pad" aria-labelledby="ws-title">
+  <div class="shell ws-shell">
+    <header class="ws-head">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>WEBSITE SOLUTIONS</span>
+      </p>
+      <h2 id="ws-title" class="ws-title">
+        Choose the Right Website<br />
+        for <span class="gradient-text">Your Business.</span>
+      </h2>
+      <p class="ws-subtitle">
+        See the difference between a clean information website and an interactive
+        ordering platform — switch below to watch each demonstration.
+      </p>
+
+      <!-- Sliding Pill Toggle -->
+      <div class="ws-toggle" role="tablist" aria-label="Compare static and dynamic websites" data-ws-toggle>
+        <span class="ws-slider" aria-hidden="true" data-ws-slider></span>
+        <button
+          type="button"
+          role="tab"
+          id="ws-tab-static"
+          aria-selected="true"
+          aria-controls="ws-panel-static"
+          tabindex="0"
+          class="ws-tab is-active"
+          data-ws-tab="static"
+        >
+          Static Website
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="ws-tab-dynamic"
+          aria-selected="false"
+          aria-controls="ws-panel-dynamic"
+          tabindex="-1"
+          class="ws-tab"
+          data-ws-tab="dynamic"
+        >
+          Dynamic Website
+        </button>
+      </div>
+    </header>
+
+    <!-- Two-column Comparison Container -->
+    <div class="ws-card">
+      <!-- Left: Native-aspect Uncropped Video Demonstration -->
+      <div class="ws-media" data-ws-media data-mode="static">
+        <video
+          class="ws-video ws-video-static is-active"
+          data-ws-video="static"
+          src="/solutions/static-website-demo.mp4"
+          poster="/solutions/static-website-demo-poster.webp"
+          width="1280"
+          height="720"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-label="Static café website demonstration video"
+        ></video>
+
+        <video
+          class="ws-video ws-video-dynamic"
+          data-ws-video="dynamic"
+          data-src="/solutions/dynamic-website-demo.mp4"
+          poster="/solutions/dynamic-website-demo-poster.webp"
+          width="1280"
+          height="720"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-label="Dynamic sneaker store website demonstration video"
+        ></video>
+
+        <button
+          type="button"
+          class="ws-play-btn"
+          data-ws-playbtn
+          aria-label="Pause demonstration video"
+          aria-pressed="false"
+        >
+          <svg class="ws-icon-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="5" y="4" width="3.5" height="12" rx="1" />
+            <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+          </svg>
+          <svg class="ws-icon-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M6 4.2a.8.8 0 0 1 1.2-.7l8.6 5.8a.8.8 0 0 1 0 1.4l-8.6 5.8A.8.8 0 0 1 6 15.8V4.2Z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right: Synchronized Information & CTA -->
+      <div class="ws-copy">
+        <div
+          id="ws-panel-static"
+          role="tabpanel"
+          aria-labelledby="ws-tab-static"
+          class="ws-panel is-active"
+          data-ws-panel="static"
+        >
+          <p class="ws-meta">STATIC WEBSITE • STARTING AT ₹5,000</p>
+          <h3 class="ws-heading">Simple, fast, and built to present your business clearly.</h3>
+          <p class="ws-desc">
+            Showcase your business, services, products, prices and contact
+            information through a beautifully designed website that makes a
+            strong first impression.
+          </p>
+          <p class="ws-ideal-label">Ideal for:</p>
+          <ul class="ws-tags">
+            {staticIdeal.map((item) => <li>{item}</li>)}
+          </ul>
+          <a
+            href="#contact"
+            class="btn-fx btn-gradient ws-cta"
+            data-select-service="Static Website"
+            data-magnetic
+          >
+            <span>Request a Static Website</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div
+          id="ws-panel-dynamic"
+          role="tabpanel"
+          aria-labelledby="ws-tab-dynamic"
+          class="ws-panel"
+          data-ws-panel="dynamic"
+        >
+          <p class="ws-meta">DYNAMIC WEBSITE • STARTING AT ₹10,000+</p>
+          <h3 class="ws-heading">Built for interaction, automation and business growth.</h3>
+          <p class="ws-desc">
+            Allow customers to create accounts, explore products, place orders,
+            book appointments and make payments while you manage your business
+            through a powerful dashboard.
+          </p>
+          <p class="ws-ideal-label">Ideal for:</p>
+          <ul class="ws-tags">
+            {dynamicIdeal.map((item) => <li>{item}</li>)}
+          </ul>
+          <a
+            href="#contact"
+            class="btn-fx btn-gradient ws-cta"
+            data-select-service="Dynamic Website"
+            data-magnetic
+          >
+            <span>Request a Dynamic Website</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initWebsiteSolutions() {
+    const root = document.querySelector<HTMLElement>('#solutions.ws-section');
+    if (!root || root.dataset.wsReady) return;
+    root.dataset.wsReady = '1';
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ws-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-ws-panel]'));
+    const slider = root.querySelector<HTMLElement>('[data-ws-slider]');
+    const mediaBox = root.querySelector<HTMLElement>('[data-ws-media]');
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-ws-playbtn]');
+    const videos: Record<string, HTMLVideoElement | null> = {
+      static: root.querySelector<HTMLVideoElement>('[data-ws-video="static"]'),
+      dynamic: root.querySelector<HTMLVideoElement>('[data-ws-video="dynamic"]'),
+    };
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeKey: 'static' | 'dynamic' = 'static';
+    let inView = false;
+    let userPaused = reduced.matches;
+
+    const updatePlayBtn = () => {
+      if (!playBtn) return;
+      playBtn.classList.toggle('is-paused', userPaused);
+      playBtn.setAttribute('aria-pressed', String(userPaused));
+      playBtn.setAttribute('aria-label', userPaused ? 'Play demonstration video' : 'Pause demonstration video');
+    };
+
+    const ensureSrc = (v: HTMLVideoElement | null) => {
+      if (!v) return;
+      if (!v.getAttribute('src') && v.dataset.src) {
+        v.setAttribute('src', v.dataset.src);
+        v.load();
+      }
+    };
+
+    const syncPlayback = (restartActive = false) => {
+      const activeVid = videos[activeKey];
+      const otherKey = activeKey === 'static' ? 'dynamic' : 'static';
+      const otherVid = videos[otherKey];
+
+      if (otherVid) {
+        otherVid.pause();
+      }
+
+      if (!activeVid) return;
+      activeVid.muted = true;
+      activeVid.defaultMuted = true;
+      ensureSrc(activeVid);
+
+      if (restartActive) {
+        try {
+          activeVid.currentTime = 0;
+        } catch {}
+      }
+
+      if (inView && !userPaused && !document.hidden) {
+        const p = activeVid.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        activeVid.pause();
+      }
+    };
+
+    const selectMode = (key: 'static' | 'dynamic', focusTab = false) => {
+      if (activeKey === key) return;
+      activeKey = key;
+
+      if (mediaBox) {
+        mediaBox.dataset.mode = key;
+      }
+
+      if (slider) {
+        slider.style.transform = key === 'dynamic' ? 'translateX(100%)' : 'translateX(0%)';
+      }
+
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.wsTab === key;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        if (isActive && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('is-active', panel.dataset.wsPanel === key);
+      });
+
+      Object.entries(videos).forEach(([k, vid]) => {
+        vid?.classList.toggle('is-active', k === key);
+      });
+
+      syncPlayback(true);
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.wsTab === 'dynamic' ? 'dynamic' : 'static';
+        selectMode(key);
+      });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          selectMode(next.dataset.wsTab === 'dynamic' ? 'dynamic' : 'static', true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          selectMode('static', true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          selectMode('dynamic', true);
+        }
+      });
+    });
+
+    playBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updatePlayBtn();
+      syncPlayback(false);
+    });
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayback(false);
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(root);
+
+    const onVis = () => syncPlayback(false);
+    document.addEventListener('visibilitychange', onVis);
+
+    const onReduced = () => {
+      if (reduced.matches) userPaused = true;
+      updatePlayBtn();
+      syncPlayback(false);
+    };
+    reduced.addEventListener('change', onReduced);
+
+    updatePlayBtn();
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        io.disconnect();
+        document.removeEventListener('visibilitychange', onVis);
+        reduced.removeEventListener('change', onReduced);
+        videos.static?.pause();
+        videos.dynamic?.pause();
+        delete root.dataset.wsReady;
+      },
+      { once: true }
+    );
+  }
+
+  initWebsiteSolutions();
+  document.addEventListener('astro:page-load', initWebsiteSolutions);
+</script>
+
+<style>
+  .ws-section {
+    position: relative;
+    overflow: clip;
+  }
+
+  .ws-shell {
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 3.8vw, 3rem);
+  }
+
+  .ws-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.05rem;
+    max-width: 46rem;
+  }
+
+  .ws-title {
+    font-size: clamp(2.15rem, 1.45rem + 3vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.036em;
+  }
+
+  .ws-subtitle {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 50ch;
+  }
+
+  /* Sliding pill toggle */
+  .ws-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    margin-top: 0.45rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(186, 165, 255, 0.22);
+    width: min(100%, 380px);
+    box-shadow: 0 10px 30px -18px rgba(130, 87, 255, 0.45);
+  }
+
+  .ws-slider {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    bottom: 5px;
+    width: calc(50% - 5px);
+    border-radius: 9999px;
+    background: var(--gradient-signature);
+    box-shadow: 0 8px 24px -6px rgba(130, 87, 255, 0.72);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .ws-tab {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    padding: 0.72rem 1rem;
+    min-height: 44px;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-size: clamp(0.84rem, 0.78rem + 0.2vw, 0.95rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: color 300ms ease;
+  }
+
+  .ws-tab.is-active {
+    color: #ffffff;
+  }
+
+  .ws-tab:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  /* Two-column comparison container */
+  .ws-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.6rem, 3.2vw, 3rem);
+    align-items: center;
+    padding: clamp(1.25rem, 2.8vw, 2.4rem);
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(28, 22, 48, 0.62), rgba(11, 10, 18, 0.86));
+    border: 1px solid rgba(186, 165, 255, 0.2);
+    box-shadow:
+      0 26px 70px -34px rgba(130, 87, 255, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  @media (min-width: 900px) {
+    .ws-card {
+      grid-template-columns: 1.42fr 1fr; /* ~59% video / ~41% content */
+      gap: clamp(2rem, 3.4vw, 3rem);
+    }
+  }
+
+  /* Native 16:9 uncropped video stage (identical for both Static & Dynamic tabs) */
+  .ws-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #090810;
+    border: 1px solid rgba(186, 165, 255, 0.26);
+    box-shadow:
+      0 22px 54px -24px rgba(0, 0, 0, 0.9),
+      0 0 48px -18px rgba(130, 87, 255, 0.45);
+    justify-self: center;
+  }
+
+  .ws-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #090810;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 400ms ease, visibility 400ms ease;
+  }
+
+  .ws-video-static,
+  .ws-video-dynamic {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ws-video.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Discreet accessible play/pause control — centered over the Gemini sparkle on both 16:9 demos */
+  .ws-play-btn {
+    position: absolute;
+    left: 90.55%;
+    top: 83.33%;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: #0d0a1a;
+    color: #f7f7fa;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transform: translate(-50%, -50%);
+    transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+  }
+
+  .ws-play-btn:hover {
+    background: #8257ff;
+    border-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .ws-play-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ws-icon-play {
+    display: none;
+  }
+
+  .ws-play-btn.is-paused .ws-icon-pause {
+    display: none;
+  }
+
+  .ws-play-btn.is-paused .ws-icon-play {
+    display: block;
+  }
+
+  /* Right content panels */
+  .ws-copy {
+    position: relative;
+    min-width: 0;
+  }
+
+  .ws-panel {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .ws-panel.is-active {
+    display: flex;
+    animation: wsPanelIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes wsPanelIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-slider,
+    .ws-video,
+    .ws-panel.is-active {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  .ws-meta {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .ws-heading {
+    font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    color: var(--text-primary);
+  }
+
+  .ws-desc {
+    font-size: var(--text-base);
+    line-height: 1.66;
+    color: var(--text-secondary);
+    max-width: 48ch;
+  }
+
+  .ws-ideal-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .ws-tags {
+    list-style: none;
+    margin: 0 0 0.45rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.48rem;
+  }
+
+  .ws-tags li {
+    font-size: 0.82rem;
+    padding: 0.38rem 0.84rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: var(--text-primary);
+  }
+
+  .ws-cta {
+    margin-top: 0.35rem;
+    padding: 0.98rem 1.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .ws-card {
+      padding: 0.9rem;
+      border-radius: 20px;
+    }
+    .ws-media {
+      border-radius: 16px;
+    }
+    .ws-cta {
+      width: 100%;
+    }
+  }
+</style>
