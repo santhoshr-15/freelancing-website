@@ -36,16 +36,12 @@ html:root {
   flex-wrap: wrap;
 }
 
-/* Reserve pricing number width to prevent CLS during count-up animation */
+/* Keep tabular numerals without introducing extra gap between ₹ and amount */
 #pricing [data-count-to] {
   font-variant-numeric: tabular-nums;
   display: inline-block;
-  text-align: right;
-  min-width: 4.52ch;
-}
-
-#pricing [data-count-to='10000'] {
-  min-width: 5.55ch;
+  text-align: left;
+  min-width: auto;
 }
 
 /* Drop heavy fullscreen GPU blur filters — radial gradients remain soft without paint cost */

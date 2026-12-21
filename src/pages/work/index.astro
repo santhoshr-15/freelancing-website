@@ -1,0 +1,1329 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  portfolioCategories,
+  conceptIndustries,
+  getPublishedProjects,
+  logoGalleryItems,
+  bannerGalleryItems,
+} from '../../data/projects';
+
+const allProjects = getPublishedProjects();
+const clientProjects = allProjects.filter((p) => p.category === 'client');
+const conceptProjects = allProjects.filter((p) => p.category === 'concepts');
+const logos = logoGalleryItems.filter((item) => item.published && item.src);
+const banners = bannerGalleryItems.filter((item) => item.published && item.src);
+
+// Dynamic category counts calculated directly from actual data
+const categoryCounts: Record<string, number> = {
+  all: clientProjects.length + conceptProjects.length + logos.length + banners.length,
+  client: clientProjects.length,
+  concepts: conceptProjects.length,
+  logos: logos.length,
+  banners: banners.length,
+};
+
+// Dynamic industry counts calculated directly from actual concept data
+const industryCounts: Record<string, number> = {
+  all: conceptProjects.length,
+};
+for (const c of conceptProjects) {
+  if (c.industrySlug) {
+    industryCounts[c.industrySlug] = (industryCounts[c.industrySlug] || 0) + 1;
+  }
+}
+
+// Hide unfinished creative collection tabs when no real assets exist
+const visibleCategories = portfolioCategories.filter((cat) => {
+  if (cat.id === 'logos') return logos.length > 0;
+  if (cat.id === 'banners') return banners.length > 0;
+  return true;
+});
+
+const portfolioPayload = JSON.stringify({
+  projects: allProjects,
+  logos,
+  banners,
+});
+---
+
+<BaseLayout
+  title="Our Work — MITHOS"
+  description="Explore completed client websites and industry-specific website concepts built for healthcare, wedding halls, cafés, fashion brands, and construction businesses."
+>
+  <section class="work-hero">
+    <div class="shell work-hero-inner">
+      <div class="work-eyebrow">
+        <span aria-hidden="true">✦</span>
+        <span>OUR PORTFOLIO</span>
+      </div>
+      <h1 class="work-title">
+        Ideas We&apos;ve <span class="gradient-text">Brought to Life.</span>
+      </h1>
+      <p class="work-sub">
+        Browse completed live client websites and sample website concepts tailored for different
+        industries and business needs.
+      </p>
+
+      <!-- Primary Category Filter Tabs (with dynamic counts) -->
+      <div
+        class="work-filters"
+        role="tablist"
+        aria-label="Filter portfolio by category"
+        data-work-filters
+      >
+        {visibleCategories.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['wf-tab', idx === 0 && 'is-active']}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-filter-btn={cat.id}
+            tabindex={idx === 0 ? 0 : -1}
+          >
+            <span>{cat.label}</span>
+            <span class="wf-count">{categoryCounts[cat.id] ?? 0}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Secondary Industry Filter Bar (visible when Website Concepts is active) -->
+      <div
+        class="industry-filters"
+        role="tablist"
+        aria-label="Filter website concepts by industry"
+        data-industry-filters
+        hidden
+      >
+        {conceptIndustries.map((ind, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['ind-tab', idx === 0 && 'is-active']}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-industry-btn={ind.id}
+          >
+            <span>{ind.label}</span>
+            <span class="ind-count">{industryCounts[ind.id] ?? 0}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Projects Group -->
+  <section class="work-band" data-section-group="client">
+    <div class="shell">
+      <div class="wb-head">
+        <div>
+          <p class="wb-kicker">COMPLETED WORK</p>
+          <h2 class="wb-title">Client Projects <span class="wb-count">{clientProjects.length}</span></h2>
+        </div>
+        <p class="wb-note">Live websites delivered for real businesses. Hover on desktop to scroll through each full page.</p>
+      </div>
+
+      <div class="work-grid work-grid-client">
+        {clientProjects.map((project) => (
+          <article
+            class="wk-card wk-card-client"
+            data-project-card={project.slug}
+            data-category="client"
+            data-scroll-preview
+          >
+            <button
+              type="button"
+              class="wk-media-btn"
+              data-open-project={project.slug}
+              aria-label={`View details for ${project.title}`}
+            >
+              <div class="wk-browser-bar" aria-hidden="true">
+                <span class="wk-dots"><i></i><i></i><i></i></span>
+                <span class="wk-url">{project.liveUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+              </div>
+              <div class="wk-media" data-preview-viewport>
+                <img
+                  src={project.desktopImage}
+                  data-fullpage-src={project.fullPageImage}
+                  alt={`${project.title} website screenshot`}
+                  class="wk-preview-img"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </button>
+
+            <div class="wk-body">
+              <div class="wk-meta">
+                <span class="wk-badge wk-badge-client">
+                  {project.liveVerified && <span class="wk-live-dot" aria-hidden="true"></span>}
+                  {project.projectType}
+                </span>
+                <span class="wk-industry">{project.industry}</span>
+              </div>
+              <h3 class="wk-title">{project.title}</h3>
+              <p class="wk-desc">{project.description}</p>
+              <div class="wk-actions">
+                <button
+                  type="button"
+                  class="wk-action wk-action-primary"
+                  data-open-project={project.slug}
+                >
+                  <span>View Project</span>
+                  <span class="wk-arrow" aria-hidden="true">→</span>
+                </button>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="wk-action wk-action-ext"
+                >
+                  <span>Visit Live Website</span>
+                  <span class="wk-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Website Concepts Group -->
+  <section class="work-band" data-section-group="concepts">
+    <div class="shell">
+      <div class="wb-head">
+        <div>
+          <p class="wb-kicker">SAMPLE SHOWCASE</p>
+          <h2 class="wb-title">
+            Website Concepts
+            <span class="wb-count" data-visible-concept-count>{conceptProjects.length}</span>
+          </h2>
+        </div>
+        <p class="wb-note">
+          Demonstration websites created across healthcare, wedding venues, cafés, fashion, and
+          construction.
+        </p>
+      </div>
+
+      <div class="work-grid work-grid-concepts">
+        {conceptProjects.map((project) => (
+          <article
+            class="wk-card"
+            data-project-card={project.slug}
+            data-category="concepts"
+            data-industry={project.industrySlug || ''}
+            data-scroll-preview
+          >
+            <button
+              type="button"
+              class="wk-media-btn"
+              data-open-project={project.slug}
+              aria-label={`View demo for ${project.title}`}
+            >
+              <div class="wk-browser-bar" aria-hidden="true">
+                <span class="wk-dots"><i></i><i></i><i></i></span>
+                <span class="wk-url">{project.subtitle || project.industry}</span>
+              </div>
+              <div class="wk-media" data-preview-viewport>
+                <img
+                  src={project.desktopImage}
+                  data-fullpage-src={project.fullPageImage}
+                  alt={`${project.title} website concept screenshot`}
+                  class="wk-preview-img"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </button>
+
+            <div class="wk-body">
+              <div class="wk-meta">
+                <span class="wk-badge">{project.projectType}</span>
+                <span class="wk-industry">{project.industry}</span>
+              </div>
+              <h3 class="wk-title">{project.title}</h3>
+              <p class="wk-desc">{project.description}</p>
+              <div class="wk-actions">
+                <button
+                  type="button"
+                  class="wk-action wk-action-primary"
+                  data-open-project={project.slug}
+                >
+                  <span>View Project</span>
+                  <span class="wk-arrow" aria-hidden="true">→</span>
+                </button>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="wk-action wk-action-ext"
+                >
+                  <span>View Demo</span>
+                  <span class="wk-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo Design Gallery (hidden until real logo assets exist) -->
+  {logos.length > 0 && (
+    <section class="work-band" data-section-group="logos">
+      <div class="shell">
+        <div class="wb-head">
+          <div>
+            <p class="wb-kicker">BRAND IDENTITY</p>
+            <h2 class="wb-title">Logo Designs <span class="wb-count">{logos.length}</span></h2>
+          </div>
+          <a href="/?service=Logo+Design&project=Logo+Design+Collection#contact" class="wb-cta">
+            Request a Logo Design <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="logo-grid">
+          {logos.map((logo) => (
+            <div class:list={['lg-card', logo.surface === 'light' ? 'is-light' : 'is-dark']}>
+              <div class="lg-canvas">
+                <img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" />
+              </div>
+              <div class="lg-caption">
+                <strong>{logo.title}</strong>
+                <span>{logo.style}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Banner Design Gallery (hidden until real banner assets exist) -->
+  {banners.length > 0 && (
+    <section class="work-band" data-section-group="banners">
+      <div class="shell">
+        <div class="wb-head">
+          <div>
+            <p class="wb-kicker">PROMOTIONAL CREATIVES</p>
+            <h2 class="wb-title">Banner Designs <span class="wb-count">{banners.length}</span></h2>
+          </div>
+          <a href="/?service=Banner+Design&project=Banner+Design+Collection#contact" class="wb-cta">
+            Request a Banner Design <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="banner-masonry">
+          {banners.map((banner) => (
+            <div class="bn-card">
+              <img src={banner.src} alt={banner.alt} loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Project Detail Modal -->
+  <div
+    class="wk-modal"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pm-title"
+    hidden
+  >
+    <div class="wk-modal-backdrop" data-close-modal></div>
+    <div class="wk-modal-dialog" role="document">
+      <div class="pm-topbar">
+        <button type="button" class="pm-back" data-close-modal>
+          <span aria-hidden="true">←</span> Back to Our Work
+        </button>
+
+        <div class="pm-view-toggle" role="group" aria-label="Preview device mode">
+          <button type="button" class="pm-vt is-active" data-preview-mode="desktop">Desktop</button>
+          <button type="button" class="pm-vt" data-preview-mode="mobile">Mobile</button>
+        </div>
+
+        <button type="button" class="pm-close" data-close-modal aria-label="Close project details">
+          ×
+        </button>
+      </div>
+
+      <div class="pm-content">
+        <div class="pm-stage">
+          <div class="pm-frame is-desktop" data-pm-frame></div>
+        </div>
+
+        <div class="pm-info">
+          <div class="pm-meta-row">
+            <span class="wk-badge" data-pm-badge></span>
+            <span class="pm-industry" data-pm-industry></span>
+          </div>
+          <h2 id="pm-title" class="pm-title" data-pm-title></h2>
+          <p class="pm-subtitle" data-pm-subtitle></p>
+          <p class="pm-overview" data-pm-overview></p>
+
+          <div class="pm-cta-box">
+            <p class="pm-cta-prompt" data-pm-prompt></p>
+            <div class="pm-actions">
+              <a class="btn-fx btn-gradient" data-pm-enquire href="/#contact">
+                <span data-pm-enquire-label>Get a Similar Website</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn-fx btn-glass" data-pm-live target="_blank" rel="noopener noreferrer">
+                <span data-pm-live-label>Visit Live Website</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="portfolio-data" set:html={portfolioPayload}></script>
+</BaseLayout>
+
+<script>
+  interface ProjectItem {
+    slug: string;
+    title: string;
+    subtitle?: string;
+    category: 'client' | 'concepts' | 'logos' | 'banners';
+    projectType: string;
+    industry: string;
+    industrySlug?: string;
+    overview: string;
+    desktopImage: string;
+    fullPageImage: string;
+    mobileImage: string;
+    liveUrl: string;
+    liveVerified: boolean;
+    enquiryService: string;
+  }
+
+  const raw = document.getElementById('portfolio-data')?.textContent;
+  const data: { projects: ProjectItem[] } = raw ? JSON.parse(raw) : { projects: [] };
+
+  // ---------------- Primary & Secondary Filtering ----------------
+  const filterTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'));
+  const industryBar = document.querySelector<HTMLElement>('[data-industry-filters]');
+  const industryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-industry-btn]'));
+
+  const clientGroup = document.querySelector<HTMLElement>('[data-section-group="client"]');
+  const conceptsGroup = document.querySelector<HTMLElement>('[data-section-group="concepts"]');
+  const logosGroup = document.querySelector<HTMLElement>('[data-section-group="logos"]');
+  const bannersGroup = document.querySelector<HTMLElement>('[data-section-group="banners"]');
+
+  const conceptCards = Array.from(document.querySelectorAll<HTMLElement>('[data-category="concepts"]'));
+  const conceptCountBadge = document.querySelector<HTMLElement>('[data-visible-concept-count]');
+
+  const validCats = new Set(['all', 'client', 'concepts', 'logos', 'banners']);
+  let activeCategory = 'all';
+  let activeIndustry = 'all';
+
+  const applyFilters = (cat: string, industry = 'all', syncUrl = true) => {
+    activeCategory = validCats.has(cat) ? cat : 'all';
+    activeIndustry = activeCategory === 'concepts' ? industry : 'all';
+
+    filterTabs.forEach((tab) => {
+      const active = tab.dataset.filterBtn === activeCategory;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+
+    if (industryBar) {
+      industryBar.hidden = activeCategory !== 'concepts';
+    }
+
+    industryTabs.forEach((tab) => {
+      const active = tab.dataset.industryBtn === activeIndustry;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    if (clientGroup) clientGroup.hidden = !(activeCategory === 'all' || activeCategory === 'client');
+    if (conceptsGroup) conceptsGroup.hidden = !(activeCategory === 'all' || activeCategory === 'concepts');
+    if (logosGroup) logosGroup.hidden = !(activeCategory === 'all' || activeCategory === 'logos');
+    if (bannersGroup) bannersGroup.hidden = !(activeCategory === 'all' || activeCategory === 'banners');
+
+    let shownConcepts = 0;
+    conceptCards.forEach((card) => {
+      const match = activeIndustry === 'all' || card.dataset.industry === activeIndustry;
+      card.hidden = !match;
+      if (match) shownConcepts++;
+    });
+    if (conceptCountBadge) conceptCountBadge.textContent = String(shownConcepts);
+
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      if (activeCategory === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', activeCategory);
+      if (activeIndustry === 'all' || activeCategory !== 'concepts') url.searchParams.delete('industry');
+      else url.searchParams.set('industry', activeIndustry);
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
+  filterTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      applyFilters(tab.dataset.filterBtn || 'all', 'all');
+    });
+    tab.addEventListener('keydown', (e) => {
+      let targetIdx = -1;
+      if (e.key === 'ArrowRight') targetIdx = (idx + 1) % filterTabs.length;
+      if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + filterTabs.length) % filterTabs.length;
+      if (e.key === 'Home') targetIdx = 0;
+      if (e.key === 'End') targetIdx = filterTabs.length - 1;
+      if (targetIdx >= 0) {
+        e.preventDefault();
+        filterTabs[targetIdx].focus();
+        applyFilters(filterTabs[targetIdx].dataset.filterBtn || 'all', 'all');
+      }
+    });
+  });
+
+  industryTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      applyFilters('concepts', tab.dataset.industryBtn || 'all');
+    });
+  });
+
+  // ---------------- Desktop Hover Full-Page Scroll Preview ----------------
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (supportsHover && !reducedMotion) {
+    document.querySelectorAll<HTMLElement>('[data-scroll-preview]').forEach((card) => {
+      const viewport = card.querySelector<HTMLElement>('[data-preview-viewport]');
+      const img = card.querySelector<HTMLImageElement>('.wk-preview-img');
+      if (!viewport || !img) return;
+
+      const desktopSrc = img.getAttribute('src') || '';
+      const fullpageSrc = img.dataset.fullpageSrc || '';
+      let hovering = false;
+      let loadedFull = false;
+
+      const startScroll = () => {
+        if (!hovering) return;
+        const maxShift = Math.max(0, img.offsetHeight - viewport.clientHeight);
+        if (maxShift <= 8) return;
+        const duration = Math.min(Math.max(maxShift / 260, 3.2), 11);
+        img.style.transition = `transform ${duration.toFixed(2)}s cubic-bezier(0.32, 0.08, 0.25, 1)`;
+        img.style.transform = `translate3d(0, -${maxShift}px, 0)`;
+      };
+
+      card.addEventListener('pointerenter', () => {
+        hovering = true;
+        if (fullpageSrc && !loadedFull) {
+          const preloader = new Image();
+          preloader.src = fullpageSrc;
+          preloader.onload = () => {
+            loadedFull = true;
+            img.src = fullpageSrc;
+            requestAnimationFrame(() => startScroll());
+          };
+          preloader.onerror = () => {
+            if (desktopSrc) img.src = desktopSrc;
+          };
+        } else {
+          startScroll();
+        }
+      });
+
+      card.addEventListener('pointerleave', () => {
+        hovering = false;
+        img.style.transition = 'transform 680ms cubic-bezier(0.22, 1, 0.36, 1)';
+        img.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+  }
+
+  // ---------------- Project Detail Modal ----------------
+  const modal = document.getElementById('project-modal');
+  const pmFrame = modal?.querySelector<HTMLElement>('[data-pm-frame]');
+  const pmBadge = modal?.querySelector<HTMLElement>('[data-pm-badge]');
+  const pmIndustry = modal?.querySelector<HTMLElement>('[data-pm-industry]');
+  const pmTitle = modal?.querySelector<HTMLElement>('[data-pm-title]');
+  const pmSubtitle = modal?.querySelector<HTMLElement>('[data-pm-subtitle]');
+  const pmOverview = modal?.querySelector<HTMLElement>('[data-pm-overview]');
+  const pmPrompt = modal?.querySelector<HTMLElement>('[data-pm-prompt]');
+  const pmEnquire = modal?.querySelector<HTMLAnchorElement>('[data-pm-enquire]');
+  const pmEnquireLabel = modal?.querySelector<HTMLElement>('[data-pm-enquire-label]');
+  const pmLive = modal?.querySelector<HTMLAnchorElement>('[data-pm-live]');
+  const pmLiveLabel = modal?.querySelector<HTMLElement>('[data-pm-live-label]');
+  const previewModeBtns = Array.from(modal?.querySelectorAll<HTMLButtonElement>('[data-preview-mode]') || []);
+
+  let activeProject: ProjectItem | null = null;
+  let lastTrigger: HTMLElement | null = null;
+
+  const renderModalPreview = (mode: 'desktop' | 'mobile') => {
+    if (!pmFrame || !activeProject) return;
+    pmFrame.classList.toggle('is-mobile', mode === 'mobile');
+    pmFrame.classList.toggle('is-desktop', mode === 'desktop');
+
+    previewModeBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.previewMode === mode);
+    });
+
+    pmFrame.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = mode === 'mobile' ? activeProject.mobileImage : activeProject.desktopImage;
+    img.alt = `${activeProject.title} ${mode} screenshot`;
+    img.className = 'pm-media';
+    img.decoding = 'async';
+    pmFrame.appendChild(img);
+  };
+
+  const openProjectModal = (slug: string, trigger?: HTMLElement | null) => {
+    const project = data.projects.find((p) => p.slug === slug);
+    if (!project || !modal) return;
+    activeProject = project;
+    lastTrigger = trigger || null;
+
+    const isClient = project.category === 'client';
+
+    if (pmBadge) {
+      pmBadge.textContent = project.projectType;
+      pmBadge.classList.toggle('wk-badge-client', isClient);
+    }
+    if (pmIndustry) pmIndustry.textContent = project.industry;
+    if (pmTitle) pmTitle.textContent = project.title;
+    if (pmSubtitle) {
+      pmSubtitle.textContent = project.subtitle || '';
+      pmSubtitle.hidden = !project.subtitle;
+    }
+    if (pmOverview) pmOverview.textContent = project.overview;
+
+    if (pmPrompt) {
+      pmPrompt.textContent = isClient
+        ? 'Interested in a similar website?'
+        : 'Want this design for your business?';
+    }
+    if (pmEnquireLabel) {
+      pmEnquireLabel.textContent = isClient ? 'Get a Similar Website' : 'Customise This Design';
+    }
+    if (pmEnquire) {
+      const qs = new URLSearchParams({
+        service: project.enquiryService,
+        project: project.title,
+        url: project.liveUrl,
+        type: project.category,
+      });
+      pmEnquire.href = `/?${qs.toString()}#contact`;
+    }
+
+    if (pmLive && pmLiveLabel) {
+      pmLive.href = project.liveUrl;
+      pmLiveLabel.textContent = isClient ? 'Visit Live Website' : 'View Live Demo';
+    }
+
+    renderModalPreview('desktop');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', slug);
+    window.history.replaceState({}, '', url.toString());
+
+    modal.querySelector<HTMLButtonElement>('.pm-back')?.focus();
+  };
+
+  const closeProjectModal = () => {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    activeProject = null;
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('project');
+    window.history.replaceState({}, '', url.toString());
+
+    lastTrigger?.focus();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openProjectModal(btn.dataset.openProject || '', btn);
+    });
+  });
+
+  modal?.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', closeProjectModal);
+  });
+
+  previewModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderModalPreview(btn.dataset.previewMode === 'mobile' ? 'mobile' : 'desktop');
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeProjectModal();
+  });
+
+  // Initial URL query hydration
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get('category') || 'all';
+  const initialIndustry = params.get('industry') || 'all';
+  applyFilters(initialCat, initialIndustry, false);
+
+  const initialProject = params.get('project');
+  if (initialProject) openProjectModal(initialProject);
+</script>
+
+<style>
+  .work-hero {
+    padding: clamp(7.2rem, 11vw, 9.5rem) 0 clamp(2rem, 4vw, 3rem);
+    text-align: center;
+  }
+
+  .work-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .work-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent-highlight);
+    margin-bottom: 14px;
+  }
+
+  .work-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #f7f7fa;
+    max-width: 18ch;
+  }
+
+  .work-sub {
+    margin-top: 16px;
+    max-width: 660px;
+    font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Primary Category Filter Pills */
+  .work-filters {
+    margin-top: clamp(1.5rem, 2.8vw, 2.2rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 9999px;
+    background: rgba(16, 12, 34, 0.8);
+    border: 1px solid rgba(186, 165, 255, 0.22);
+    backdrop-filter: blur(18px);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .work-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wf-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.18rem;
+    border-radius: 9999px;
+    border: 0;
+    background: transparent;
+    color: rgba(247, 247, 250, 0.76);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 260ms ease, color 220ms ease, box-shadow 260ms ease;
+  }
+
+  .wf-tab:hover {
+    color: #ffffff;
+  }
+
+  .wf-tab.is-active {
+    background: linear-gradient(135deg, #4169ff, #8257ff, #baa5ff);
+    color: #ffffff;
+    box-shadow: 0 8px 24px -8px rgba(130, 87, 255, 0.72);
+  }
+
+  .wf-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.14rem 0.48rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+  }
+
+  /* Secondary Industry Filter Pills */
+  .industry-filters {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    max-width: 100%;
+  }
+
+  .industry-filters[hidden] {
+    display: none;
+  }
+
+  .ind-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.46rem 0.92rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(186, 165, 255, 0.22);
+    background: rgba(16, 12, 34, 0.56);
+    color: rgba(247, 247, 250, 0.76);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 220ms ease, border-color 220ms ease, color 220ms ease;
+  }
+
+  .ind-tab:hover {
+    color: #ffffff;
+    border-color: rgba(186, 165, 255, 0.5);
+  }
+
+  .ind-tab.is-active {
+    background: rgba(130, 87, 255, 0.28);
+    border-color: rgba(186, 165, 255, 0.65);
+    color: #ffffff;
+  }
+
+  .ind-count {
+    font-size: 0.68rem;
+    opacity: 0.78;
+  }
+
+  .work-band {
+    padding: clamp(2rem, 4vw, 3.2rem) 0;
+  }
+
+  .work-band[hidden] {
+    display: none;
+  }
+
+  .wb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(1.3rem, 2.5vw, 2rem);
+  }
+
+  .wb-kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-highlight);
+    margin-bottom: 6px;
+  }
+
+  .wb-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    letter-spacing: -0.025em;
+  }
+
+  .wb-count {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.2);
+    border: 1px solid rgba(186, 165, 255, 0.34);
+    color: var(--accent-highlight);
+  }
+
+  .wb-note {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    max-width: 44ch;
+  }
+
+  .wb-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f7f7fa;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Grids */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.1rem, 2vw, 1.5rem);
+  }
+
+  @media (min-width: 720px) {
+    .work-grid-client {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work-grid-concepts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .work-grid-concepts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .wk-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    overflow: hidden;
+    background: rgba(15, 13, 28, 0.8);
+    border: 1px solid rgba(186, 165, 255, 0.16);
+    box-shadow: 0 22px 54px -28px rgba(0, 0, 0, 0.85);
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 340ms ease;
+  }
+
+  .wk-card[hidden] {
+    display: none;
+  }
+
+  .wk-media-btn {
+    padding: 0;
+    border: 0;
+    background: #0a0912;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .wk-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    width: 100%;
+  }
+
+  .wk-dots {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .wk-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.22);
+    display: block;
+  }
+
+  .wk-url {
+    font-size: 0.7rem;
+    color: rgba(247, 247, 250, 0.52);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wk-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0c18;
+  }
+
+  .wk-preview-img {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  .wk-body {
+    padding: 1.15rem 1.3rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+  }
+
+  .wk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .wk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.26rem 0.66rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.18);
+    border: 1px solid rgba(186, 165, 255, 0.3);
+    color: var(--accent-highlight);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .wk-badge-client {
+    background: rgba(65, 105, 255, 0.18);
+    border-color: rgba(186, 165, 255, 0.42);
+    color: #f4f1ff;
+  }
+
+  .wk-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #36d399;
+    box-shadow: 0 0 0 3px rgba(54, 211, 153, 0.2);
+  }
+
+  .wk-industry {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .wk-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: #f7f7fa;
+  }
+
+  .wk-desc {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .wk-actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .wk-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 220ms ease;
+  }
+
+  .wk-action-primary { color: var(--accent-highlight); }
+  .wk-action-primary:hover { color: #ffffff; }
+  .wk-action-ext { color: var(--text-secondary); }
+  .wk-action-ext:hover { color: #ffffff; }
+
+  .wk-arrow {
+    display: inline-block;
+    transition: transform 240ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .wk-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(186, 165, 255, 0.48);
+      box-shadow: 0 28px 64px -26px rgba(130, 87, 255, 0.36);
+    }
+    .wk-card:hover .wk-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  /* Project Detail Modal */
+  .wk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.75rem, 2vw, 1.8rem);
+  }
+
+  .wk-modal[hidden] {
+    display: none;
+  }
+
+  .wk-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 5, 14, 0.86);
+    backdrop-filter: blur(14px);
+  }
+
+  .wk-modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(1160px, 100%);
+    max-height: 92vh;
+    overflow: auto;
+    border-radius: 26px;
+    background: #100d20;
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.25rem;
+    background: rgba(16, 13, 32, 0.94);
+    border-bottom: 1px solid rgba(186, 165, 255, 0.14);
+    backdrop-filter: blur(12px);
+  }
+
+  .pm-back {
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .pm-view-toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .pm-vt {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.38rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pm-vt.is-active {
+    background: linear-gradient(135deg, #4169ff, #8257ff);
+    color: #ffffff;
+  }
+
+  .pm-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .pm-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: clamp(1.2rem, 2.5vw, 2rem);
+  }
+
+  @media (min-width: 920px) {
+    .pm-content {
+      grid-template-columns: 1.3fr 0.9fr;
+      align-items: start;
+    }
+  }
+
+  .pm-stage {
+    display: flex;
+    justify-content: center;
+  }
+
+  .pm-frame {
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(186, 165, 255, 0.24);
+    background: #07060f;
+    transition: max-width 320ms ease;
+  }
+
+  .pm-frame.is-desktop {
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .pm-frame.is-mobile {
+    max-width: 310px;
+    aspect-ratio: 390 / 844;
+  }
+
+  .pm-frame :global(.pm-media) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .pm-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .pm-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .pm-industry {
+    font-size: 0.8rem;
+    color: var(--accent-highlight);
+    font-weight: 600;
+  }
+
+  .pm-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    line-height: 1.14;
+  }
+
+  .pm-subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(247, 247, 250, 0.72);
+  }
+
+  .pm-overview {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .pm-cta-box {
+    margin-top: 0.5rem;
+    padding: 1.15rem;
+    border-radius: 16px;
+    background: rgba(130, 87, 255, 0.08);
+    border: 1px solid rgba(186, 165, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pm-cta-prompt {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f7f7fa;
+  }
+
+  .pm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* Optional creative galleries */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .lg-card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(186, 165, 255, 0.18);
+    background: #120f24;
+  }
+  .lg-card.is-light {
+    background: #f5f4f8;
+    color: #161229;
+  }
+  .lg-canvas {
+    aspect-ratio: 1;
+    padding: 18%;
+    display: grid;
+    place-items: center;
+  }
+  .lg-canvas img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lg-caption { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 2px; }
+  .banner-masonry { columns: 1; column-gap: 1.2rem; }
+  @media (min-width: 640px) { .banner-masonry { columns: 2; } }
+  @media (min-width: 1024px) { .banner-masonry { columns: 3; } }
+  .bn-card { break-inside: avoid; margin-bottom: 1.2rem; border-radius: 18px; overflow: hidden; }
+  .bn-card img { width: 100%; height: auto; display: block; }
+</style>

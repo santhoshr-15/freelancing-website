@@ -1,0 +1,451 @@
+---
+import type { PortfolioProject } from '../../data/projects';
+
+interface Props {
+  project: PortfolioProject;
+  mode?: 'card' | 'modal';
+}
+
+const { project, mode = 'card' } = Astro.props;
+const hasRealMedia = Boolean(project.previewVideo || project.thumbnail || project.desktopImage);
+const imgSrc = project.thumbnail || project.desktopImage;
+---
+
+<div
+  class:list={['pv-wrap', `pv-motif-${project.motif}`, `pv-mode-${mode}`]}
+  style={`--pv-accent:${project.accent}; background:${project.surfaceBg};`}
+>
+  {hasRealMedia ? (
+    project.previewVideo ? (
+      <video
+        class="pv-media pv-video"
+        src={project.previewVideo}
+        poster={imgSrc}
+        muted
+        loop
+        playsinline
+        preload="none"
+        data-pv-video
+        aria-label={`${project.title} preview video`}
+      ></video>
+    ) : (
+      <img
+        class="pv-media pv-img"
+        src={imgSrc}
+        alt={`${project.title} website preview`}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  ) : (
+    <div class="pv-placeholder" aria-hidden="true">
+      {project.motif === 'client-a' && (
+        <div class="pv-browser">
+          <div class="pv-bar"><span></span><span></span><span></span><em>Replace with Client Preview</em></div>
+          <div class="pv-canvas pv-c-a">
+            <div class="pv-block-pill"></div>
+            <div class="pv-block-h1"></div>
+            <div class="pv-block-h1 short"></div>
+            <div class="pv-block-row">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {project.motif === 'client-b' && (
+        <div class="pv-browser">
+          <div class="pv-bar"><span></span><span></span><span></span><em>Replace with Client Preview</em></div>
+          <div class="pv-canvas pv-c-b">
+            <div class="pv-split">
+              <div class="pv-split-left">
+                <div class="pv-block-pill"></div>
+                <div class="pv-block-h1"></div>
+                <div class="pv-block-btn"></div>
+              </div>
+              <div class="pv-split-right"></div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {project.motif === 'dental' && (
+        <div class="pv-browser">
+          <div class="pv-bar"><span></span><span></span><span></span><em>Dental Clinic Concept</em></div>
+          <div class="pv-canvas pv-c-dental">
+            <div class="pv-icon-mark">＋</div>
+            <div class="pv-block-h1"></div>
+            <div class="pv-block-line"></div>
+            <div class="pv-dental-pills">
+              <span>Treatments</span><span>Doctors</span><span>Book Visit</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {project.motif === 'mahal' && (
+        <div class="pv-browser">
+          <div class="pv-bar"><span></span><span></span><span></span><em>Marriage Mahal Concept</em></div>
+          <div class="pv-canvas pv-c-mahal">
+            <div class="pv-arch"></div>
+            <div class="pv-mahal-copy">
+              <div class="pv-block-h1"></div>
+              <div class="pv-block-line"></div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {project.motif === 'logos' && (
+        <div class="pv-logo-stage">
+          <div class="pv-logo-tile t1">
+            <svg viewBox="0 0 40 40" fill="none"><polygon points="20,4 36,32 4,32" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <div class="pv-logo-tile t2">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="currentColor"/></svg>
+          </div>
+          <div class="pv-logo-tile t3">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="7" y="7" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"/><path d="M13 27L27 13" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <div class="pv-logo-tile t4">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M8 28L20 8L32 28L20 22Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      )}
+
+      {project.motif === 'banners' && (
+        <div class="pv-banner-fan">
+          <div class="pv-poster p1">
+            <span>Offer</span>
+            <strong>Campaign 01</strong>
+          </div>
+          <div class="pv-poster p2">
+            <span>Social</span>
+            <strong>Poster 02</strong>
+          </div>
+          <div class="pv-poster p3">
+            <span>Launch</span>
+            <strong>Banner 03</strong>
+          </div>
+          <div class="pv-poster p4">
+            <span>Brand</span>
+            <strong>Creative 04</strong>
+          </div>
+        </div>
+      )}
+
+      {(project.motif === 'cafe' || project.motif === 'restaurant' || project.motif === 'clothing') && (
+        <div class="pv-browser">
+          <div class="pv-bar"><span></span><span></span><span></span><em>{project.title}</em></div>
+          <div class="pv-canvas pv-c-a">
+            <div class="pv-block-pill"></div>
+            <div class="pv-block-h1"></div>
+            <div class="pv-block-line"></div>
+          </div>
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<style>
+  .pv-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pv-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pv-placeholder {
+    width: 100%;
+    height: 100%;
+    padding: clamp(14px, 2.2vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .pv-browser {
+    width: 100%;
+    height: 100%;
+    min-height: 170px;
+    border-radius: 14px;
+    background: rgba(8, 8, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.85);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pv-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .pv-bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .pv-bar em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(247, 247, 250, 0.52);
+  }
+
+  .pv-canvas {
+    flex: 1;
+    padding: clamp(14px, 2.2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--pv-accent) 26%, transparent), transparent 65%);
+  }
+
+  .pv-block-pill {
+    width: 68px;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--pv-accent);
+    opacity: 0.72;
+  }
+
+  .pv-block-h1 {
+    width: 78%;
+    height: 18px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.84);
+  }
+
+  .pv-block-h1.short {
+    width: 52%;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .pv-block-line {
+    width: 60%;
+    height: 9px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .pv-block-btn {
+    width: 96px;
+    height: 22px;
+    border-radius: 9999px;
+    background: var(--pv-accent);
+    margin-top: 6px;
+  }
+
+  .pv-block-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .pv-block-row div {
+    height: 54px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .pv-split {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 14px;
+    align-items: center;
+    height: 100%;
+  }
+
+  .pv-split-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pv-split-right {
+    height: 100%;
+    min-height: 110px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--pv-accent) 42%, transparent), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .pv-icon-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--pv-accent) 26%, transparent);
+    border: 1px solid var(--pv-accent);
+    color: var(--pv-accent);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .pv-dental-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .pv-dental-pills span {
+    font-size: 0.66rem;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: rgba(74, 214, 200, 0.16);
+    color: #9ff0e7;
+    border: 1px solid rgba(74, 214, 200, 0.35);
+  }
+
+  .pv-c-mahal {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .pv-arch {
+    width: 68px;
+    height: 92px;
+    border-radius: 999px 999px 10px 10px;
+    border: 2px solid #e5b86b;
+    background: linear-gradient(180deg, rgba(229, 184, 107, 0.32), rgba(229, 184, 107, 0.04));
+    flex-shrink: 0;
+  }
+
+  .pv-mahal-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Logo collection animated 2x2 grid */
+  .pv-logo-stage {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-content: center;
+  }
+
+  .pv-logo-tile {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(186, 165, 255, 0.24);
+    color: #f0ebff;
+    display: grid;
+    place-items: center;
+    padding: 18%;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
+  }
+
+  .pv-logo-tile.t2,
+  .pv-logo-tile.t3 {
+    background: rgba(247, 247, 250, 0.92);
+    color: #15102b;
+  }
+
+  .pv-logo-tile svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Layered banner poster fan that gently separates on hover */
+  .pv-banner-fan {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 10px;
+  }
+
+  .pv-poster {
+    width: clamp(92px, 16vw, 178px);
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pv-poster span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.82;
+  }
+
+  .pv-poster strong {
+    font-family: var(--font-display);
+    font-size: clamp(0.88rem, 1.1vw, 1.12rem);
+    line-height: 1.1;
+  }
+
+  .p1 {
+    background: linear-gradient(155deg, #ff7e42, #7a2612);
+    transform: rotate(-7deg) translateX(18px);
+  }
+  .p2 {
+    background: linear-gradient(155deg, #775aff, #271559);
+    transform: rotate(-2deg) translateY(-10px) translateX(6px);
+    z-index: 2;
+  }
+  .p3 {
+    background: linear-gradient(155deg, #2d6bff, #0e1e4f);
+    transform: rotate(3deg) translateY(6px) translateX(-6px);
+    z-index: 3;
+  }
+  .p4 {
+    background: linear-gradient(155deg, #c69eff, #4e2b8f);
+    transform: rotate(8deg) translateX(-18px);
+  }
+
+  @media (max-width: 640px) {
+    .p4 {
+      display: none;
+    }
+    .pv-poster {
+      width: 34%;
+    }
+  }
+</style>

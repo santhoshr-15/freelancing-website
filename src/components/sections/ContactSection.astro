@@ -228,6 +228,45 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     clearStale(serviceSelect);
   });
 
+  // Prefill from portfolio / contextual CTA links: /?service=...&project=...&url=...&type=...#contact
+  const applyEnquiryParams = () => {
+    let rawSearch = window.location.search;
+    if (!rawSearch && window.location.hash.includes('?')) {
+      rawSearch = window.location.hash.slice(window.location.hash.indexOf('?'));
+    }
+    const query = new URLSearchParams(rawSearch);
+    const svcParam = query.get('service')?.trim() || '';
+    const projectParam = query.get('project')?.trim() || '';
+    const refUrl = query.get('url')?.trim() || '';
+    const projectType = query.get('type')?.trim().toLowerCase() || '';
+
+    if (svcParam && serviceSelect) {
+      const matched = Array.from(serviceSelect.options).find(
+        (opt) => opt.value.toLowerCase() === svcParam.toLowerCase()
+      );
+      if (matched) {
+        serviceSelect.value = matched.value;
+        syncChips(matched.value);
+      }
+    }
+
+    const reqField = document.querySelector<HTMLTextAreaElement>('#c-req');
+    if (projectParam && reqField && !reqField.value.trim()) {
+      const lowerSvc = svcParam.toLowerCase();
+      const urlLine = refUrl ? `\nReference: ${refUrl}` : '';
+      if (lowerSvc.includes('logo')) {
+        reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in a custom logo design for my business. Could you share pricing and turnaround time?${urlLine}`;
+      } else if (lowerSvc.includes('banner')) {
+        reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in custom banner/poster designs for my brand. Could you share pricing and turnaround time?${urlLine}`;
+      } else if (projectType === 'client') {
+        reqField.value = `Hi MITHOS, I explored ${projectParam} in your portfolio. I'm interested in creating a similar website for my business. Could you please share more details, pricing, and timeline?${urlLine}`;
+      } else {
+        reqField.value = `Hi MITHOS, I explored your ${projectParam} website design. I'm interested in creating a similar website for my business. Could you please share the pricing and development timeline?${urlLine}`;
+      }
+    }
+  };
+  applyEnquiryParams();
+
   copyBtn?.addEventListener('click', async () => {
     if (!fbPreview?.textContent) return;
     const span = copyBtn.querySelector('span');
@@ -280,7 +319,7 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     if (!budget) { setErr('err-budget', 'Please choose an estimated budget range.'); valid = false; } else setErr('err-budget', null);
     if (requirements.length < 10) { setErr('err-req', 'Please briefly describe your requirements (min 10 chars).'); valid = false; } else setErr('err-req', null);
 
-    const brand = section?.dataset.brandName || '[BRAND NAME]';
+    const brand = section?.dataset.brandName || 'MITHOS';
     const message = [
       `Hello ${brand},`,
       `I would like a quote for: ${service || '(not specified)'}`,

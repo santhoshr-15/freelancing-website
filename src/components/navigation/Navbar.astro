@@ -11,10 +11,10 @@ import BrandLogo from '../ui/BrandLogo.astro';
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      {siteConfig.navigation.map((item, i) => (
+      {siteConfig.navigation.map((item) => (
         <a
           href={item.href}
-          class:list={['nav-link', { 'is-active': i === 0 }]}
+          class:list={['nav-link', { 'is-active': item.href === '/work' && Astro.url.pathname.startsWith('/work') }]}
           data-nav-link
           data-section={item.sectionId}
         >

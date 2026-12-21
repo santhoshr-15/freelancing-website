@@ -5,10 +5,16 @@ interface Props {
   brand?: string;
   price?: number;
 }
-const { brand = '[BRAND NAME]', price = 5000 } = Astro.props;
+const { brand = 'MITHOS', price = 5000 } = Astro.props;
 const amount = price.toLocaleString('en-IN');
 const artwork = '/midnight/service-art.webp';
-const navigation = ['Services','Process','Pricing','FAQ'];
+const navigation = [
+  { label: 'Services', href: '#services', section: 'services' },
+  { label: 'Our Work', href: '/work', section: 'work' },
+  { label: 'Process', href: '#process', section: 'process' },
+  { label: 'Pricing', href: '#pricing', section: 'pricing' },
+  { label: 'FAQ', href: '#faq', section: 'faq' },
+];
 // The supplied artwork measures 1672 by 941. Each outline follows the visible
 // edge of one print. Coordinates are relative to the image, never the viewport.
 // Desktop and mobile use the same four links and the same cached WebP.
@@ -83,28 +89,30 @@ function frame(points:number[][], rotation:number, index:number) {
   ].join(';');
 }
 ---
+<header class="mn-header" data-mn-header>
+  <a class="mn-brand" href="#home" aria-label={brand+' home'}>
+    <svg width="40" height="29" viewBox="0 0 47 34" fill="none" aria-hidden="true">
+      <path fill="#fafafa" d="M0 25 18 0H33L15 25Z"/>
+      <path fill="#a89af7" d="M15 34 33 9H47L29 34Z"/>
+    </svg>
+    <span>{brand}</span>
+  </a>
+  <nav class="mn-links" aria-label="Main">
+    {navigation.map(({ label, href, section }) => (
+      <a href={href} data-mn-link={section}>{label}</a>
+    ))}
+  </nav>
+  <a class="mn-quote" href="#contact">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4 M4 4H20V20"/></svg></a>
+  <details class="mn-menu">
+    <summary aria-label="Navigation menu"><span></span><span></span></summary>
+    <nav aria-label="Mobile">
+      {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+      <a href="#contact">Get a quote ↗</a>
+    </nav>
+  </details>
+</header>
 <section id="home" class="midnight" aria-labelledby="midnight-title">
   <div class="mn-frame">
-    <header class="mn-header">
-      <a class="mn-brand" href="#home" aria-label={brand+' home'}>
-        <svg width="47" height="34" viewBox="0 0 47 34" fill="none" aria-hidden="true">
-          <path fill="#fafafa" d="M0 25 18 0H33L15 25Z"/>
-          <path fill="#a89af7" d="M15 34 33 9H47L29 34Z"/>
-        </svg>
-        <span>{brand}</span>
-      </a>
-      <nav class="mn-links" aria-label="Main">
-        {navigation.map(label=><a href={'#'+label.toLowerCase()}>{label}</a>)}
-      </nav>
-      <a class="mn-quote" href="#contact">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4 M4 4H20V20"/></svg></a>
-      <details class="mn-menu">
-        <summary aria-label="Navigation menu"><span></span><span></span></summary>
-        <nav aria-label="Mobile">
-          {navigation.map(label=><a href={'#'+label.toLowerCase()}>{label}</a>)}
-          <a href="#contact">Get a quote ↗</a>
-        </nav>
-      </details>
-    </header>
     <div class="mn-copy">
       <!-- Edit these words as live HTML. -->
       <h1 id="midnight-title"><span>Make your business</span> <span>impossible to miss.</span></h1>
@@ -166,7 +174,40 @@ function frame(points:number[][], rotation:number, index:number) {
 <script>
   // Keep the narrow-screen disclosure accessible without a menu dependency.
   function setupMidnight(){
+    const header = document.querySelector<HTMLElement>('[data-mn-header]');
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-mn-link]'));
     const menu = document.querySelector<HTMLDetailsElement>('.mn-menu');
+    if (header && !header.dataset.ready) {
+      header.dataset.ready = '1';
+      const habort = new AbortController();
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true, signal: habort.signal });
+
+      // Highlight currently visible section link
+      const targets = navLinks
+        .map((a) => document.getElementById(a.dataset.mnLink || ''))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (targets.length && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = entry.target.id;
+              navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.mnLink === id));
+            });
+          },
+          { rootMargin: '-32% 0px -56% 0px', threshold: 0.01 }
+        );
+        targets.forEach((el) => io.observe(el));
+        document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+      }
+
+      document.addEventListener('astro:before-swap', () => {
+        habort.abort();
+        delete header.dataset.ready;
+      }, { once: true });
+    }
     if (!menu || menu.dataset.ready) return;
     menu.dataset.ready='1';
     const abort=new AbortController();

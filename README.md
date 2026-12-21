@@ -1,4 +1,4 @@
-# Freelancing Website — Midnight Studio
+# MITHOS — Websites, AI Agents & Creative Design
 
 A high-performance, animation-rich freelance digital services website built with **Astro**, **Tailwind CSS**, self-hosted variable typography, and optimized inline HTML5 video demonstrations.
 
@@ -23,6 +23,10 @@ A high-performance, animation-rich freelance digital services website built with
   - Six-stage lazy-loaded interactive process map (`Discuss`, `Plan`, `Design`, `Develop`, `Refine`, `Launch`) with animated guide character, dialogues, replay, and pause controls.
 - **Transparent Pricing** (`src/components/sections/PricingSection.astro`)
   - Static (`₹5,000`) and Dynamic (`₹10,000+`, Most Popular) plans with animated counters, custom-quote service links, and clear quotation disclaimers.
+- **Our Work Portfolio & Concept Showcase** (`src/components/sections/OurWorkPreview.astro`, `src/pages/work/index.astro`, `src/data/projects.ts`)
+  - Two completed live client websites (**The Brand Threads** & **Eden & Thread**) plus 11 categorised website concepts across Dental & Healthcare, Wedding Halls, Café & Coffee, Fashion & Clothing, and Construction.
+  - Real desktop (`1440×900`), full-page, and mobile (`390×844`) WebP screenshots captured directly from the live URLs via `scripts/capture-portfolio.mjs`.
+  - Dynamic category and industry filtering, desktop hover full-page scroll previews, and a Desktop/Mobile project detail modal with dynamic enquiry prefill.
 - **Why Choose Us & Accessible FAQ**
   - Divided benefit rows and 12 accessible expandable FAQ items.
 - **Project Enquiry Form** (`src/components/sections/ContactSection.astro`)
@@ -45,6 +49,7 @@ A high-performance, animation-rich freelance digital services website built with
 │   ├── cafe/                # Static reference WebP images
 │   ├── journey/             # Floating Islands artwork & publish animation assets
 │   ├── midnight/            # Hero sprite sheet, font, and 4 optimized card video sets
+│   ├── portfolio/           # Real client & concept WebP screenshots (desktop/fullpage/mobile)
 │   ├── solutions/           # 16:9 Static & Dynamic website demonstration MP4s + posters
 │   ├── favicon.svg
 │   └── robots.txt
@@ -60,7 +65,7 @@ A high-performance, animation-rich freelance digital services website built with
 │   ├── config/
 │   │   ├── pricing.ts       # Editable starting prices & plan features
 │   │   └── site.ts          # Editable brand name, WhatsApp number, email, SEO
-│   ├── data/                # Services, marquee items, process copy, benefits, FAQs
+│   ├── data/                # Portfolio projects, services, marquee items, process copy, benefits, FAQs
 │   ├── layouts/             # BaseLayout
 │   ├── pages/               # Home, Privacy Policy, and Custom 404
 │   ├── scripts/             # Batched motion & interaction engine
@@ -72,9 +77,10 @@ A high-performance, animation-rich freelance digital services website built with
 
 ## Customization
 
-1. **Brand name, WhatsApp number, email & site URL:** edit `src/config/site.ts`.
-2. **Starting prices & example feature lists:** edit `src/config/pricing.ts`.
-3. **FAQs, marquee labels, benefits & process copy:** edit `src/data/`.
+1. **Brand details, WhatsApp number, email & site URL:** edit `src/config/site.ts`.
+2. **Portfolio projects & concepts:** edit `src/data/projects.ts` and re-run `node scripts/capture-portfolio.mjs` to refresh screenshots.
+3. **Starting prices & example feature lists:** edit `src/config/pricing.ts`.
+4. **FAQs, marquee labels, benefits & process copy:** edit `src/data/`.
 
 ## Local Development
 

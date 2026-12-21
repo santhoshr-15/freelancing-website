@@ -353,28 +353,39 @@ const dynamicIdeal = [
     max-width: 1240px;
     display: flex;
     flex-direction: column;
-    gap: clamp(2rem, 3.8vw, 3rem);
+    gap: clamp(2rem, 2.5vw, 2.5rem);
   }
 
   .ws-head {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.05rem;
-    max-width: 46rem;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    gap: 0;
+  }
+
+  .ws-head .eyebrow {
+    margin-bottom: clamp(12px, 1vw, 16px);
   }
 
   .ws-title {
-    font-size: clamp(2.15rem, 1.45rem + 3vw, 4.1rem);
-    line-height: 1.02;
+    font-size: clamp(1.875rem, 1.35rem + 2.4vw, 3.85rem);
+    line-height: 1.09;
     letter-spacing: -0.036em;
+    margin-bottom: clamp(16px, 1.4vw, 20px);
+    text-wrap: balance;
   }
 
   .ws-subtitle {
     font-size: var(--text-lg);
     line-height: 1.6;
     color: var(--text-secondary);
-    max-width: 50ch;
+    max-width: 700px;
+    margin-inline: auto;
+    margin-bottom: clamp(24px, 2vw, 28px);
   }
 
   /* Sliding pill toggle */
@@ -383,7 +394,8 @@ const dynamicIdeal = [
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 5px;
-    margin-top: 0.45rem;
+    margin-top: 0;
+    margin-inline: auto;
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(186, 165, 255, 0.22);

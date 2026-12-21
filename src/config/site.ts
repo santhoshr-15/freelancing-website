@@ -5,8 +5,8 @@
  * ============================================================
  */
 export const siteConfig = {
-  // 👇 CUSTOMIZE: Replace with your final business / agency name
-  brandName: '[BRAND NAME]',
+  // Official business brand name
+  brandName: 'MITHOS',
 
   // Tagline used in metadata and footer
   tagline: 'Digital Design, Websites & Intelligent AI Solutions',
@@ -27,18 +27,17 @@ export const siteConfig = {
     availability: 'Open for new digital projects',
   },
 
-  // Single-page flagship navigation links
+  // Single-page flagship navigation links + dedicated /work portfolio page
   navigation: [
-    { label: 'Home', href: '/#home', sectionId: 'home' },
     { label: 'Services', href: '/#services', sectionId: 'services' },
+    { label: 'Our Work', href: '/work', sectionId: 'work' },
     { label: 'Process', href: '/#process', sectionId: 'process' },
     { label: 'Pricing', href: '/#pricing', sectionId: 'pricing' },
     { label: 'FAQ', href: '/#faq', sectionId: 'faq' },
-    { label: 'Contact', href: '/#contact', sectionId: 'contact' },
   ],
 
   seo: {
-    title: '[BRAND NAME] — Creative Websites, AI Agents & Digital Design',
+    title: 'MITHOS — Websites, AI Agents & Creative Design',
     description:
       'Premium freelance digital services: custom static & dynamic websites starting at ₹5,000, intelligent AI agent development, banner design, and distinctive logo design.',
     keywords: [

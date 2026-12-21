@@ -1,0 +1,601 @@
+---
+import {
+  getClientProjects,
+  getFeaturedConcepts,
+  logoGalleryItems,
+  bannerGalleryItems,
+} from '../../data/projects';
+
+const clientProjects = getClientProjects();
+const featuredConcepts = getFeaturedConcepts();
+const hasPublishedLogos = logoGalleryItems.some((item) => item.published && item.src);
+const hasPublishedBanners = bannerGalleryItems.some((item) => item.published && item.src);
+const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
+---
+
+<section id="our-work" class="ow-section section-pad" aria-labelledby="ow-title">
+  <div class="shell ow-shell">
+    <header class="ow-head" data-reveal="scale">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>✦ SELECTED WORK</span>
+      </p>
+      <h2 id="ow-title" class="ow-title">
+        Real Projects.<br />
+        <span class="gradient-text">Remarkable Experiences.</span>
+      </h2>
+      <p class="ow-sub">
+        Explore the live client websites and industry-specific concepts we&apos;ve crafted for
+        modern businesses.
+      </p>
+    </header>
+
+    <!-- GROUP 01 — COMPLETED CLIENT PROJECTS -->
+    <div class="ow-group">
+      <div class="ow-client-grid" data-stagger-group>
+        {clientProjects.map((project) => (
+          <article class="ow-card ow-client-card" data-stagger-item data-scroll-preview>
+            <a
+              href={`/work?project=${project.slug}`}
+              class="ow-frame-link"
+              aria-label={`View details for ${project.title}`}
+            >
+              <div class="ow-browser-bar" aria-hidden="true">
+                <span class="ow-dots"><i></i><i></i><i></i></span>
+                <span class="ow-url">{project.liveUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+              </div>
+              <div class="ow-media" data-preview-viewport>
+                <img
+                  src={project.desktopImage}
+                  data-fullpage-src={project.fullPageImage}
+                  alt={`${project.title} website preview`}
+                  class="ow-preview-img"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+
+            <div class="ow-meta">
+              <div class="ow-meta-top">
+                <span class="ow-badge ow-badge-client">
+                  {project.liveVerified && <span class="ow-live-dot" aria-hidden="true"></span>}
+                  {project.projectType}
+                </span>
+                <span class="ow-industry">{project.industry}</span>
+              </div>
+
+              <div class="ow-title-row">
+                <h3 class="ow-card-title">{project.title}</h3>
+              </div>
+
+              <div class="ow-actions">
+                <a href={`/work?project=${project.slug}`} class="ow-action ow-action-primary">
+                  <span>View Project</span>
+                  <span class="ow-arrow" aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ow-action ow-action-ext"
+                >
+                  <span>Visit Live Website</span>
+                  <span class="ow-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- GROUP 02 — WEBSITE CONCEPTS -->
+    <div class="ow-group ow-concepts-group">
+      <div class="ow-subhead">
+        <h3 class="ow-subhead-title">Explore Our Website Concepts.</h3>
+        <p class="ow-subhead-desc">
+          Discover website designs created for different industries and business needs.
+        </p>
+      </div>
+
+      <div class="ow-concepts-grid" data-stagger-group>
+        {featuredConcepts.map((project) => (
+          <article class="ow-card ow-concept-card" data-stagger-item data-scroll-preview>
+            <a
+              href={`/work?project=${project.slug}`}
+              class="ow-frame-link"
+              aria-label={`View demo for ${project.title}`}
+            >
+              <div class="ow-browser-bar ow-browser-bar-sm" aria-hidden="true">
+                <span class="ow-dots"><i></i><i></i><i></i></span>
+                <span class="ow-url">{project.industry}</span>
+              </div>
+              <div class="ow-media" data-preview-viewport>
+                <img
+                  src={project.desktopImage}
+                  data-fullpage-src={project.fullPageImage}
+                  alt={`${project.title} website concept preview`}
+                  class="ow-preview-img"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+
+            <div class="ow-meta ow-meta-compact">
+              <div class="ow-meta-top">
+                <span class="ow-badge">{project.projectType}</span>
+                <span class="ow-industry">{project.industry}</span>
+              </div>
+              <h4 class="ow-concept-title">{project.title}</h4>
+              <div class="ow-actions">
+                <a href={`/work?project=${project.slug}`} class="ow-action ow-action-primary">
+                  <span>View Demo</span>
+                  <span class="ow-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ow-cta-row">
+        <a href="/work?category=concepts" class="btn-fx btn-glass ow-cta-secondary">
+          <span>Explore All Website Concepts</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- GROUP 03 — CREATIVE COLLECTIONS (shown only when real assets are published) -->
+    {showCreativeCollections && (
+      <div class="ow-group ow-collections-grid">
+        {hasPublishedLogos && (
+          <a href="/work?category=logos" class="ow-collection-card">
+            <span class="ow-badge">Brand Identity</span>
+            <h3>Logo Design Collection</h3>
+            <span class="ow-action ow-action-primary">View Collection <span aria-hidden="true">↗</span></span>
+          </a>
+        )}
+        {hasPublishedBanners && (
+          <a href="/work?category=banners" class="ow-collection-card">
+            <span class="ow-badge">Promotions</span>
+            <h3>Banner Design Collection</h3>
+            <span class="ow-action ow-action-primary">View Collection <span aria-hidden="true">↗</span></span>
+          </a>
+        )}
+      </div>
+    )}
+
+    <div class="ow-cta-row">
+      <a href="/work" class="btn-fx btn-gradient ow-cta" data-magnetic>
+        <span>Explore All Our Work</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (supportsHover && !reducedMotion) {
+    document.querySelectorAll<HTMLElement>('[data-scroll-preview]').forEach((card) => {
+      const viewport = card.querySelector<HTMLElement>('[data-preview-viewport]');
+      const img = card.querySelector<HTMLImageElement>('.ow-preview-img');
+      if (!viewport || !img) return;
+
+      const desktopSrc = img.getAttribute('src') || '';
+      const fullpageSrc = img.dataset.fullpageSrc || '';
+      let hovering = false;
+      let loadedFull = false;
+
+      const startScroll = () => {
+        if (!hovering) return;
+        const maxShift = Math.max(0, img.offsetHeight - viewport.clientHeight);
+        if (maxShift <= 8) return;
+        const duration = Math.min(Math.max(maxShift / 260, 3.2), 11);
+        img.style.transition = `transform ${duration.toFixed(2)}s cubic-bezier(0.32, 0.08, 0.25, 1)`;
+        img.style.transform = `translate3d(0, -${maxShift}px, 0)`;
+      };
+
+      const onEnter = () => {
+        hovering = true;
+        if (fullpageSrc && !loadedFull) {
+          const preloader = new Image();
+          preloader.src = fullpageSrc;
+          preloader.onload = () => {
+            loadedFull = true;
+            img.src = fullpageSrc;
+            requestAnimationFrame(() => startScroll());
+          };
+          preloader.onerror = () => {
+            if (desktopSrc) img.src = desktopSrc;
+          };
+        } else {
+          startScroll();
+        }
+      };
+
+      const onLeave = () => {
+        hovering = false;
+        img.style.transition = 'transform 680ms cubic-bezier(0.22, 1, 0.36, 1)';
+        img.style.transform = 'translate3d(0, 0, 0)';
+      };
+
+      card.addEventListener('pointerenter', onEnter);
+      card.addEventListener('pointerleave', onLeave);
+    });
+  }
+</script>
+
+<style>
+  .ow-section {
+    position: relative;
+    overflow: clip;
+  }
+
+  .ow-shell {
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 4vw, 3.8rem);
+  }
+
+  .ow-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .ow-head .eyebrow {
+    margin-bottom: clamp(12px, 1vw, 16px);
+  }
+
+  .ow-title {
+    font-size: clamp(1.95rem, 1.35rem + 2.4vw, 3.85rem);
+    line-height: 1.09;
+    letter-spacing: -0.036em;
+    margin-bottom: clamp(14px, 1.4vw, 18px);
+    text-wrap: balance;
+  }
+
+  .ow-sub {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .ow-group {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.2vw, 1.9rem);
+  }
+
+  /* GROUP 01 — Client Projects (2 equal side-by-side cards) */
+  .ow-client-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.2rem, 2.2vw, 1.75rem);
+  }
+
+  @media (min-width: 820px) {
+    .ow-client-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* GROUP 02 — Website Concepts subhead & 5-card grid */
+  .ow-concepts-group {
+    padding-top: clamp(0.6rem, 1.5vw, 1.2rem);
+  }
+
+  .ow-subhead {
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .ow-subhead-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
+    letter-spacing: -0.025em;
+    color: #f7f7fa;
+  }
+
+  .ow-subhead-desc {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .ow-concepts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 1.8vw, 1.35rem);
+  }
+
+  @media (min-width: 640px) {
+    .ow-concepts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .ow-concepts-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* Last row of 5 items balanced cleanly on desktop */
+    .ow-concepts-grid .ow-concept-card:nth-child(4),
+    .ow-concepts-grid .ow-concept-card:nth-child(5) {
+      grid-column: span 1;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .ow-concepts-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .ow-concepts-grid .ow-concept-card:nth-child(1),
+    .ow-concepts-grid .ow-concept-card:nth-child(2),
+    .ow-concepts-grid .ow-concept-card:nth-child(3) {
+      grid-column: span 2;
+    }
+    .ow-concepts-grid .ow-concept-card:nth-child(4),
+    .ow-concepts-grid .ow-concept-card:nth-child(5) {
+      grid-column: span 3;
+    }
+  }
+
+  /* Shared Card Frame */
+  .ow-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    background: rgba(15, 13, 28, 0.8);
+    border: 1px solid rgba(186, 165, 255, 0.16);
+    overflow: hidden;
+    color: inherit;
+    box-shadow: 0 22px 54px -28px rgba(0, 0, 0, 0.85);
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease,
+      box-shadow 340ms ease;
+  }
+
+  .ow-frame-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: #0a0912;
+  }
+
+  .ow-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .ow-browser-bar-sm {
+    padding: 7px 12px;
+  }
+
+  .ow-dots {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .ow-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.22);
+    display: block;
+  }
+
+  .ow-url {
+    font-size: 0.7rem;
+    color: rgba(247, 247, 250, 0.52);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ow-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0c18;
+  }
+
+  .ow-preview-img {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  .ow-meta {
+    padding: 1.15rem 1.35rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .ow-meta-compact {
+    padding: 1rem 1.15rem 1.15rem;
+    gap: 0.55rem;
+  }
+
+  .ow-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .ow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.68rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.18);
+    border: 1px solid rgba(186, 165, 255, 0.3);
+    color: var(--accent-highlight);
+  }
+
+  .ow-badge-client {
+    background: rgba(65, 105, 255, 0.16);
+    border-color: rgba(186, 165, 255, 0.38);
+    color: #f4f1ff;
+  }
+
+  .ow-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #36d399;
+    box-shadow: 0 0 0 3px rgba(54, 211, 153, 0.2);
+    flex-shrink: 0;
+  }
+
+  .ow-industry {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .ow-card-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.58rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    color: #f7f7fa;
+  }
+
+  .ow-concept-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.24rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    color: #f7f7fa;
+  }
+
+  .ow-actions {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .ow-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 220ms ease;
+  }
+
+  .ow-action-primary {
+    color: var(--accent-highlight);
+  }
+
+  .ow-action-primary:hover {
+    color: #ffffff;
+  }
+
+  .ow-action-ext {
+    color: var(--text-secondary);
+  }
+
+  .ow-action-ext:hover {
+    color: #ffffff;
+  }
+
+  .ow-arrow {
+    display: inline-block;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ow-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(186, 165, 255, 0.48);
+      box-shadow: 0 28px 64px -26px rgba(130, 87, 255, 0.35);
+    }
+
+    .ow-card:hover .ow-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  .ow-collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .ow-collection-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: rgba(16, 14, 28, 0.76);
+    border: 1px solid rgba(186, 165, 255, 0.18);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .ow-cta-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.2rem;
+  }
+
+  .ow-cta {
+    padding: 1rem 2.1rem;
+  }
+
+  .ow-cta-secondary {
+    padding: 0.85rem 1.7rem;
+  }
+</style>
