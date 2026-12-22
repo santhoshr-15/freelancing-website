@@ -1,10 +1,10 @@
+import { origin } from './src/config/origin.mjs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // 👇 CUSTOMIZE: Replace with your production domain when deploying
-  site: 'https://example.com',
+  site: origin,
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [
@@ -18,6 +18,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     build: {
+      assetsInlineLimit: 0,
       cssCodeSplit: true,
       chunkSizeWarningLimit: 700,
     },

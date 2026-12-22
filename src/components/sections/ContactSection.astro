@@ -475,6 +475,9 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
       if (data.referenceUrl) payload.reference_url = data.referenceUrl;
 
       const res = await fetch('https://api.web3forms.com/submit', {
+        credentials: "omit",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

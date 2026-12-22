@@ -150,11 +150,10 @@ function frame(points:number[][], rotation:number, index:number) {
                 />
                 <video
                   class={`mn-card-video ${video.videoClass}`}
-                  autoplay
                   loop
                   muted
                   playsinline
-                  preload="auto"
+                  preload="none"
                   poster={video.poster}
                   disablepictureinpicture
                   disableremoteplayback
@@ -175,6 +174,7 @@ function frame(points:number[][], rotation:number, index:number) {
   </div>
 </section>
 <script>
+  import { setupHeroVideos } from '../../scripts/media/hero';
   // Keep the narrow-screen disclosure accessible without a menu dependency.
   function setupMidnight(){
     const header = document.querySelector<HTMLElement>('[data-mn-header]');
@@ -227,35 +227,6 @@ function frame(points:number[][], rotation:number, index:number) {
       if(menu.open && !menu.contains(event.target as Node)) close();
     },options);
     document.addEventListener('astro:before-swap',()=>{abort.abort();delete menu.dataset.ready},{once:true});
-  }
-  function setupHeroVideos(){
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    document.querySelectorAll<HTMLVideoElement>('.mn-card-video').forEach((video) => {
-      if (video.dataset.ready) return;
-      video.dataset.ready = '1';
-      if (reduced.matches) {
-        video.pause();
-        return;
-      }
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      const playSafely = () => {
-        video.muted = true;
-        const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      };
-      if (video.readyState >= 2) playSafely();
-      else video.addEventListener('canplay', playSafely, { once: true });
-      video.addEventListener('ended', () => {
-        video.currentTime = 0;
-        playSafely();
-      });
-      video.addEventListener('error', () => {
-        video.style.opacity = '0';
-      });
-    });
   }
   setupMidnight();
   setupHeroVideos();

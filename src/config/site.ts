@@ -1,3 +1,4 @@
+import { origin } from './origin.mjs';
 /**
  * ============================================================
  * CENTRALIZED BUSINESS CONFIGURATION
@@ -14,10 +15,10 @@ export const siteConfig = {
   brandName: 'MITHOS',
 
   // Tagline used in metadata and footer
-  tagline: 'Digital Design, Websites & Intelligent AI Solutions',
+  tagline: 'A freelance web design team in Chennai building websites, AI agents, logos and banners for small businesses.',
 
   // Production site URL
-  url: 'https://mithos.webcrew.workers.dev',
+  url: origin,
 
   /**
    * Public build-time contact configuration.
@@ -42,19 +43,9 @@ export const siteConfig = {
   ],
 
   seo: {
-    title: 'MITHOS — Websites, AI Agents & Creative Design',
+    title: 'Freelance Web Design & Development in Chennai | MITHOS',
     description:
-      'Premium freelance digital services: custom static & dynamic websites starting at ₹5,000, intelligent AI agent development, banner design, and distinctive logo design.',
-    keywords: [
-      'Website Design',
-      'Static Website',
-      'Dynamic Website',
-      'AI Agent Development',
-      'Banner Design',
-      'Logo Design',
-      'Business Automation',
-      'Freelance Digital Services',
-    ],
+      'Get a custom business website from ₹5,000 with MITHOS in Chennai. Explore client work, compare static and dynamic websites, or request a quote for AI automation.',
   },
 } as const;
 

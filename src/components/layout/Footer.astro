@@ -1,6 +1,8 @@
 ---
 import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from '../../config/site';
 import BrandLogo from '../ui/BrandLogo.astro';
+import { serviceCards } from "../../data/services";
+import { guides } from "../../data/serviceGuides";
 
 const year = new Date().getFullYear();
 const waUrl = buildWhatsAppUrl(`Hi ${siteConfig.brandName}, I would like to discuss a project.`);
@@ -69,10 +71,7 @@ const mailUrl = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
       <div class="footer-col">
         <p class="footer-col-head">Services</p>
         <ul class="footer-list">
-          <li><a href="/#services">Website Design &amp; Development</a></li>
-          <li><a href="/#services">AI Agent Development</a></li>
-          <li><a href="/#services">Banner Design</a></li>
-          <li><a href="/#services">Logo Design</a></li>
+          {serviceCards.map(card => <li><a href={`/services/${guides[card.id].slug}/`}>{card.title}</a></li>)}
         </ul>
       </div>
 

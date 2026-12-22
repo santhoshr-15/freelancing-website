@@ -16,16 +16,13 @@ const {
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
 const orgSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Organization',
   name: siteConfig.brandName,
   description: siteConfig.seo.description,
   url: siteConfig.url,
-  serviceType: [
-    'Website Design & Development',
-    'AI Agent Development',
-    'Banner Design',
-    'Logo Design',
-  ],
+  logo: new URL('/brand/mithos-stacked.png', siteConfig.url).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+  knowsAbout: ['Web design', 'Web development', 'AI agents', 'Logo design', 'Banner design'],
 };
 ---
 
@@ -33,7 +30,6 @@ const orgSchema = {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="keywords" content={siteConfig.seo.keywords.join(', ')} />
 <meta name="theme-color" content="#070709" />
 <meta name="color-scheme" content="dark" />
 {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
@@ -44,13 +40,15 @@ const orgSchema = {
 <link rel="apple-touch-icon" href="/brand/mithos-favicon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
+<meta property="og:image" content={orgSchema.logo} />
+<meta property="og:image:alt" content="MITHOS logo" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteConfig.brandName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 

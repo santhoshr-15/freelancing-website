@@ -175,10 +175,8 @@ export function initMotionEngine(): void {
       const tickCursor = () => {
         tx += (mx - tx) * 0.16;
         ty += (my - ty) * 0.16;
-        dot.style.left = `${mx}px`;
-        dot.style.top = `${my}px`;
-        trail.style.left = `${tx}px`;
-        trail.style.top = `${ty}px`;
+        dot.style.translate = `${mx}px ${my}px`;
+        trail.style.translate = `${tx}px ${ty}px`;
         if (Math.abs(mx - tx) > 0.25 || Math.abs(my - ty) > 0.25) {
           raf = requestAnimationFrame(tickCursor);
         } else {

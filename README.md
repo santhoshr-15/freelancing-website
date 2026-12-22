@@ -52,7 +52,7 @@ A high-performance, animation-rich freelance digital services website built with
 │   ├── portfolio/           # Real client & concept WebP screenshots (desktop/fullpage/mobile)
 │   ├── solutions/           # 16:9 Static & Dynamic website demonstration MP4s + posters
 │   ├── favicon.svg
-│   └── robots.txt
+│   └── _headers             # Cloudflare static asset policies
 ├── src/
 │   ├── components/
 │   │   ├── Journey/         # Six-stage interactive process map + lazy loader
@@ -63,6 +63,7 @@ A high-performance, animation-rich freelance digital services website built with
 │   │   ├── sections/        # Marquee, Solutions, Pricing, Why Us, FAQ, Contact
 │   │   └── ui/              # Brand logo & custom cursor
 │   ├── config/
+│   │   ├── origin.mjs       # Production origin for sitemap, robots and canonical URLs
 │   │   ├── pricing.ts       # Editable starting prices & plan features
 │   │   └── site.ts          # Editable brand name, WhatsApp number, email, SEO
 │   ├── data/                # Portfolio projects, services, marquee items, process copy, benefits, FAQs
@@ -98,3 +99,11 @@ npm run build
 ## License
 
 Font licenses are preserved inside `licenses/`.
+
+## Publishing changes
+
+- Edit service copy in `src/data/serviceGuides.ts`. The service page template and footer use the same slugs.
+- The hero video lifecycle lives in `src/scripts/media/hero.ts`. Keep poster images available for reduced motion and data saving.
+- Run `npm ci` and `npm run build`. The build runs `scripts/check-build.mjs` on the generated pages. Deploy the full dist folder including _headers.
+- Configure public contact values in the Cloudflare build settings using .env.example. PUBLIC_ values can be read by visitors. Never store private credentials there.
+- After deployment verify the enquiry flow and response headers on the deployed origin. Submit /sitemap-index.xml in Google Search Console.
