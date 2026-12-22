@@ -6,8 +6,7 @@ import BrandLogo from '../ui/BrandLogo.astro';
 <header class="float-nav-wrap" data-site-nav>
   <div class="float-nav shell-nav">
     <a href="/#home" class="nav-brand" aria-label={`${siteConfig.brandName} — Home`}>
-      <BrandLogo size={32} />
-      <span class="nav-brand-name">{siteConfig.brandName}</span>
+      <img src="/brand/mithos-header.svg" alt={siteConfig.brandName} width="304" height="56" class="nav-brand-logo" decoding="async" />
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
@@ -58,8 +57,7 @@ import BrandLogo from '../ui/BrandLogo.astro';
   <div class="drawer-content shell">
     <div class="drawer-top">
       <a href="/#home" class="nav-brand" data-drawer-close>
-        <BrandLogo size={36} />
-        <span class="nav-brand-name">{siteConfig.brandName}</span>
+        <img src="/brand/mithos-header.svg" alt={siteConfig.brandName} width="304" height="56" class="nav-brand-logo" decoding="async" />
       </a>
       <button type="button" class="drawer-close" data-drawer-close aria-label="Close navigation menu">
         <span>Close</span>
@@ -135,6 +133,14 @@ import BrandLogo from '../ui/BrandLogo.astro';
     align-items: center;
     gap: 0.65rem;
     flex-shrink: 0;
+  }
+
+  .nav-brand-logo {
+    display: block;
+    height: clamp(22px, 2.2vw, 29px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   .nav-brand-name {

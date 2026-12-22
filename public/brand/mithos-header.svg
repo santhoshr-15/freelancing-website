@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 304 56' width='304' height='56' fill='#ffffff'><title>MITHOS</title>
+<g transform='translate(1 1) scale(.425)'>
+<path d="M4 28L16 40V108L4 99ZM28 51L40 63V123L28 116ZM6 13Q2 9 6 5Q10 1 15 5L85 69L76 78ZM72 42L112 5Q117 1 122 5Q124 7 124 11V112L112 120V22L81 50Z"/>
+</g>
+<g transform='translate(64 12)'>
+<g fill="none" stroke="#fff" stroke-width="4.7">
+<path d="M3 31V3H4L17 24L30 3H31V31M55 1V31M74 3.5H100M87 4V31M120 1V31M120 16H142M142 1V31"/>
+<ellipse cx="180" cy="16" rx="15" ry="13.7"/>
+<path d="M236 5.5C229 0 215 1 215 9C215 18 236 13 236 23C236 31 221 32 213 26"/>
+</g>
+</g>
+</svg>

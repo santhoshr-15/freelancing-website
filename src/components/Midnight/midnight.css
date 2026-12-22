@@ -57,9 +57,10 @@ html{scroll-padding-top:96px}
 .mn-header a{text-decoration:none;color:inherit;cursor:pointer}
 .mn-header :focus-visible{outline:3px solid #baa6ff;outline-offset:4px}
 .mn-brand,.mn-quote,.mn-links,.mn-start,.mn-actions,.mn-price,.mn-money{display:flex;align-items:center}
-.mn-brand{gap:10px;max-width:34%;font-size:clamp(16px, 1.45vw, 20px);line-height:1.1;font-weight:720;letter-spacing:-.03em}
+.mn-brand{gap:10px;max-width:38%;font-size:clamp(16px, 1.45vw, 20px);line-height:1.1;font-weight:720;letter-spacing:-.03em}
 .mn-brand span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .mn-brand svg{width:clamp(30px, 2.5vw, 38px);height:auto;flex:none}
+.mn-brand-logo{display:block;height:clamp(24px, 2.25vw, 31px);width:auto;max-width:100%;object-fit:contain}
 .mn-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:clamp(16px, 2.2vw, 30px)}
 .mn-links a{padding:.5em 0;position:relative;color:rgba(250,249,254,.8);white-space:nowrap;transition:color .22s ease}
 .mn-links a:after{position:absolute;inset:auto 0 4px;content:"";background:linear-gradient(90deg,#775aff,#c9a8ff);height:2px;border-radius:2px;transition:transform .24s ease-out;transform-origin:left;transform:scaleX(0)}

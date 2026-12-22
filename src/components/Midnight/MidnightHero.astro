@@ -90,12 +90,15 @@ function frame(points:number[][], rotation:number, index:number) {
 }
 ---
 <header class="mn-header" data-mn-header>
-  <a class="mn-brand" href="#home" aria-label={brand+' home'}>
-    <svg width="40" height="29" viewBox="0 0 47 34" fill="none" aria-hidden="true">
-      <path fill="#fafafa" d="M0 25 18 0H33L15 25Z"/>
-      <path fill="#a89af7" d="M15 34 33 9H47L29 34Z"/>
-    </svg>
-    <span>{brand}</span>
+  <a class="mn-brand" href="#home" aria-label={brand + ' home'}>
+    <img
+      src="/brand/mithos-header.svg"
+      alt={brand}
+      width="304"
+      height="56"
+      class="mn-brand-logo"
+      decoding="async"
+    />
   </a>
   <nav class="mn-links" aria-label="Main">
     {navigation.map(({ label, href, section }) => (
