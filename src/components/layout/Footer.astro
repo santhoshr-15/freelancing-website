@@ -93,7 +93,8 @@ const mailUrl = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
         <ul class="footer-list">
           {waUrl && (
             <li>
-              <a href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+              <a href={waUrl} target="_blank" rel="noopener noreferrer">WhatsApp Message ↗</a>
+              <span class="footer-wa-note">{siteConfig.contact.whatsappNote}</span>
             </li>
           )}
           {mailUrl && (
@@ -269,6 +270,13 @@ const mailUrl = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
 
   .footer-muted {
     color: var(--text-muted);
+  }
+
+  .footer-wa-note {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
   }
 
   .footer-top-btn {

@@ -20,14 +20,16 @@ const budgetOptions = [
   'Need a Custom Quote',
 ];
 
-const directWa = buildWhatsAppUrl(`Hi ${siteConfig.brandName}, I'd like to discuss a project.`);
-const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
+const directWa = buildWhatsAppUrl(`Hello ${siteConfig.brandName}! I would like to discuss a project.`);
+const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}`);
 ---
 
 <section
   id="contact"
   class="contact-sec section-pad"
+  data-web3forms-key={siteConfig.contact.web3formsAccessKey}
   data-wa-number={siteConfig.contact.whatsappNumber}
+  data-business-email={siteConfig.contact.email}
   data-brand-name={siteConfig.brandName}
 >
   <div class="shell contact-inner">
@@ -50,8 +52,14 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
         <div class="contact-direct business-links">
           {directWa && (
             <a href={directWa} target="_blank" rel="noopener noreferrer" class="direct-card glass-card">
-              <span class="direct-label">WhatsApp</span>
+              <span class="direct-label">
+                <svg class="wa-ico" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.87 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+                WhatsApp
+              </span>
               <span class="direct-val">Chat on WhatsApp ↗</span>
+              <span class="direct-note">{siteConfig.contact.whatsappNote}</span>
             </a>
           )}
 
@@ -59,6 +67,7 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
             <a href={directMail} class="direct-card glass-card">
               <span class="direct-label">Email</span>
               <span class="direct-val">{siteConfig.contact.email}</span>
+              <span class="direct-note">Direct project enquiries</span>
             </a>
           )}
         </div>
@@ -66,12 +75,54 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
 
       <div class="contact-note-box">
         <span class="status-pulse" aria-hidden="true"></span>
-        <p>Select a service and budget to prepare your custom quotation or prefilled WhatsApp enquiry.</p>
+        <p>
+          Submit your requirements to receive a tailored quotation. {siteConfig.contact.whatsappNote}
+        </p>
       </div>
     </div>
 
     <div class="contact-right glass-card spotlight-surface" data-reveal="scale">
+      <!-- Premium Success Card (hidden until Web3Forms confirms submission) -->
+      <div class="enquiry-success" data-success-panel role="status" aria-live="polite" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3 class="success-title">Enquiry Submitted Successfully!</h3>
+        <p class="success-desc">
+          Thank you for contacting MITHOS. We&apos;ve received your project requirements and will
+          get in touch soon.
+        </p>
+        <div class="success-actions">
+          <a
+            href="/#contact"
+            class="btn-fx btn-gradient"
+            data-success-wa
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Continue on WhatsApp</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="btn-fx btn-glass" data-success-back>
+            <span>Back to Website</span>
+          </button>
+        </div>
+        <p class="success-wa-note">{siteConfig.contact.whatsappNote}</p>
+      </div>
+
       <form class="enquiry-form" novalidate data-enquiry-form>
+        <!-- Web3Forms honeypot spam protection -->
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="botcheck-field"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <!-- Hidden portfolio reference metadata -->
+        <input type="hidden" name="referenceProject" id="c-ref-project" value="" />
+        <input type="hidden" name="referenceUrl" id="c-ref-url" value="" />
+
         <!-- Quick Interactive Service Selection Chips -->
         <div class="chips-group">
           <span class="chips-label">Select Required Service *</span>
@@ -146,28 +197,29 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn-fx btn-gradient submit-btn" data-magnetic>
-            <span>Get My Free Quote</span>
+          <button type="submit" class="btn-fx btn-gradient submit-btn" data-submit-btn data-magnetic>
+            <span data-submit-label>Get My Free Quote</span>
             <span class="btn-arrow" aria-hidden="true">↗</span>
           </button>
 
           <button type="button" class="btn-fx btn-glass" data-wa-preview data-magnetic>
-            <span>Prepare WhatsApp Enquiry</span>
+            <span>Continue on WhatsApp</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
         </div>
 
-        <!-- Output feedback box (never fabricates a sent email) -->
-        <div class="form-feedback" data-form-feedback role="status" aria-live="polite" hidden>
+        <p class="form-wa-note">{siteConfig.contact.whatsappNote}</p>
+
+        <!-- Error / fallback feedback box -->
+        <div class="form-feedback" data-form-feedback role="alert" aria-live="polite" hidden>
           <p class="fb-title" data-fb-title></p>
           <p class="fb-body" data-fb-body></p>
-          <pre class="fb-preview" data-fb-preview hidden></pre>
-          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-            <button type="button" class="btn-fx btn-glass" data-copy-summary hidden>
-              <span>Copy enquiry</span>
+          <div class="fb-actions">
+            <button type="button" class="btn-fx btn-glass" data-retry-btn hidden>
+              <span>Retry Submission</span>
             </button>
-            <a class="btn-fx btn-gradient fb-link" data-fb-link target="_blank" rel="noopener noreferrer" hidden>
-              <span>Open in WhatsApp</span>
+            <a class="btn-fx btn-gradient" data-fb-link target="_blank" rel="noopener noreferrer" hidden>
+              <span>Continue on WhatsApp</span>
               <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
@@ -180,15 +232,23 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
 <script>
   const section = document.querySelector<HTMLElement>('#contact');
   const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
+  const successPanel = document.querySelector<HTMLElement>('[data-success-panel]');
+  const successWa = document.querySelector<HTMLAnchorElement>('[data-success-wa]');
+  const successBack = document.querySelector<HTMLButtonElement>('[data-success-back]');
   const serviceSelect = document.querySelector<HTMLSelectElement>('#enquiry-service');
+  const refProjectInput = document.querySelector<HTMLInputElement>('#c-ref-project');
+  const refUrlInput = document.querySelector<HTMLInputElement>('#c-ref-url');
   const chips = document.querySelectorAll<HTMLButtonElement>('[data-service-chip]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-submit-btn]');
+  const submitLabel = document.querySelector<HTMLElement>('[data-submit-label]');
   const waBtn = document.querySelector<HTMLButtonElement>('[data-wa-preview]');
   const feedback = document.querySelector<HTMLElement>('[data-form-feedback]');
   const fbTitle = document.querySelector<HTMLElement>('[data-fb-title]');
   const fbBody = document.querySelector<HTMLElement>('[data-fb-body]');
-  const fbPreview = document.querySelector<HTMLElement>('[data-fb-preview]');
   const fbLink = document.querySelector<HTMLAnchorElement>('[data-fb-link]');
-  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-summary]');
+  const retryBtn = document.querySelector<HTMLButtonElement>('[data-retry-btn]');
+
+  let isSubmitting = false;
 
   const syncChips = (val: string) => {
     chips.forEach((chip) => {
@@ -198,34 +258,45 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     });
   };
 
-  const clearStale = (el?: EventTarget | null) => {
+  const setErr = (id: string, msg: string | null) => {
+    const el = document.querySelector<HTMLElement>(`#${id}`);
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.hidden = false;
+      document.querySelector(`[aria-describedby="${id}"]`)?.setAttribute('aria-invalid', 'true');
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+      document.querySelector(`[aria-describedby="${id}"]`)?.setAttribute('aria-invalid', 'false');
+    }
+  };
+
+  const clearErrorBox = (el?: EventTarget | null) => {
     if (feedback && !feedback.hidden) {
       feedback.hidden = true;
-      if (fbPreview) fbPreview.textContent = '';
-      if (fbLink) fbLink.removeAttribute('href');
     }
     const input = el as HTMLElement | null;
     if (input?.getAttribute?.('aria-invalid') === 'true') {
       const errId = input.getAttribute('aria-describedby');
       if (errId) setErr(errId, null);
-      input.setAttribute('aria-invalid', 'false');
     }
   };
 
-  form?.addEventListener('input', (e) => clearStale(e.target));
+  form?.addEventListener('input', (e) => clearErrorBox(e.target));
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const val = chip.dataset.serviceChip || '';
       if (serviceSelect) serviceSelect.value = val;
       syncChips(val);
-      clearStale(serviceSelect);
+      clearErrorBox(serviceSelect);
     });
   });
 
   serviceSelect?.addEventListener('change', () => {
     syncChips(serviceSelect.value);
-    clearStale(serviceSelect);
+    clearErrorBox(serviceSelect);
   });
 
   // Prefill from portfolio / contextual CTA links: /?service=...&project=...&url=...&type=...#contact
@@ -240,6 +311,9 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     const refUrl = query.get('url')?.trim() || '';
     const projectType = query.get('type')?.trim().toLowerCase() || '';
 
+    if (projectParam && refProjectInput) refProjectInput.value = projectParam;
+    if (refUrl && refUrlInput) refUrlInput.value = refUrl;
+
     if (svcParam && serviceSelect) {
       const matched = Array.from(serviceSelect.options).find(
         (opt) => opt.value.toLowerCase() === svcParam.toLowerCase()
@@ -253,55 +327,21 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     const reqField = document.querySelector<HTMLTextAreaElement>('#c-req');
     if (projectParam && reqField && !reqField.value.trim()) {
       const lowerSvc = svcParam.toLowerCase();
-      const urlLine = refUrl ? `\nReference: ${refUrl}` : '';
       if (lowerSvc.includes('logo')) {
-        reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in a custom logo design for my business. Could you share pricing and turnaround time?${urlLine}`;
+        reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in a custom logo design for my business. Could you share pricing and turnaround time?`;
       } else if (lowerSvc.includes('banner')) {
-        reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in custom banner/poster designs for my brand. Could you share pricing and turnaround time?${urlLine}`;
+        reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in custom banner/poster designs for my brand. Could you share pricing and turnaround time?`;
       } else if (projectType === 'client') {
-        reqField.value = `Hi MITHOS, I explored ${projectParam} in your portfolio. I'm interested in creating a similar website for my business. Could you please share more details, pricing, and timeline?${urlLine}`;
+        reqField.value = `Hi MITHOS, I explored ${projectParam} in your portfolio. I'm interested in creating a similar website for my business. Could you please share more details, pricing, and timeline?`;
       } else {
-        reqField.value = `Hi MITHOS, I explored your ${projectParam} website design. I'm interested in creating a similar website for my business. Could you please share the pricing and development timeline?${urlLine}`;
+        reqField.value = `Hi MITHOS, I explored your ${projectParam} website design. I'm interested in creating a similar website for my business. Could you please share the pricing and development timeline?`;
       }
     }
   };
   applyEnquiryParams();
 
-  copyBtn?.addEventListener('click', async () => {
-    if (!fbPreview?.textContent) return;
-    const span = copyBtn.querySelector('span');
-    try {
-      await navigator.clipboard.writeText(fbPreview.textContent);
-      if (span) span.textContent = 'Copied';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(fbPreview);
-      const sel = window.getSelection();
-      sel?.removeAllRanges();
-      sel?.addRange(range);
-      if (span) span.textContent = 'Selected — press Ctrl+C';
-    }
-    setTimeout(() => {
-      if (span) span.textContent = 'Copy enquiry';
-    }, 2400);
-  });
-
-  const setErr = (id: string, msg: string | null) => {
-    const el = document.querySelector<HTMLElement>(`#${id}`);
-    if (!el) return;
-    if (msg) {
-      if (el.textContent !== msg) el.textContent = msg;
-      el.hidden = false;
-      document.querySelector(`[aria-describedby="${id}"]`)?.setAttribute('aria-invalid', 'true');
-    } else {
-      el.textContent = '';
-      el.hidden = true;
-      document.querySelector(`[aria-describedby="${id}"]`)?.setAttribute('aria-invalid', 'false');
-    }
-  };
-
-  const buildSummaryMessage = () => {
-    if (!form) return { valid: false, message: '' };
+  const collectAndValidate = () => {
+    if (!form) return null;
     const fd = new FormData(form);
     const fullName = String(fd.get('fullName') || '').trim();
     const businessName = String(fd.get('businessName') || '').trim();
@@ -310,6 +350,9 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     const service = String(fd.get('service') || '').trim();
     const budget = String(fd.get('budget') || '').trim();
     const requirements = String(fd.get('requirements') || '').trim();
+    const referenceProject = String(fd.get('referenceProject') || '').trim();
+    const referenceUrl = String(fd.get('referenceUrl') || '').trim();
+    const botcheck = fd.get('botcheck') !== null;
 
     let valid = true;
     if (fullName.length < 2) { setErr('err-name', 'Please enter your full name.'); valid = false; } else setErr('err-name', null);
@@ -319,74 +362,192 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     if (!budget) { setErr('err-budget', 'Please choose an estimated budget range.'); valid = false; } else setErr('err-budget', null);
     if (requirements.length < 10) { setErr('err-req', 'Please briefly describe your requirements (min 10 chars).'); valid = false; } else setErr('err-req', null);
 
-    const brand = section?.dataset.brandName || 'MITHOS';
-    const message = [
-      `Hello ${brand},`,
-      `I would like a quote for: ${service || '(not specified)'}`,
-      `Estimated Budget: ${budget || '(not specified)'}`,
-      `Name: ${fullName || '-'}`,
-      businessName ? `Business: ${businessName}` : '',
-      email ? `Email: ${email}` : '',
-      whatsapp ? `WhatsApp: ${whatsapp}` : '',
-      `Requirements: ${requirements || '-'}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
+    if (!valid) return null;
 
-    return { valid, message };
+    return {
+      fullName,
+      businessName,
+      email,
+      whatsapp,
+      service,
+      budget,
+      requirements,
+      referenceProject,
+      referenceUrl,
+      botcheck,
+    };
   };
 
-  const showFeedback = (title: string, body: string, message?: string) => {
-    if (!feedback || !fbTitle || !fbBody || !fbPreview || !fbLink) return;
-    fbTitle.textContent = title;
-    fbBody.textContent = body;
+  const buildWhatsAppMessage = (d: NonNullable<ReturnType<typeof collectAndValidate>>) => {
+    const lines = [
+      'Hello MITHOS! 👋',
+      '',
+      "I'm interested in your services.",
+      '',
+      '*CUSTOMER DETAILS*',
+      '',
+      `Name: ${d.fullName}`,
+      `Business: ${d.businessName || 'Not provided'}`,
+      `Email: ${d.email}`,
+      `WhatsApp: ${d.whatsapp}`,
+      '',
+      '*PROJECT DETAILS*',
+      '',
+      `Service: ${d.service}`,
+      `Budget: ${d.budget}`,
+      `Requirements: ${d.requirements}`,
+    ];
 
-    if (message) {
-      fbPreview.textContent = message;
-      fbPreview.hidden = false;
-      if (copyBtn) copyBtn.hidden = false;
-      const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
-      if (digits) {
-        fbLink.href = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-        fbLink.hidden = false;
-      } else {
-        fbLink.hidden = true;
-      }
-    } else {
-      fbPreview.hidden = true;
-      fbLink.hidden = true;
-      if (copyBtn) copyBtn.hidden = true;
+    if (d.referenceProject || d.referenceUrl) {
+      lines.push('');
+      if (d.referenceProject) lines.push(`Reference Project: ${d.referenceProject}`);
+      if (d.referenceUrl) lines.push(`Reference URL: ${d.referenceUrl}`);
     }
 
+    lines.push('', 'Please share your quotation and development timeline.', '', 'Thank you!');
+    return lines.join('\n');
+  };
+
+  const buildWaHref = (message: string) => {
+    const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
+    if (!digits) return null;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  };
+
+  const showError = (title: string, body: string, waHref: string | null) => {
+    if (!feedback || !fbTitle || !fbBody || !fbLink || !retryBtn) return;
+    fbTitle.textContent = title;
+    fbBody.textContent = body;
+    retryBtn.hidden = false;
+    if (waHref) {
+      fbLink.href = waHref;
+      fbLink.hidden = false;
+    } else {
+      fbLink.hidden = true;
+    }
     feedback.hidden = false;
     feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
+  const setLoading = (loading: boolean) => {
+    isSubmitting = loading;
+    if (submitBtn) submitBtn.disabled = loading;
+    if (submitLabel) submitLabel.textContent = loading ? 'Sending Enquiry…' : 'Get My Free Quote';
+  };
+
+  const submitEnquiry = async () => {
+    if (isSubmitting) return;
+    const data = collectAndValidate();
+    if (!data) return;
+
+    const waMessage = buildWhatsAppMessage(data);
+    const waHref = buildWaHref(waMessage);
+    const accessKey = (section?.dataset.web3formsKey || '').trim();
+
+    if (!accessKey) {
+      showError(
+        'Email Service Unavailable',
+        'Our email enquiry service is temporarily unavailable right now. Please try again shortly or continue on WhatsApp.',
+        waHref
+      );
+      return;
+    }
+
+    clearErrorBox();
+    setLoading(true);
+
+    try {
+      const payload: Record<string, unknown> = {
+        access_key: accessKey,
+        subject: `New Project Enquiry | MITHOS | ${data.service}`,
+        from_name: data.fullName,
+        replyto: data.email,
+        botcheck: data.botcheck,
+        full_name: data.fullName,
+        business_name: data.businessName || 'Not provided',
+        email: data.email,
+        whatsapp: data.whatsapp,
+        service: data.service,
+        budget: data.budget,
+        requirements: data.requirements,
+      };
+      if (data.referenceProject) payload.reference_project = data.referenceProject;
+      if (data.referenceUrl) payload.reference_url = data.referenceUrl;
+
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await res.json().catch(() => ({ success: false }));
+
+      if (!res.ok || !result?.success) {
+        showError(
+          'Could Not Send Enquiry',
+          result?.message || 'Something went wrong while sending your enquiry. Please retry or continue on WhatsApp.',
+          waHref
+        );
+        return;
+      }
+
+      // Confirmed success from Web3Forms
+      if (successWa) {
+        if (waHref) {
+          successWa.href = waHref;
+          successWa.hidden = false;
+        } else {
+          successWa.hidden = true;
+        }
+      }
+      if (form) form.hidden = true;
+      if (successPanel) {
+        successPanel.hidden = false;
+        successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch {
+      showError(
+        'Network Error',
+        'We could not reach our enquiry server. Please check your connection and retry, or continue on WhatsApp.',
+        waHref
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const { valid, message } = buildSummaryMessage();
-    if (!valid) return;
-    const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
-    showFeedback(
-      'Your enquiry details are ready.',
-      digits
-        ? 'Review your summary below or click Open in WhatsApp to send it directly.'
-        : 'Form validation passed. Add your business WhatsApp number and email in src/config/site.ts to enable one-click sending. Meanwhile, your formatted enquiry is ready below:',
-      message
-    );
+    submitEnquiry();
+  });
+
+  retryBtn?.addEventListener('click', () => {
+    submitEnquiry();
+  });
+
+  successBack?.addEventListener('click', () => {
+    if (successPanel) successPanel.hidden = true;
+    if (form) {
+      form.reset();
+      syncChips('');
+      form.hidden = false;
+    }
   });
 
   waBtn?.addEventListener('click', () => {
-    const { valid, message } = buildSummaryMessage();
-    if (!valid) return;
-    const digits = (section?.dataset.waNumber || '').replace(/[^\d]/g, '');
-    if (digits) {
-      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    const data = collectAndValidate();
+    if (!data) return;
+    const waHref = buildWaHref(buildWhatsAppMessage(data));
+    if (waHref) {
+      window.open(waHref, '_blank', 'noopener,noreferrer');
     } else {
-      showFeedback(
-        'Prefilled WhatsApp message ready',
-        'Configure whatsappNumber in src/config/site.ts to open WhatsApp automatically. Here is the formatted enquiry message:',
-        message
+      showError(
+        'WhatsApp Unavailable',
+        'Please submit your enquiry using the Get My Free Quote button so we can respond promptly.',
+        null
       );
     }
   });
@@ -448,6 +609,9 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
   }
 
   .direct-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -455,15 +619,21 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     color: var(--accent-highlight);
   }
 
+  .wa-ico {
+    color: #36d399;
+    flex-shrink: 0;
+  }
+
   .direct-val {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--text-primary);
+    word-break: break-word;
   }
 
-  .direct-muted {
+  .direct-note {
+    font-size: 0.72rem;
     color: var(--text-muted);
-    font-weight: 500;
   }
 
   .contact-note-box {
@@ -479,10 +649,78 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     padding: clamp(1.5rem, 3vw, 2.5rem);
   }
 
+  .botcheck-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Success Card */
+  .enquiry-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+    padding: clamp(1.8rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .enquiry-success[hidden] {
+    display: none;
+  }
+
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 9999px;
+    background: var(--gradient-signature);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 1.75rem;
+    font-weight: 800;
+    box-shadow: 0 14px 36px -10px rgba(130, 87, 255, 0.7);
+  }
+
+  .success-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    line-height: 1.15;
+    color: #f7f7fa;
+  }
+
+  .success-desc {
+    max-width: 44ch;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.35rem;
+  }
+
+  .success-wa-note,
+  .form-wa-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
   .enquiry-form {
     display: flex;
     flex-direction: column;
     gap: 1.4rem;
+  }
+
+  .enquiry-form[hidden] {
+    display: none;
   }
 
   .chips-group {
@@ -631,22 +869,31 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     padding: 1rem 2rem;
   }
 
+  .submit-btn:disabled {
+    opacity: 0.72;
+    cursor: wait;
+  }
+
   .form-feedback {
     margin-top: 0.4rem;
     padding: 1.2rem 1.35rem;
     border-radius: 12px;
-    background: rgba(130, 87, 255, 0.12);
-    border: 1px solid rgba(186, 165, 255, 0.38);
+    background: rgba(255, 107, 129, 0.1);
+    border: 1px solid rgba(255, 139, 148, 0.38);
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.65rem;
     align-items: flex-start;
+  }
+
+  .form-feedback[hidden] {
+    display: none;
   }
 
   .fb-title {
     font-family: var(--font-display);
     font-weight: 700;
-    color: var(--accent-highlight);
+    color: #ffb3ba;
   }
 
   .fb-body {
@@ -655,16 +902,9 @@ const directMail = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`)
     line-height: 1.55;
   }
 
-  .fb-preview {
-    width: 100%;
-    margin: 0;
-    padding: 0.85rem;
-    border-radius: 8px;
-    background: rgba(7, 7, 9, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.8rem;
-    color: var(--text-primary);
-    white-space: pre-wrap;
-    font-family: var(--font-sans);
+  .fb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
 </style>

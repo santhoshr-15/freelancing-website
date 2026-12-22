@@ -1,13 +1,773 @@
 [
   {
+    "slug": "the-brand-threads",
+    "url": "https://www.thebrandthreads.in/",
+    "outDir": "portfolio/client-projects/the-brand-threads",
+    "ok": true,
+    "title": "The Brand Threads | Menswear & Export Surplus Clothing in Pammal",
+    "header": {
+      "tag": "header",
+      "position": "static",
+      "height": 66,
+      "top": 42
+    },
+    "trueHeight": 11111,
+    "capturedHeight": 11111,
+    "sliceCount": 13,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7200,
+        "file": "slice_08.png"
+      },
+      {
+        "y": 8100,
+        "file": "slice_09.png"
+      },
+      {
+        "y": 9000,
+        "file": "slice_10.png"
+      },
+      {
+        "y": 9900,
+        "file": "slice_11.png"
+      },
+      {
+        "y": 10211,
+        "file": "slice_12.png"
+      }
+    ]
+  },
+  {
+    "slug": "eden-and-thread",
+    "url": "https://edenandthread.com/",
+    "outDir": "portfolio/client-projects/eden-and-thread",
+    "ok": true,
+    "title": "Eden & Thread | Style Woven into Everyday Life",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 89,
+      "top": 32
+    },
+    "trueHeight": 5424,
+    "capturedHeight": 5424,
+    "sliceCount": 7,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 4524,
+        "file": "slice_06.png"
+      }
+    ]
+  },
+  {
+    "slug": "dental-ocean-blue",
+    "url": "https://hospital-pi-sand.vercel.app/",
+    "outDir": "portfolio/concepts/dental/dental-ocean-blue",
+    "ok": true,
+    "title": "Chennai Smile Dental Clinic | Advanced Dental Care in Chennai",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 78,
+      "top": 0
+    },
+    "trueHeight": 8057,
+    "capturedHeight": 8057,
+    "sliceCount": 9,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7157,
+        "file": "slice_08.png"
+      }
+    ]
+  },
+  {
+    "slug": "dental-warm-coral",
+    "url": "https://hospital2-one.vercel.app/",
+    "outDir": "portfolio/concepts/dental/dental-warm-coral",
+    "ok": true,
+    "title": "DentaCare+ | Premium Dental Clinic in Chennai",
+    "header": {
+      "tag": "nav",
+      "position": "fixed",
+      "height": 84,
+      "top": 0
+    },
+    "trueHeight": 7706,
+    "capturedHeight": 7706,
+    "sliceCount": 9,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 6806,
+        "file": "slice_08.png"
+      }
+    ]
+  },
+  {
+    "slug": "clinic-website",
+    "url": "https://clinicsample-two.vercel.app/",
+    "outDir": "portfolio/concepts/dental/clinic-website",
+    "ok": true,
+    "title": "Vijaya Children's Clinic | Pediatric Care in Pammal, Chennai",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 85,
+      "top": 0
+    },
+    "trueHeight": 10544,
+    "capturedHeight": 10544,
+    "sliceCount": 12,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7200,
+        "file": "slice_08.png"
+      },
+      {
+        "y": 8100,
+        "file": "slice_09.png"
+      },
+      {
+        "y": 9000,
+        "file": "slice_10.png"
+      },
+      {
+        "y": 9644,
+        "file": "slice_11.png"
+      }
+    ]
+  },
+  {
+    "slug": "wedding-hall-ivory",
+    "url": "https://mini1-ivory.vercel.app/",
+    "outDir": "portfolio/concepts/wedding-hall/wedding-hall-ivory",
+    "ok": true,
+    "title": "Velora Weddings — Where Royal Moments Begin",
+    "header": {
+      "tag": "nav",
+      "position": "static",
+      "height": 68,
+      "top": 22
+    },
+    "trueHeight": 19175,
+    "capturedHeight": 15000,
+    "sliceCount": 17,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7200,
+        "file": "slice_08.png"
+      },
+      {
+        "y": 8100,
+        "file": "slice_09.png"
+      },
+      {
+        "y": 9000,
+        "file": "slice_10.png"
+      },
+      {
+        "y": 9900,
+        "file": "slice_11.png"
+      },
+      {
+        "y": 10800,
+        "file": "slice_12.png"
+      },
+      {
+        "y": 11700,
+        "file": "slice_13.png"
+      },
+      {
+        "y": 12600,
+        "file": "slice_14.png"
+      },
+      {
+        "y": 13500,
+        "file": "slice_15.png"
+      },
+      {
+        "y": 14100,
+        "file": "slice_16.png"
+      }
+    ]
+  },
+  {
+    "slug": "wedding-hall-coral",
+    "url": "https://mini2-eight-coral.vercel.app/",
+    "outDir": "portfolio/concepts/wedding-hall/wedding-hall-coral",
+    "ok": true,
+    "title": "Maharani Mahal — Where Grand Weddings Begin",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 94,
+      "top": 0
+    },
+    "trueHeight": 9854,
+    "capturedHeight": 9854,
+    "sliceCount": 11,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7200,
+        "file": "slice_08.png"
+      },
+      {
+        "y": 8100,
+        "file": "slice_09.png"
+      },
+      {
+        "y": 8954,
+        "file": "slice_10.png"
+      }
+    ]
+  },
+  {
     "slug": "mini-hall",
     "url": "https://minihall.vercel.app/",
+    "outDir": "portfolio/concepts/wedding-hall/mini-hall",
     "ok": true,
     "title": "Royal Weddings | Premium Marriage Halls & Mandapam Booking",
-    "description": "Experience luxury and tradition at Royal Weddings. Book the most premium marriage halls and mandapams for your dream wedding. Interactive 3D tours, exquisite catering, and grand decorations.",
-    "finalUrl": "https://minihall.vercel.app/",
-    "fullHeight": 6000,
+    "header": {
+      "tag": "nav",
+      "position": "fixed",
+      "height": 127,
+      "top": 0
+    },
+    "trueHeight": 11652,
+    "capturedHeight": 11652,
+    "sliceCount": 13,
     "error": null,
-    "outDir": "portfolio/concepts/wedding-hall/mini-hall"
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7200,
+        "file": "slice_08.png"
+      },
+      {
+        "y": 8100,
+        "file": "slice_09.png"
+      },
+      {
+        "y": 9000,
+        "file": "slice_10.png"
+      },
+      {
+        "y": 9900,
+        "file": "slice_11.png"
+      },
+      {
+        "y": 10752,
+        "file": "slice_12.png"
+      }
+    ]
+  },
+  {
+    "slug": "kaapi-culture",
+    "url": "https://kaapi-culture.vercel.app/",
+    "outDir": "portfolio/concepts/coffee/kaapi-culture",
+    "ok": true,
+    "title": "Kaapi Culture — Premium Coffee for Chennai's Creators",
+    "header": {
+      "tag": "nav",
+      "position": "fixed",
+      "height": 82,
+      "top": 0
+    },
+    "trueHeight": 5461,
+    "capturedHeight": 5461,
+    "sliceCount": 7,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 4561,
+        "file": "slice_06.png"
+      }
+    ]
+  },
+  {
+    "slug": "coffee-beans-factory",
+    "url": "https://coffee-beans-factory.vercel.app/",
+    "outDir": "portfolio/concepts/coffee/coffee-beans-factory",
+    "ok": true,
+    "title": "Coffee Beans Factory",
+    "header": {
+      "tag": "nav",
+      "position": "fixed",
+      "height": 86,
+      "top": 20
+    },
+    "trueHeight": 3651,
+    "capturedHeight": 3651,
+    "sliceCount": 5,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 2751,
+        "file": "slice_04.png"
+      }
+    ]
+  },
+  {
+    "slug": "offset-style-shop",
+    "url": "https://offset-style-shop.lovable.app/",
+    "outDir": "portfolio/concepts/fashion/offset-style-shop",
+    "ok": true,
+    "title": "Atlas Supply Co. — Small-Batch Technical Clothing",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 77,
+      "top": 0
+    },
+    "trueHeight": 7129,
+    "capturedHeight": 7129,
+    "sliceCount": 8,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6229,
+        "file": "slice_07.png"
+      }
+    ]
+  },
+  {
+    "slug": "clothing-brand",
+    "url": "https://clothesbrand-iota.vercel.app/",
+    "outDir": "portfolio/concepts/fashion/clothing-brand",
+    "ok": true,
+    "title": "AURA Atelier | Luxury Minimalist Fashion",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 87,
+      "top": 32
+    },
+    "trueHeight": 5651,
+    "capturedHeight": 5651,
+    "sliceCount": 7,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 4751,
+        "file": "slice_06.png"
+      }
+    ]
+  },
+  {
+    "slug": "construction-website",
+    "url": "https://constructionsample-lilac.vercel.app/",
+    "outDir": "portfolio/concepts/construction/construction-website",
+    "ok": true,
+    "title": "MURUGAN REAL ESTATE & YOGASRI CONSTRUCTIONS | Chennai Architectural Builders",
+    "header": {
+      "tag": "header",
+      "position": "fixed",
+      "height": 84,
+      "top": 0
+    },
+    "trueHeight": 11394,
+    "capturedHeight": 11394,
+    "sliceCount": 13,
+    "error": null,
+    "slices": [
+      {
+        "y": 0,
+        "file": "slice_00.png"
+      },
+      {
+        "y": 900,
+        "file": "slice_01.png"
+      },
+      {
+        "y": 1800,
+        "file": "slice_02.png"
+      },
+      {
+        "y": 2700,
+        "file": "slice_03.png"
+      },
+      {
+        "y": 3600,
+        "file": "slice_04.png"
+      },
+      {
+        "y": 4500,
+        "file": "slice_05.png"
+      },
+      {
+        "y": 5400,
+        "file": "slice_06.png"
+      },
+      {
+        "y": 6300,
+        "file": "slice_07.png"
+      },
+      {
+        "y": 7200,
+        "file": "slice_08.png"
+      },
+      {
+        "y": 8100,
+        "file": "slice_09.png"
+      },
+      {
+        "y": 9000,
+        "file": "slice_10.png"
+      },
+      {
+        "y": 9900,
+        "file": "slice_11.png"
+      },
+      {
+        "y": 10494,
+        "file": "slice_12.png"
+      }
+    ]
   }
 ]

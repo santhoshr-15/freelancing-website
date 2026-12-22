@@ -151,6 +151,9 @@ const portfolioPayload = JSON.stringify({
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="wk-touch-scroll" data-touch-preview role="button" tabindex="0" aria-label={`Scroll preview for ${project.title}`}>
+                  Preview ↓
+                </span>
               </div>
             </button>
 
@@ -237,6 +240,9 @@ const portfolioPayload = JSON.stringify({
                   loading="lazy"
                   decoding="async"
                 />
+                <span class="wk-touch-scroll" data-touch-preview role="button" tabindex="0" aria-label={`Scroll preview for ${project.title}`}>
+                  Preview ↓
+                </span>
               </div>
             </button>
 
@@ -494,52 +500,137 @@ const portfolioPayload = JSON.stringify({
     });
   });
 
-  // ---------------- Desktop Hover Full-Page Scroll Preview ----------------
+  // ---------------- Desktop Hover & Touch Full-Page Scroll Preview ----------------
   const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SCROLL_SPEED_PX_PER_SEC = 62;
+  const HOVER_DELAY_MS = 250;
 
-  if (supportsHover && !reducedMotion) {
-    document.querySelectorAll<HTMLElement>('[data-scroll-preview]').forEach((card) => {
+  if (!reducedMotion) {
+    const previewCards = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-preview]'));
+    const offscreenObs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            const fn = (entry.target as HTMLElement & { __resetPreview?: () => void }).__resetPreview;
+            fn?.();
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    previewCards.forEach((card) => {
       const viewport = card.querySelector<HTMLElement>('[data-preview-viewport]');
       const img = card.querySelector<HTMLImageElement>('.wk-preview-img');
+      const touchBtn = card.querySelector<HTMLElement>('[data-touch-preview]');
       if (!viewport || !img) return;
 
       const desktopSrc = img.getAttribute('src') || '';
       const fullpageSrc = img.dataset.fullpageSrc || '';
-      let hovering = false;
+      let hoverTimer: number | null = null;
+      let active = false;
       let loadedFull = false;
+      let loadingPromise: Promise<boolean> | null = null;
 
-      const startScroll = () => {
-        if (!hovering) return;
-        const maxShift = Math.max(0, img.offsetHeight - viewport.clientHeight);
-        if (maxShift <= 8) return;
-        const duration = Math.min(Math.max(maxShift / 260, 3.2), 11);
-        img.style.transition = `transform ${duration.toFixed(2)}s cubic-bezier(0.32, 0.08, 0.25, 1)`;
-        img.style.transform = `translate3d(0, -${maxShift}px, 0)`;
-      };
-
-      card.addEventListener('pointerenter', () => {
-        hovering = true;
-        if (fullpageSrc && !loadedFull) {
+      const ensureFullLoaded = (): Promise<boolean> => {
+        if (loadedFull) return Promise.resolve(true);
+        if (!fullpageSrc) return Promise.resolve(false);
+        if (loadingPromise) return loadingPromise;
+        loadingPromise = new Promise<boolean>((resolve) => {
           const preloader = new Image();
           preloader.src = fullpageSrc;
-          preloader.onload = () => {
-            loadedFull = true;
+          preloader.onload = async () => {
+            try { if (preloader.decode) await preloader.decode(); } catch {}
             img.src = fullpageSrc;
-            requestAnimationFrame(() => startScroll());
+            try { if (img.decode) await img.decode(); } catch {}
+            loadedFull = true;
+            resolve(true);
           };
           preloader.onerror = () => {
             if (desktopSrc) img.src = desktopSrc;
+            resolve(false);
           };
-        } else {
-          startScroll();
-        }
-      });
+        });
+        return loadingPromise;
+      };
 
-      card.addEventListener('pointerleave', () => {
-        hovering = false;
-        img.style.transition = 'transform 680ms cubic-bezier(0.22, 1, 0.36, 1)';
+      const startScroll = () => {
+        if (!active) return;
+        const imgH = img.getBoundingClientRect().height;
+        const boxH = viewport.clientHeight;
+        const scrollDistance = Math.max(0, imgH - boxH);
+        if (scrollDistance <= 4) {
+          img.style.transition = 'none';
+          img.style.transform = 'translate3d(0, 0, 0)';
+          return;
+        }
+        const duration = Math.max(1.2, scrollDistance / SCROLL_SPEED_PX_PER_SEC);
+        img.style.transition = `transform ${duration.toFixed(2)}s linear`;
+        img.style.transform = `translate3d(0, -${scrollDistance.toFixed(1)}px, 0)`;
+      };
+
+      const resetScroll = () => {
+        if (hoverTimer !== null) {
+          window.clearTimeout(hoverTimer);
+          hoverTimer = null;
+        }
+        active = false;
+        if (touchBtn) {
+          touchBtn.textContent = 'Preview ↓';
+          touchBtn.classList.remove('is-playing');
+        }
+        img.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
         img.style.transform = 'translate3d(0, 0, 0)';
+      };
+
+      (card as HTMLElement & { __resetPreview?: () => void }).__resetPreview = resetScroll;
+      offscreenObs.observe(card);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => {
+          if (active && loadedFull) startScroll();
+        }).observe(viewport);
+      }
+
+      if (supportsHover) {
+        card.addEventListener('pointerenter', () => {
+          if (hoverTimer !== null) window.clearTimeout(hoverTimer);
+          active = true;
+          hoverTimer = window.setTimeout(async () => {
+            hoverTimer = null;
+            if (!active) return;
+            const ok = await ensureFullLoaded();
+            if (ok && active) requestAnimationFrame(() => startScroll());
+          }, HOVER_DELAY_MS);
+        });
+        card.addEventListener('pointerleave', resetScroll);
+      }
+
+      const toggleTouch = async (e: Event) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (active) {
+          resetScroll();
+          return;
+        }
+        active = true;
+        if (touchBtn) {
+          touchBtn.textContent = 'Loading…';
+          touchBtn.classList.add('is-playing');
+        }
+        const ok = await ensureFullLoaded();
+        if (ok && active) {
+          if (touchBtn) touchBtn.textContent = 'Top ↑';
+          requestAnimationFrame(() => startScroll());
+        } else {
+          resetScroll();
+        }
+      };
+
+      touchBtn?.addEventListener('click', toggleTouch);
+      touchBtn?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') toggleTouch(e);
       });
     });
   }
@@ -974,14 +1065,43 @@ const portfolioPayload = JSON.stringify({
   }
 
   .wk-preview-img {
+    display: block;
     width: 100%;
     height: auto;
-    min-height: 100%;
-    display: block;
-    object-fit: cover;
+    max-height: none;
     object-position: top center;
     transform: translate3d(0, 0, 0);
     will-change: transform;
+  }
+
+  .wk-touch-scroll {
+    display: none;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 4;
+    padding: 0.36rem 0.78rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(186, 165, 255, 0.45);
+    background: rgba(12, 10, 26, 0.86);
+    color: #f7f7fa;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+
+  .wk-touch-scroll.is-playing {
+    background: rgba(130, 87, 255, 0.9);
+    border-color: transparent;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .wk-touch-scroll {
+      display: inline-flex;
+      align-items: center;
+    }
   }
 
   .wk-body {

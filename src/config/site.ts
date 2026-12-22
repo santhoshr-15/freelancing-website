@@ -1,9 +1,14 @@
 /**
  * ============================================================
  * CENTRALIZED BUSINESS CONFIGURATION
- * Edit your brand name, contact details, and site metadata here.
+ * Environment variables are injected at build time from
+ * Cloudflare Workers / local .env (never commit .env files).
  * ============================================================
  */
+const web3formsAccessKey = (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '').trim();
+const businessEmail = (import.meta.env.PUBLIC_BUSINESS_EMAIL ?? '').trim();
+const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').trim();
+
 export const siteConfig = {
   // Official business brand name
   brandName: 'MITHOS',
@@ -11,19 +16,19 @@ export const siteConfig = {
   // Tagline used in metadata and footer
   tagline: 'Digital Design, Websites & Intelligent AI Solutions',
 
-  // 👇 CUSTOMIZE: Update when connecting your production domain
-  url: 'https://example.com',
+  // Production site URL
+  url: 'https://mithos.webcrew.workers.dev',
 
   /**
-   * 👇 CUSTOMIZE: Business contact channels
-   * Leave whatsappNumber empty ('') until ready; use international format
-   * without '+' or spaces (e.g. '919876543210') so wa.me links work directly.
+   * Public build-time contact configuration.
+   * WhatsApp messages only — never render the business phone number as text
+   * and never create tel: / Call Now links.
    */
   contact: {
-    whatsappNumber: '',
-    whatsappDisplay: 'Configure WhatsApp Number',
-    email: '',
-    emailDisplay: 'Configure Business Email',
+    web3formsAccessKey,
+    whatsappNumber,
+    whatsappNote: 'WhatsApp messages only. No calls, please.',
+    email: businessEmail,
     availability: 'Open for new digital projects',
   },
 
