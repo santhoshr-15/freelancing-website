@@ -420,7 +420,10 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
     }
 
     const reqField = document.querySelector<HTMLTextAreaElement>('#c-req');
-    if (projectParam && reqField && !reqField.value.trim()) {
+    const messageParam = query.get('message')?.trim() || '';
+    if (messageParam && reqField && !reqField.value.trim()) {
+      reqField.value = messageParam;
+    } else if (projectParam && reqField && !reqField.value.trim()) {
       const lowerSvc = svcParam.toLowerCase();
       if (lowerSvc === 'ai agent development' && projectType === 'automation') {
         reqField.value = 'Hi MITHOS, I saw your n8n demo (' + projectParam + '). Can we discuss a similar workflow for my business, including setup and running costs?';

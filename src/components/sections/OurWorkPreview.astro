@@ -1,16 +1,42 @@
 ---
-import {
-  getClientProjects,
-  getFeaturedConcepts,
-  logoGalleryItems,
-  bannerGalleryItems,
-} from '../../data/projects';
+import { getClientProjects, getFeaturedConcepts } from '../../data/projects';
+import { getFeaturedGraphicDesigns } from '../../data/portfolio/graphic-designs';
+import { getFeaturedLogos } from '../../data/portfolio/logos';
+import GraphicDesignCard from '../portfolio/GraphicDesignCard.astro';
+import LogoPortfolioCard from '../portfolio/LogoPortfolioCard.astro';
+import CreativeLightbox from '../portfolio/CreativeLightbox.astro';
 
 const clientProjects = getClientProjects();
-const featuredConcepts = getFeaturedConcepts();
-const hasPublishedLogos = logoGalleryItems.some((item) => item.published && item.src);
-const hasPublishedBanners = bannerGalleryItems.some((item) => item.published && item.src);
-const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
+
+// Exactly 3 visually distinctive website concepts: Dental, Wedding, Café
+const preferredConceptOrder = ['dental-ocean-blue', 'wedding-hall-ivory', 'kaapi-culture'];
+const allFeaturedConcepts = getFeaturedConcepts();
+const homepageConcepts = [
+  ...preferredConceptOrder
+    .map((slug) => allFeaturedConcepts.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p)),
+  ...allFeaturedConcepts.filter((p) => !preferredConceptOrder.includes(p.slug)),
+].slice(0, 3);
+
+const featuredGraphics = getFeaturedGraphicDesigns(3);
+const featuredLogos = getFeaturedLogos(3);
+
+interface CreativeTab {
+  id: 'concepts' | 'banners' | 'logos';
+  indexLabel: string;
+  label: string;
+  href: string;
+}
+
+const creativeTabs: CreativeTab[] = [
+  { id: 'concepts', indexLabel: '01.', label: 'Website Concepts', href: '/work?category=concepts' },
+  ...(featuredGraphics.length > 0
+    ? [{ id: 'banners' as const, indexLabel: '02.', label: 'Posters & Banners', href: '/work?category=banners' }]
+    : []),
+  ...(featuredLogos.length > 0
+    ? [{ id: 'logos' as const, indexLabel: '03.', label: 'Logo Design', href: '/work?category=logos' }]
+    : []),
+];
 ---
 
 <section id="our-work" class="ow-section section-pad" aria-labelledby="ow-title">
@@ -30,7 +56,7 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
       </p>
     </header>
 
-    <!-- GROUP 01 — COMPLETED CLIENT PROJECTS -->
+    <!-- GROUP 01 — COMPLETED CLIENT PROJECTS (preserved) -->
     <div class="ow-group">
       <div class="ow-client-grid" data-stagger-group>
         {clientProjects.map((project) => (
@@ -100,106 +126,437 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
       </div>
     </div>
 
-    <!-- GROUP 02 — WEBSITE CONCEPTS -->
-    <div class="ow-group ow-concepts-group">
+    <!-- GROUP 02 — MULTI-CATEGORY CREATIVE WORK SHOWCASE -->
+    <div class="ow-group ow-creative-group" data-creative-showcase>
       <div class="ow-subhead">
-        <h3 class="ow-subhead-title">Explore Our Website Concepts.</h3>
+        <h3 class="ow-subhead-title">Explore Our Creative Work.</h3>
         <p class="ow-subhead-desc">
-          Discover website designs created for different industries and business needs.
+          Discover websites, striking visuals and distinctive brand identities crafted for businesses.
         </p>
       </div>
 
-      <div class="ow-concepts-grid" data-stagger-group>
-        {featuredConcepts.map((project) => (
-          <article class="ow-card ow-concept-card" data-stagger-item data-scroll-preview>
-            <a
-              href={`/work?project=${project.slug}`}
-              class="ow-frame-link"
-              aria-label={`View demo for ${project.title}`}
+      <!-- Floating Segmented Category Tabs with Sliding Active Indicator -->
+      <div class="ow-tab-dock">
+        <div
+          class="ow-tablist"
+          role="tablist"
+          aria-label="Browse creative work by category"
+          data-ow-tablist
+        >
+          <span class="ow-tab-slider" aria-hidden="true" data-ow-slider></span>
+          {creativeTabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`ow-tab-${tab.id}`}
+              aria-controls={`ow-panel-${tab.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              tabindex={idx === 0 ? 0 : -1}
+              class:list={['ow-seg-tab', idx === 0 && 'is-active']}
+              data-ow-tab={tab.id}
+              data-ow-href={tab.href}
             >
-              <div class="ow-browser-bar ow-browser-bar-sm" aria-hidden="true">
-                <span class="ow-dots"><i></i><i></i><i></i></span>
-                <span class="ow-url">{project.industry}</span>
-              </div>
-              <div class="ow-media" data-preview-viewport>
-                <img
-                  src={project.desktopImage}
-                  data-fullpage-src={project.fullPageImage}
-                  alt={`${project.title} website concept preview`}
-                  class="ow-preview-img"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <button type="button" class="ow-touch-scroll" data-touch-preview aria-label={`Scroll preview for ${project.title}`}>
-                  Preview ↓
-                </button>
-              </div>
-            </a>
-
-            <div class="ow-meta ow-meta-compact">
-              <div class="ow-meta-top">
-                <span class="ow-badge">{project.projectType}</span>
-                <span class="ow-industry">{project.industry}</span>
-              </div>
-              <h4 class="ow-concept-title">{project.title}</h4>
-              <div class="ow-actions">
-                <a href={`/work?project=${project.slug}`} class="ow-action ow-action-primary">
-                  <span>View Demo</span>
-                  <span class="ow-arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+              <span class="ow-tab-icon" aria-hidden="true">
+                {tab.id === 'concepts' && (
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                )}
+                {tab.id === 'banners' && (
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
+                  </svg>
+                )}
+                {tab.id === 'logos' && (
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    <path d="M2 2l7.586 7.586" />
+                    <circle cx="11" cy="11" r="2" />
+                  </svg>
+                )}
+              </span>
+              <span class="ow-tab-num">{tab.indexLabel}</span>
+              <span class="ow-tab-label">{tab.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
+      <!-- Panels container (prevents layout jump during switch) -->
+      <div class="ow-panels-wrap" data-ow-panels-wrap>
+        <!-- TAB 01: WEBSITE CONCEPTS (3 featured) -->
+        <div
+          id="ow-panel-concepts"
+          role="tabpanel"
+          aria-labelledby="ow-tab-concepts"
+          class="ow-panel is-active"
+          data-ow-panel="concepts"
+        >
+          <div class="ow-carousel" data-ow-carousel>
+            <div class="ow-panel-grid" data-ow-track>
+              {homepageConcepts.map((project, idx) => (
+                <article
+                  class="ow-card ow-concept-card ow-anim-card"
+                  style={`--card-idx:${idx};`}
+                  data-scroll-preview
+                >
+                  <a
+                    href={`/work?project=${project.slug}`}
+                    class="ow-frame-link"
+                    aria-label={`View demo for ${project.title}`}
+                  >
+                    <div class="ow-browser-bar ow-browser-bar-sm" aria-hidden="true">
+                      <span class="ow-dots"><i></i><i></i><i></i></span>
+                      <span class="ow-url">{project.industry}</span>
+                    </div>
+                    <div class="ow-media" data-preview-viewport>
+                      <img
+                        src={project.desktopImage}
+                        data-fullpage-src={project.fullPageImage}
+                        alt={`${project.title} website concept preview`}
+                        class="ow-preview-img"
+                        width="1440"
+                        height="900"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <button type="button" class="ow-touch-scroll" data-touch-preview aria-label={`Scroll preview for ${project.title}`}>
+                        Preview ↓
+                      </button>
+                    </div>
+                  </a>
+
+                  <div class="ow-meta ow-meta-compact">
+                    <div class="ow-meta-top">
+                      <span class="ow-badge">{project.projectType}</span>
+                      <span class="ow-industry">{project.industry}</span>
+                    </div>
+                    <h4 class="ow-concept-title">{project.title}</h4>
+                    <div class="ow-actions">
+                      <a href={`/work?project=${project.slug}`} class="ow-action ow-action-primary">
+                        <span>View Demo</span>
+                        <span class="ow-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div class="ow-mobile-nav" aria-label="Slide controls">
+              <button type="button" class="ow-mob-btn" data-ow-car-prev aria-label="Previous concept">‹</button>
+              <div class="ow-mob-dots" role="tablist" aria-label="Choose slide">
+                {homepageConcepts.map((_, i) => (
+                  <button
+                    type="button"
+                    class:list={['ow-mob-dot', i === 0 && 'is-active']}
+                    data-ow-car-dot={i}
+                    aria-label={`Go to slide ${i + 1}`}
+                    aria-current={i === 0 ? 'true' : undefined}
+                  />
+                ))}
+              </div>
+              <button type="button" class="ow-mob-btn" data-ow-car-next aria-label="Next concept">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 02: POSTERS & BANNERS (3 featured, diverse compositions) -->
+        {featuredGraphics.length > 0 && (
+          <div
+            id="ow-panel-banners"
+            role="tabpanel"
+            aria-labelledby="ow-tab-banners"
+            class="ow-panel"
+            data-ow-panel="banners"
+            hidden
+          >
+            <div class="ow-carousel" data-ow-carousel>
+              <div class="ow-panel-grid" data-ow-track>
+                {featuredGraphics.map((item, idx) => (
+                  <div class="ow-anim-card" style={`--card-idx:${idx};`}>
+                    <GraphicDesignCard item={item} variant="featured" />
+                  </div>
+                ))}
+              </div>
+
+              <div class="ow-mobile-nav" aria-label="Slide controls">
+                <button type="button" class="ow-mob-btn" data-ow-car-prev aria-label="Previous design">‹</button>
+                <div class="ow-mob-dots" role="tablist" aria-label="Choose slide">
+                  {featuredGraphics.map((_, i) => (
+                    <button
+                      type="button"
+                      class:list={['ow-mob-dot', i === 0 && 'is-active']}
+                      data-ow-car-dot={i}
+                      aria-label={`Go to slide ${i + 1}`}
+                      aria-current={i === 0 ? 'true' : undefined}
+                    />
+                  ))}
+                </div>
+                <button type="button" class="ow-mob-btn" data-ow-car-next aria-label="Next design">›</button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <!-- TAB 03: LOGO DESIGN (automatically enabled when real logo assets exist) -->
+        {featuredLogos.length > 0 && (
+          <div
+            id="ow-panel-logos"
+            role="tabpanel"
+            aria-labelledby="ow-tab-logos"
+            class="ow-panel"
+            data-ow-panel="logos"
+            hidden
+          >
+            <div class="ow-carousel" data-ow-carousel>
+              <div class="ow-panel-grid" data-ow-track>
+                {featuredLogos.map((item, idx) => (
+                  <div class="ow-anim-card" style={`--card-idx:${idx};`}>
+                    <LogoPortfolioCard item={item} context="home" />
+                  </div>
+                ))}
+              </div>
+
+              <div class="ow-mobile-nav" aria-label="Slide controls">
+                <button type="button" class="ow-mob-btn" data-ow-car-prev aria-label="Previous logo">‹</button>
+                <div class="ow-mob-dots" role="tablist" aria-label="Choose slide">
+                  {featuredLogos.map((_, i) => (
+                    <button
+                      type="button"
+                      class:list={['ow-mob-dot', i === 0 && 'is-active']}
+                      data-ow-car-dot={i}
+                      aria-label={`Go to slide ${i + 1}`}
+                      aria-current={i === 0 ? 'true' : undefined}
+                    />
+                  ))}
+                </div>
+                <button type="button" class="ow-mob-btn" data-ow-car-next aria-label="Next logo">›</button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Single primary CTA — dynamically preserves selected category on /work -->
       <div class="ow-cta-row">
-        <a href="/work?category=concepts" class="btn-fx btn-glass ow-cta-secondary">
-          <span>Explore All Website Concepts</span>
+        <a
+          href="/work?category=concepts"
+          class="btn-fx btn-gradient ow-cta"
+          data-magnetic
+          data-ow-explore-cta
+        >
+          <span>Explore All Our Work</span>
           <span class="btn-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
-
-    <!-- GROUP 03 — CREATIVE COLLECTIONS (shown only when real assets are published) -->
-    {showCreativeCollections && (
-      <div class="ow-group ow-collections-grid">
-        {hasPublishedLogos && (
-          <a href="/work?category=logos" class="ow-collection-card">
-            <span class="ow-badge">Brand Identity</span>
-            <h3>Logo Design Collection</h3>
-            <span class="ow-action ow-action-primary">View Collection <span aria-hidden="true">↗</span></span>
-          </a>
-        )}
-        {hasPublishedBanners && (
-          <a href="/work?category=banners" class="ow-collection-card">
-            <span class="ow-badge">Promotions</span>
-            <h3>Banner Design Collection</h3>
-            <span class="ow-action ow-action-primary">View Collection <span aria-hidden="true">↗</span></span>
-          </a>
-        )}
-      </div>
-    )}
-
-    <div class="ow-cta-row">
-      <a href="/work" class="btn-fx btn-gradient ow-cta" data-magnetic>
-        <span>Explore All Our Work</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
   </div>
 </section>
 
-<script>
-  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SCROLL_SPEED_PX_PER_SEC = 62; // comfortable 45–70 rendered px/sec
-  const HOVER_DELAY_MS = 250;
+<CreativeLightbox />
 
-  if (!reducedMotion) {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-preview]'));
+<script>
+  function initOurWorkShowcase() {
+    const section = document.querySelector<HTMLElement>('[data-creative-showcase]');
+    if (!section || section.dataset.ready === '1') return;
+    section.dataset.ready = '1';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tablist = section.querySelector<HTMLElement>('[data-ow-tablist]');
+    const slider = section.querySelector<HTMLElement>('[data-ow-slider]');
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-ow-tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-ow-panel]'));
+    const exploreCta = section.querySelector<HTMLAnchorElement>('[data-ow-explore-cta]');
+
+    let activeId = tabs[0]?.dataset.owTab || 'concepts';
+    let switchTimer: number | null = null;
+    let switchToken = 0;
+
+    const positionSlider = (activeTab: HTMLButtonElement | undefined, instant = false) => {
+      if (!slider || !tablist || !activeTab) return;
+      const listRect = tablist.getBoundingClientRect();
+      const tabRect = activeTab.getBoundingClientRect();
+      const x = tabRect.left - listRect.left + tablist.scrollLeft;
+      const w = tabRect.width;
+      if (instant) slider.style.transition = 'none';
+      slider.style.width = `${w}px`;
+      slider.style.transform = `translate3d(${x}px, 0, 0)`;
+      if (instant) {
+        void slider.offsetWidth;
+        slider.style.transition = '';
+      }
+    };
+
+    const keepTabVisible = (activeTab: HTMLButtonElement) => {
+      if (!tablist || tablist.scrollWidth <= tablist.clientWidth + 2) return;
+      const targetLeft =
+        activeTab.offsetLeft - tablist.clientWidth / 2 + activeTab.offsetWidth / 2;
+      tablist.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    };
+
+    const switchCategory = (id: string, focusTab = false) => {
+      const nextTab = tabs.find((t) => t.dataset.owTab === id);
+      const nextPanel = panels.find((p) => p.dataset.owPanel === id);
+      if (!nextTab || !nextPanel) return;
+
+      const prevPanel = panels.find((p) => p.dataset.owPanel === activeId);
+      if (id === activeId && !nextPanel.hidden) {
+        if (focusTab) nextTab.focus();
+        return;
+      }
+
+      activeId = id;
+      const myToken = ++switchToken;
+
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.owTab === id;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+      });
+
+      if (focusTab) nextTab.focus();
+      positionSlider(nextTab);
+      keepTabVisible(nextTab);
+
+      if (exploreCta && nextTab.dataset.owHref) {
+        exploreCta.href = nextTab.dataset.owHref;
+      }
+
+      if (switchTimer !== null) {
+        window.clearTimeout(switchTimer);
+        switchTimer = null;
+      }
+
+      const revealNext = () => {
+        if (myToken !== switchToken) return;
+        panels.forEach((p) => {
+          const isTarget = p === nextPanel;
+          p.hidden = !isTarget;
+          p.classList.remove('is-leaving');
+          if (!isTarget) p.classList.remove('is-active');
+        });
+        // Reset mobile carousel to slide 0 on switch
+        const track = nextPanel.querySelector<HTMLElement>('[data-ow-track]');
+        if (track) track.scrollLeft = 0;
+
+        nextPanel.classList.remove('is-active');
+        void nextPanel.offsetWidth;
+        nextPanel.classList.add('is-active');
+      };
+
+      if (reducedMotion || !prevPanel || prevPanel === nextPanel) {
+        revealNext();
+        return;
+      }
+
+      prevPanel.classList.add('is-leaving');
+      switchTimer = window.setTimeout(revealNext, 165);
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        switchCategory(tab.dataset.owTab || 'concepts');
+      });
+      tab.addEventListener('keydown', (e) => {
+        let targetIdx = -1;
+        if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') targetIdx = 0;
+        if (e.key === 'End') targetIdx = tabs.length - 1;
+        if (targetIdx >= 0) {
+          e.preventDefault();
+          switchCategory(tabs[targetIdx].dataset.owTab || 'concepts', true);
+        }
+      });
+    });
+
+    // Position sliding indicator initially and on resize / font load
+    const activeInitial = tabs.find((t) => t.classList.contains('is-active')) || tabs[0];
+    requestAnimationFrame(() => positionSlider(activeInitial, true));
+    if (typeof document.fonts !== 'undefined' && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const cur = tabs.find((t) => t.dataset.owTab === activeId);
+        positionSlider(cur, true);
+      });
+    }
+    if (typeof ResizeObserver !== 'undefined' && tablist) {
+      const ro = new ResizeObserver(() => {
+        const cur = tabs.find((t) => t.dataset.owTab === activeId);
+        positionSlider(cur, true);
+      });
+      ro.observe(tablist);
+    }
+
+    // Mobile swipeable carousels with subtle pagination dots & controls
+    section.querySelectorAll<HTMLElement>('[data-ow-carousel]').forEach((carousel) => {
+      const track = carousel.querySelector<HTMLElement>('[data-ow-track]');
+      const prev = carousel.querySelector<HTMLButtonElement>('[data-ow-car-prev]');
+      const next = carousel.querySelector<HTMLButtonElement>('[data-ow-car-next]');
+      const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-ow-car-dot]'));
+      if (!track || !dots.length) return;
+
+      const getStep = () => {
+        const first = track.firstElementChild as HTMLElement | null;
+        return first ? first.getBoundingClientRect().width + 16 : track.clientWidth * 0.9;
+      };
+
+      const syncDots = () => {
+        const step = getStep();
+        const idx = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+        const clamped = Math.max(0, Math.min(dots.length - 1, idx));
+        dots.forEach((d, i) => {
+          const active = i === clamped;
+          d.classList.toggle('is-active', active);
+          if (active) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
+      };
+
+      let scrollRaf = 0;
+      track.addEventListener(
+        'scroll',
+        () => {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = 0;
+            syncDots();
+          });
+        },
+        { passive: true }
+      );
+
+      prev?.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+      next?.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          track.scrollTo({ left: i * getStep(), behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      });
+    });
+  }
+
+  function initScrollPreviews() {
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    const SCROLL_SPEED_PX_PER_SEC = 62;
+    const HOVER_DELAY_MS = 250;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#our-work [data-scroll-preview]'));
 
     const offscreenObserver = new IntersectionObserver(
       (entries) => {
@@ -214,6 +571,9 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
     );
 
     cards.forEach((card) => {
+      if (card.dataset.previewReady === '1') return;
+      card.dataset.previewReady = '1';
+
       const viewport = card.querySelector<HTMLElement>('[data-preview-viewport]');
       const img = card.querySelector<HTMLImageElement>('.ow-preview-img');
       const touchBtn = card.querySelector<HTMLButtonElement>('[data-touch-preview]');
@@ -235,13 +595,9 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
           const preloader = new Image();
           preloader.src = fullpageSrc;
           preloader.onload = async () => {
-            try {
-              if (preloader.decode) await preloader.decode();
-            } catch {}
+            try { if (preloader.decode) await preloader.decode(); } catch {}
             img.src = fullpageSrc;
-            try {
-              if (img.decode) await img.decode();
-            } catch {}
+            try { if (img.decode) await img.decode(); } catch {}
             loadedFull = true;
             resolve(true);
           };
@@ -285,12 +641,10 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
       (card as HTMLElement & { __resetPreview?: () => void }).__resetPreview = resetScroll;
       offscreenObserver.observe(card);
 
-      // Recalculate gracefully on container resize / orientation change
       if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(() => {
+        new ResizeObserver(() => {
           if (active && loadedFull) startScroll();
-        });
-        ro.observe(viewport);
+        }).observe(viewport);
       }
 
       if (supportsHover) {
@@ -301,16 +655,12 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
             hoverTimer = null;
             if (!active) return;
             const ok = await ensureFullLoaded();
-            if (ok && active) {
-              requestAnimationFrame(() => startScroll());
-            }
+            if (ok && active) requestAnimationFrame(() => startScroll());
           }, HOVER_DELAY_MS);
         });
-
         card.addEventListener('pointerleave', resetScroll);
       }
 
-      // Touch-friendly intentional preview button on mobile/tablet
       touchBtn?.addEventListener('click', async (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -331,19 +681,28 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
       });
     });
   }
+
+  initOurWorkShowcase();
+  initScrollPreviews();
+  document.addEventListener('astro:after-swap', () => {
+    initOurWorkShowcase();
+    initScrollPreviews();
+  });
 </script>
 
 <style>
   .ow-section {
     position: relative;
     overflow: clip;
+    scroll-margin-top: 92px;
+    padding-bottom: clamp(2.2rem, 3.6vw, 3.2rem);
   }
 
   .ow-shell {
     max-width: 1240px;
     display: flex;
     flex-direction: column;
-    gap: clamp(2.5rem, 4vw, 3.8rem);
+    gap: clamp(2.2rem, 3.6vw, 3.2rem);
   }
 
   .ow-head {
@@ -378,10 +737,10 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
   .ow-group {
     display: flex;
     flex-direction: column;
-    gap: clamp(1.25rem, 2.2vw, 1.9rem);
+    gap: clamp(1.25rem, 2.2vw, 1.75rem);
   }
 
-  /* GROUP 01 — Client Projects (2 equal side-by-side cards) */
+  /* GROUP 01 — Client Projects */
   .ow-client-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -394,14 +753,14 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
     }
   }
 
-  /* GROUP 02 — Website Concepts subhead & 5-card grid */
-  .ow-concepts-group {
-    padding-top: clamp(0.6rem, 1.5vw, 1.2rem);
+  /* GROUP 02 — Creative Work Showcase */
+  .ow-creative-group {
+    padding-top: clamp(0.4rem, 1.2vw, 0.9rem);
   }
 
   .ow-subhead {
     text-align: center;
-    max-width: 680px;
+    max-width: 720px;
     margin-inline: auto;
     display: flex;
     flex-direction: column;
@@ -410,65 +769,266 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
 
   .ow-subhead-title {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem);
-    letter-spacing: -0.025em;
+    font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.25rem);
+    letter-spacing: -0.028em;
     color: #f7f7fa;
   }
 
   .ow-subhead-desc {
     font-size: 0.98rem;
-    line-height: 1.55;
+    line-height: 1.56;
     color: var(--text-secondary);
   }
 
-  .ow-concepts-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(1rem, 1.8vw, 1.35rem);
+  /* Floating Segmented Category Tabs */
+  .ow-tab-dock {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
   }
 
-  @media (min-width: 640px) {
-    .ow-concepts-grid {
+  .ow-tablist {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 9999px;
+    background: rgba(16, 13, 30, 0.72);
+    border: 1px solid rgba(186, 165, 255, 0.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 34px -20px rgba(0, 0, 0, 0.85);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ow-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ow-tab-slider {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(65, 105, 255, 0.92), rgba(130, 87, 255, 0.94));
+    border: 1px solid rgba(210, 196, 255, 0.34);
+    box-shadow: 0 8px 22px -10px rgba(130, 87, 255, 0.55);
+    pointer-events: none;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+
+  .ow-seg-tab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    min-height: 44px;
+    padding: 0.62rem 1.2rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: rgba(235, 231, 250, 0.74);
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 220ms ease;
+  }
+
+  .ow-seg-tab:hover {
+    color: #ffffff;
+  }
+
+  .ow-seg-tab:focus-visible {
+    outline: 2px solid var(--accent-highlight);
+    outline-offset: 2px;
+  }
+
+  .ow-seg-tab.is-active {
+    color: #ffffff;
+  }
+
+  .ow-tab-icon {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.82;
+  }
+
+  .ow-tab-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.68;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ow-seg-tab.is-active .ow-tab-num,
+  .ow-seg-tab.is-active .ow-tab-icon {
+    opacity: 1;
+  }
+
+  /* Panels & transitions (fade-out 165ms, staggered reveal ~320ms) */
+  .ow-panels-wrap {
+    position: relative;
+    min-height: 360px;
+  }
+
+  .ow-panel {
+    transition: opacity 165ms ease, transform 165ms ease;
+  }
+
+  .ow-panel[hidden] {
+    display: none;
+  }
+
+  .ow-panel.is-leaving {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .ow-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.8vw, 1.35rem);
+    align-items: stretch;
+  }
+
+  .ow-panel.is-active .ow-anim-card {
+    animation: owCardReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--card-idx, 0) * 55ms);
+  }
+
+  @keyframes owCardReveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ow-tab-slider,
+    .ow-panel,
+    .ow-panel.is-active .ow-anim-card {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* Tablet: 2+1 or crisp 2-col */
+  @media (max-width: 1023px) and (min-width: 720px) {
+    .ow-panel-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 1080px) {
-    .ow-concepts-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Mobile swipeable carousel (1 card at a time, no auto-play) */
+  .ow-mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 719px) {
+    .ow-seg-tab {
+      padding: 0.56rem 0.95rem;
+      font-size: 0.8rem;
+      gap: 0.35rem;
     }
-    /* Last row of 5 items balanced cleanly on desktop */
-    .ow-concepts-grid .ow-concept-card:nth-child(4),
-    .ow-concepts-grid .ow-concept-card:nth-child(5) {
-      grid-column: span 1;
+
+    .ow-tab-num {
+      display: none;
+    }
+
+    .ow-panel-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding-bottom: 0.35rem;
+      scrollbar-width: none;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ow-panel-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ow-panel-grid > * {
+      flex: 0 0 88%;
+      scroll-snap-align: center;
+      min-width: 0;
+    }
+
+    .ow-mobile-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .ow-mob-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1px solid rgba(186, 165, 255, 0.28);
+      background: rgba(16, 13, 30, 0.82);
+      color: #f7f7fa;
+      font-size: 1.3rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .ow-mob-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ow-mob-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition: width 220ms ease, background 220ms ease;
+    }
+
+    .ow-mob-dot.is-active {
+      width: 24px;
+      background: linear-gradient(135deg, #4169ff, #8257ff);
     }
   }
 
-  @media (min-width: 1200px) {
-    .ow-concepts-grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    .ow-concepts-grid .ow-concept-card:nth-child(1),
-    .ow-concepts-grid .ow-concept-card:nth-child(2),
-    .ow-concepts-grid .ow-concept-card:nth-child(3) {
-      grid-column: span 2;
-    }
-    .ow-concepts-grid .ow-concept-card:nth-child(4),
-    .ow-concepts-grid .ow-concept-card:nth-child(5) {
-      grid-column: span 3;
-    }
-  }
-
-  /* Shared Card Frame */
+  /* Shared Website Card Frame (preserved) */
   .ow-card {
     display: flex;
     flex-direction: column;
     border-radius: 22px;
-    background: rgba(15, 13, 28, 0.8);
+    background: rgba(15, 13, 28, 0.84);
     border: 1px solid rgba(186, 165, 255, 0.16);
     overflow: hidden;
     color: inherit;
     box-shadow: 0 22px 54px -28px rgba(0, 0, 0, 0.85);
+    height: 100%;
     transition:
       transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 280ms ease,
@@ -632,7 +1192,7 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
 
   .ow-concept-title {
     font-family: var(--font-display);
-    font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.24rem);
+    font-size: clamp(1.04rem, 0.96rem + 0.32vw, 1.2rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.22;
@@ -683,7 +1243,7 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .ow-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: rgba(186, 165, 255, 0.48);
       box-shadow: 0 28px 64px -26px rgba(130, 87, 255, 0.35);
     }
@@ -693,36 +1253,13 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
     }
   }
 
-  .ow-collections-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.2rem;
-  }
-
-  .ow-collection-card {
-    padding: 1.5rem;
-    border-radius: 20px;
-    background: rgba(16, 14, 28, 0.76);
-    border: 1px solid rgba(186, 165, 255, 0.18);
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
   .ow-cta-row {
     display: flex;
     justify-content: center;
-    margin-top: 0.2rem;
+    margin-top: 0.15rem;
   }
 
   .ow-cta {
-    padding: 1rem 2.1rem;
-  }
-
-  .ow-cta-secondary {
-    padding: 0.85rem 1.7rem;
+    padding: 0.95rem 2.1rem;
   }
 </style>

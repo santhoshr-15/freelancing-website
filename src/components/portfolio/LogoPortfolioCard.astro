@@ -1,0 +1,211 @@
+---
+import type { LogoProjectItem } from '../../data/portfolio/logos';
+
+interface Props {
+  item: LogoProjectItem;
+  index?: number;
+  context?: 'home' | 'work';
+}
+
+const { item, index = 0, context = 'work' } = Astro.props;
+---
+
+<article
+  class:list={['lp-card', item.surface === 'light' ? 'is-light' : 'is-dark', context === 'home' && 'is-home']}
+  data-creative-card
+  data-creative-kind="logo"
+  data-creative-id={item.id}
+>
+  <button
+    type="button"
+    class="lp-trigger"
+    data-open-lightbox={item.id}
+    data-lightbox-group="logos"
+    aria-label={`View ${item.title} logo design fullscreen`}
+  >
+    <div class="lp-canvas">
+      <img
+        src={item.thumbnail}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="lp-expand" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </span>
+    </div>
+  </button>
+
+  <div class="lp-meta">
+    <div class="lp-meta-top">
+      <span class="lp-badge">{item.projectType}</span>
+      <span class="lp-sub">{item.subcategory}</span>
+    </div>
+    <h4 class="lp-title">{item.title}</h4>
+    <div class="lp-actions">
+      <button
+        type="button"
+        class="lp-action"
+        data-open-lightbox={item.id}
+        data-lightbox-group="logos"
+      >
+        <span>View Design</span>
+        <span class="lp-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .lp-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    background: rgba(15, 13, 28, 0.84);
+    border: 1px solid rgba(186, 165, 255, 0.16);
+    overflow: hidden;
+    color: inherit;
+    box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.85);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 320ms ease;
+  }
+
+  .lp-trigger {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    width: 100%;
+    text-align: left;
+  }
+
+  .lp-canvas {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    padding: 16%;
+    display: grid;
+    place-items: center;
+    background: #100e1f;
+  }
+
+  .lp-card.is-light .lp-canvas {
+    background: #f4f3f8;
+  }
+
+  .lp-canvas img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .lp-expand {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    background: rgba(12, 10, 26, 0.78);
+    border: 1px solid rgba(186, 165, 255, 0.34);
+    color: #f7f7fa;
+    opacity: 0.88;
+    transition: transform 240ms ease, background 220ms ease, opacity 220ms ease;
+  }
+
+  .lp-meta {
+    padding: 1rem 1.2rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .lp-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+  }
+
+  .lp-badge {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.64rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.16);
+    border: 1px solid rgba(186, 165, 255, 0.3);
+    color: var(--accent-highlight);
+  }
+
+  .lp-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .lp-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.24;
+    color: #f7f7fa;
+  }
+
+  .lp-actions {
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .lp-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent-highlight);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+
+  .lp-action:hover {
+    color: #fff;
+  }
+
+  .lp-arrow {
+    display: inline-block;
+    transition: transform 240ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .lp-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(186, 165, 255, 0.44);
+      box-shadow: 0 24px 56px -24px rgba(130, 87, 255, 0.32);
+    }
+    .lp-card:hover .lp-expand {
+      background: rgba(130, 87, 255, 0.9);
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    .lp-card:hover .lp-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+</style>

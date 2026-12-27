@@ -10,7 +10,7 @@ const amount = price.toLocaleString('en-IN');
 const artwork = '/midnight/service-art.webp';
 const navigation = [
   { label: 'Services', href: '#services', section: 'services' },
-  { label: 'Our Work', href: '/work', section: 'work' },
+  { label: 'Our Work', href: '/work', section: 'our-work' },
   { label: 'Process', href: '#process', section: 'process' },
   { label: 'Pricing', href: '#pricing', section: 'pricing' },
   { label: 'FAQ', href: '#faq', section: 'faq' },
@@ -187,20 +187,34 @@ function frame(points:number[][], rotation:number, index:number) {
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true, signal: habort.signal });
 
-      // Highlight currently visible section link
+      // Highlight currently visible section link accurately while scrolling
       const targets = navLinks
-        .map((a) => document.getElementById(a.dataset.mnLink || ''))
+        .map((a) => {
+          const id = a.dataset.mnLink || '';
+          return document.getElementById(id) || (id === 'work' ? document.getElementById('our-work') : null);
+        })
         .filter((el): el is HTMLElement => Boolean(el));
       if (targets.length && 'IntersectionObserver' in window) {
+        const visibleMap = new Map<string, number>();
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const id = entry.target.id;
-              navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.mnLink === id));
+              if (entry.isIntersecting) visibleMap.set(entry.target.id, entry.intersectionRatio);
+              else visibleMap.delete(entry.target.id);
             });
+            let bestId = '';
+            let bestRatio = -1;
+            visibleMap.forEach((ratio, id) => {
+              if (ratio > bestRatio) {
+                bestRatio = ratio;
+                bestId = id;
+              }
+            });
+            if (bestId) {
+              navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.mnLink === bestId));
+            }
           },
-          { rootMargin: '-32% 0px -56% 0px', threshold: 0.01 }
+          { rootMargin: '-28% 0px -52% 0px', threshold: [0, 0.15, 0.35, 0.6] }
         );
         targets.forEach((el) => io.observe(el));
         document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });

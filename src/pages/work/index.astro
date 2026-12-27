@@ -4,9 +4,12 @@ import {
   portfolioCategories,
   conceptIndustries,
   getPublishedProjects,
-  logoGalleryItems,
-  bannerGalleryItems,
 } from '../../data/projects';
+import { getPublishedGraphicDesigns } from '../../data/portfolio/graphic-designs';
+import { getPublishedLogos } from '../../data/portfolio/logos';
+import GraphicDesignCard from '../../components/portfolio/GraphicDesignCard.astro';
+import LogoPortfolioCard from '../../components/portfolio/LogoPortfolioCard.astro';
+import CreativeLightbox from '../../components/portfolio/CreativeLightbox.astro';
 
 const automationSamples = [
   {
@@ -38,17 +41,23 @@ const automationSamples = [
 const allProjects = getPublishedProjects();
 const clientProjects = allProjects.filter((p) => p.category === 'client');
 const conceptProjects = allProjects.filter((p) => p.category === 'concepts');
-const logos = logoGalleryItems.filter((item) => item.published && item.src);
-const banners = bannerGalleryItems.filter((item) => item.published && item.src);
+const graphicItems = getPublishedGraphicDesigns();
+const logoItems = getPublishedLogos();
+const INITIAL_GRAPHIC_COUNT = 12;
 
 // Dynamic category counts calculated directly from actual data
 const categoryCounts: Record<string, number> = {
-  all: clientProjects.length + conceptProjects.length + logos.length + banners.length + automationSamples.length,
-  automation: automationSamples.length,
+  all:
+    clientProjects.length +
+    conceptProjects.length +
+    graphicItems.length +
+    logoItems.length +
+    automationSamples.length,
   client: clientProjects.length,
   concepts: conceptProjects.length,
-  logos: logos.length,
-  banners: banners.length,
+  banners: graphicItems.length,
+  logos: logoItems.length,
+  automation: automationSamples.length,
 };
 
 // Dynamic industry counts calculated directly from actual concept data
@@ -61,23 +70,33 @@ for (const c of conceptProjects) {
   }
 }
 
-// Hide unfinished creative collection tabs when no real assets exist
-const visibleCategories = [...portfolioCategories, { id: 'automation', label: 'AI Automation' }].filter((cat) => {
-  if (cat.id === 'logos') return logos.length > 0;
-  if (cat.id === 'banners') return banners.length > 0;
-  return true;
-});
+// Show categories only when genuine projects are available
+const categoryLabels: Record<string, string> = {
+  all: 'All Work',
+  client: 'Client Projects',
+  concepts: 'Website Concepts',
+  banners: 'Posters & Banners',
+  logos: 'Logo Design',
+  automation: 'AI Automation',
+};
+
+const orderedCategoryIds = ['all', 'client', 'concepts', 'banners', 'logos', 'automation'];
+const visibleCategories = orderedCategoryIds
+  .map((id) => ({ id, label: categoryLabels[id] }))
+  .filter((cat) => {
+    if (cat.id === 'logos') return logoItems.length > 0;
+    if (cat.id === 'banners') return graphicItems.length > 0;
+    return true;
+  });
 
 const portfolioPayload = JSON.stringify({
   projects: allProjects,
-  logos,
-  banners,
 });
 ---
 
 <BaseLayout
-  title="Web Design Portfolio | Client Websites & Samples | MITHOS"
-  description="Explore MITHOS client websites, website concepts and n8n automation demos for enquiries, support and invoice checks."
+  title="Creative Portfolio | Websites, Posters, Banners & AI Automation | MITHOS"
+  description="Explore MITHOS websites, brand identities, campaign creatives and AI-powered automation workflows crafted for modern businesses."
 >
   <section class="work-hero">
     <div class="shell work-hero-inner">
@@ -89,7 +108,7 @@ const portfolioPayload = JSON.stringify({
         Ideas We&apos;ve <span class="gradient-text">Brought to Life.</span>
       </h1>
       <p class="work-sub">
-        Explore client websites, design concepts and sample AI workflows built with n8n.
+        Explore our websites, brand identities, campaign creatives and AI-powered automation workflows.
       </p>
 
       <!-- Primary Category Filter Tabs (with dynamic counts) -->
@@ -350,58 +369,71 @@ const portfolioPayload = JSON.stringify({
   </section>
 
   <!-- Logo Design Gallery (hidden until real logo assets exist) -->
-  {logos.length > 0 && (
-    <section class="work-band" data-section-group="logos">
+  {logoItems.length > 0 && (
+    <section class="work-band" id="logo-designs" data-section-group="logos">
       <div class="shell">
         <div class="wb-head">
           <div>
             <p class="wb-kicker">BRAND IDENTITY</p>
-            <h2 class="wb-title">Logo Designs <span class="wb-count">{logos.length}</span></h2>
+            <h2 class="wb-title">Logo Design <span class="wb-count">{logoItems.length}</span></h2>
           </div>
           <a href="/?service=Logo+Design&project=Logo+Design+Collection#contact" class="wb-cta">
             Request a Logo Design <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div class="logo-grid">
-          {logos.map((logo) => (
-            <div class:list={['lg-card', logo.surface === 'light' ? 'is-light' : 'is-dark']}>
-              <div class="lg-canvas">
-                <img src={logo.src} alt={logo.alt} loading="lazy" decoding="async" />
-              </div>
-              <div class="lg-caption">
-                <strong>{logo.title}</strong>
-                <span>{logo.style}</span>
-              </div>
-            </div>
+          {logoItems.map((logo) => (
+            <LogoPortfolioCard item={logo} context="work" />
           ))}
         </div>
       </div>
     </section>
   )}
 
-  <!-- Banner Design Gallery (hidden until real banner assets exist) -->
-  {banners.length > 0 && (
-    <section class="work-band" data-section-group="banners">
+  <!-- Posters & Banners Masonry Gallery -->
+  {graphicItems.length > 0 && (
+    <section class="work-band" id="posters-banners" data-section-group="banners">
       <div class="shell">
         <div class="wb-head">
           <div>
-            <p class="wb-kicker">PROMOTIONAL CREATIVES</p>
-            <h2 class="wb-title">Banner Designs <span class="wb-count">{banners.length}</span></h2>
+            <p class="wb-kicker">CREATIVE CAMPAIGNS</p>
+            <h2 class="wb-title">Posters &amp; Banners <span class="wb-count">{graphicItems.length}</span></h2>
           </div>
-          <a href="/?service=Banner+Design&project=Banner+Design+Collection#contact" class="wb-cta">
-            Request a Banner Design <span aria-hidden="true">↗</span>
+          <a href="/?service=Banner+Design&project=Poster+%26+Banner+Collection#contact" class="wb-cta">
+            Request a Similar Design <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="banner-masonry">
-          {banners.map((banner) => (
-            <div class="bn-card">
-              <img src={banner.src} alt={banner.alt} loading="lazy" decoding="async" />
+        <div class="gd-masonry-grid" data-gd-masonry>
+          {graphicItems.map((item, idx) => (
+            <div
+              class="gd-masonry-item"
+              data-gd-batch-item
+              hidden={idx >= INITIAL_GRAPHIC_COUNT}
+            >
+              <GraphicDesignCard item={item} variant="masonry" />
             </div>
           ))}
         </div>
+        {graphicItems.length > INITIAL_GRAPHIC_COUNT && (
+          <div class="gd-load-more-row">
+            <button
+              type="button"
+              class="btn-fx btn-glass gd-load-more-btn"
+              data-gd-load-more
+              data-batch-size={INITIAL_GRAPHIC_COUNT}
+            >
+              <span>Load More Designs</span>
+              <span class="gd-remaining" data-gd-remaining>
+                ({graphicItems.length - INITIAL_GRAPHIC_COUNT} more)
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )}
+
+  <CreativeLightbox />
 
   <!-- Project Detail Modal -->
   <div
@@ -551,9 +583,35 @@ const portfolioPayload = JSON.stringify({
       else url.searchParams.set('category', activeCategory);
       if (activeIndustry === 'all' || activeCategory !== 'concepts') url.searchParams.delete('industry');
       else url.searchParams.set('industry', activeIndustry);
-      window.history.replaceState({}, '', url.toString());
+      window.history.pushState({ category: activeCategory, industry: activeIndustry }, '', url.toString());
     }
   };
+
+  window.addEventListener('popstate', () => {
+    const p = new URLSearchParams(window.location.search);
+    applyFilters(p.get('category') || 'all', p.get('industry') || 'all', false);
+  });
+
+  // Progressive "Load More Designs" for Posters & Banners masonry gallery
+  const loadMoreBtn = document.querySelector<HTMLButtonElement>('[data-gd-load-more]');
+  const remainingEl = document.querySelector<HTMLElement>('[data-gd-remaining]');
+  if (loadMoreBtn) {
+    const batchSize = Number(loadMoreBtn.dataset.batchSize || 12);
+    loadMoreBtn.addEventListener('click', () => {
+      const hiddenItems = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-gd-batch-item][hidden]')
+      );
+      hiddenItems.slice(0, batchSize).forEach((el) => {
+        el.hidden = false;
+      });
+      const left = Math.max(0, hiddenItems.length - batchSize);
+      if (left <= 0) {
+        loadMoreBtn.closest('.gd-load-more-row')?.remove();
+      } else if (remainingEl) {
+        remainingEl.textContent = `(${left} more)`;
+      }
+    });
+  }
 
   filterTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
@@ -1520,11 +1578,51 @@ const portfolioPayload = JSON.stringify({
   }
   .lg-canvas img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .lg-caption { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 2px; }
-  .banner-masonry { columns: 1; column-gap: 1.2rem; }
-  @media (min-width: 640px) { .banner-masonry { columns: 2; } }
-  @media (min-width: 1024px) { .banner-masonry { columns: 3; } }
-  .bn-card { break-inside: avoid; margin-bottom: 1.2rem; border-radius: 18px; overflow: hidden; }
-  .bn-card img { width: 100%; height: auto; display: block; }
+  /* Posters & Banners Masonry Gallery */
+  .gd-masonry-grid {
+    columns: 1;
+    column-gap: clamp(1rem, 1.8vw, 1.35rem);
+  }
+  @media (min-width: 560px) {
+    .gd-masonry-grid {
+      columns: 2;
+    }
+  }
+  @media (min-width: 960px) {
+    .gd-masonry-grid {
+      columns: 3;
+    }
+  }
+  @media (min-width: 1440px) {
+    .gd-masonry-grid {
+      columns: 4;
+    }
+  }
+  .gd-masonry-item {
+    break-inside: avoid;
+    margin-bottom: clamp(1rem, 1.8vw, 1.35rem);
+  }
+  .gd-masonry-item[hidden] {
+    display: none;
+  }
+  .gd-load-more-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+  .gd-load-more-btn {
+    min-height: 44px;
+    padding: 0.8rem 1.7rem;
+  }
+  .gd-remaining {
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+  #posters-banners,
+  #logo-designs {
+    scroll-margin-top: 110px;
+  }
 
   #ai-automation {scroll-margin-top: 110px}
   .flow-card {min-width:0}

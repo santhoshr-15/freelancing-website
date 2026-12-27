@@ -1,0 +1,274 @@
+---
+import type { GraphicDesignItem } from '../../data/portfolio/graphic-designs';
+
+interface Props {
+  item: GraphicDesignItem;
+  variant?: 'featured' | 'masonry';
+  sizes?: string;
+}
+
+const {
+  item,
+  variant = 'featured',
+  sizes = variant === 'featured'
+    ? '(max-width: 639px) 92vw, (max-width: 1079px) 46vw, 370px'
+    : '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, (max-width: 1399px) 31vw, 24vw',
+} = Astro.props;
+
+const srcset = `${item.thumb480} 480w, ${item.thumb800} 800w, ${item.previewImage} 1200w`;
+const isBanner = item.category === 'banner';
+---
+
+<article
+  class:list={['gd-card', `gd-${variant}`, `gd-${item.orientation}`]}
+  data-gd-card={item.id}
+>
+  <button
+    type="button"
+    class="gd-media-btn"
+    data-open-lightbox={item.id}
+    data-lightbox-group="graphic-designs"
+    aria-label={`View ${item.title} ${item.projectType.toLowerCase()} fullscreen`}
+  >
+    <div
+      class="gd-frame"
+      style={variant === 'masonry' ? `aspect-ratio: ${item.width} / ${item.height};` : undefined}
+    >
+      <img
+        src={item.thumb800}
+        srcset={srcset}
+        sizes={sizes}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        loading="lazy"
+        decoding="async"
+        class="gd-img"
+      />
+      <span class="gd-expand" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </span>
+    </div>
+  </button>
+
+  <div class="gd-meta">
+    <div class="gd-meta-top">
+      <span class:list={['gd-badge', isBanner && 'is-banner']}>
+        {item.projectType}
+      </span>
+      <span class="gd-sub">{item.subcategory}</span>
+    </div>
+    <h4 class="gd-title">{item.title}</h4>
+    <div class="gd-actions">
+      <button
+        type="button"
+        class="gd-view-btn"
+        data-open-lightbox={item.id}
+        data-lightbox-group="graphic-designs"
+      >
+        <span>View Design</span>
+        <span class="gd-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .gd-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    background: rgba(15, 13, 28, 0.84);
+    border: 1px solid rgba(186, 165, 255, 0.16);
+    overflow: hidden;
+    color: inherit;
+    box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.85);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 320ms ease;
+    height: 100%;
+  }
+
+  .gd-masonry {
+    height: auto;
+    break-inside: avoid;
+    margin-bottom: clamp(1rem, 1.8vw, 1.35rem);
+  }
+
+  .gd-media-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: zoom-in;
+    width: 100%;
+    text-align: left;
+    display: block;
+  }
+
+  .gd-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, rgba(36, 29, 64, 0.9), #0b0a14 82%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Consistent outer frame on the homepage so all 3 featured cards align cleanly */
+  .gd-featured .gd-frame {
+    aspect-ratio: 4 / 3.45;
+    padding: 0.75rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .gd-masonry .gd-frame {
+    padding: 0;
+    display: block;
+    background: #0b0a14;
+  }
+
+  .gd-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gd-masonry .gd-img {
+    border-radius: 0;
+    object-fit: contain;
+  }
+
+  .gd-expand {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    background: rgba(10, 8, 22, 0.78);
+    border: 1px solid rgba(186, 165, 255, 0.36);
+    color: #f7f7fa;
+    opacity: 0.9;
+    transition: transform 240ms ease, background 220ms ease, border-color 220ms ease;
+  }
+
+  .gd-meta {
+    padding: 1rem 1.15rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .gd-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+  }
+
+  .gd-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.62rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.17);
+    border: 1px solid rgba(186, 165, 255, 0.3);
+    color: var(--accent-highlight);
+  }
+
+  .gd-badge.is-banner {
+    background: rgba(65, 105, 255, 0.18);
+    border-color: rgba(145, 173, 255, 0.38);
+    color: #c8d6ff;
+  }
+
+  .gd-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .gd-title {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 0.94rem + 0.28vw, 1.14rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+    color: #f7f7fa;
+  }
+
+  .gd-actions {
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .gd-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0;
+    min-height: 32px;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-highlight);
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+
+  .gd-view-btn:hover {
+    color: #ffffff;
+  }
+
+  .gd-media-btn:focus-visible,
+  .gd-view-btn:focus-visible {
+    outline: 2px solid var(--accent-highlight);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  .gd-arrow {
+    display: inline-block;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .gd-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(186, 165, 255, 0.44);
+      box-shadow: 0 26px 60px -26px rgba(130, 87, 255, 0.32);
+    }
+
+    .gd-card:hover .gd-img {
+      transform: scale(1.028);
+    }
+
+    .gd-card:hover .gd-expand {
+      background: rgba(130, 87, 255, 0.92);
+      border-color: transparent;
+      transform: scale(1.06);
+    }
+
+    .gd-card:hover .gd-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+</style>
