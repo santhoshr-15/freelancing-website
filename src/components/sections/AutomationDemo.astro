@@ -9,10 +9,34 @@
         <a href="#contact" data-select-service="AI Agent Development">Discuss my workflow <span aria-hidden="true">↗</span></a>
       </div>
       <div class="screen">
-        <video controls muted playsinline preload="none" width="1280" height="720" poster="/automation/lead-flow.webp" aria-label="14-second silent enquiry workflow demonstration" aria-describedby="flow-summary">
-          <source src="/automation/lead-flow.mp4" type="video/mp4" />
-          <a href="/automation/lead-flow.mp4">Watch the enquiry demo</a>
-        </video>
+        <div class="ad-video-wrap" data-ad-wrap>
+          <video
+            class="ad-video"
+            data-ad-video
+            muted
+            playsinline
+            preload="metadata"
+            disablepictureinpicture
+            disableremoteplayback
+            controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
+            width="1280"
+            height="720"
+            poster="/automation/mithos-automation-workflow-poster.webp"
+            src="/automation/mithos-automation-workflow.mp4"
+            aria-label="14-second silent booking enquiry workflow demonstration"
+            aria-describedby="flow-summary"
+          ></video>
+          <div class="ad-brand-badge" aria-hidden="true">
+            <img
+              src="/brand/mithos-header.svg"
+              alt=""
+              width="318"
+              height="56"
+              class="ad-brand-logo"
+              decoding="async"
+            />
+          </div>
+        </div>
         <details>
           <summary>Read the workflow steps</summary>
           <p id="flow-summary">A salon asks if clients can book online. The model suggests a website project. The workflow checks the service and draft format. The team reviews “Which services and time slots should clients see?” Invalid model output goes to manual review.</p>
@@ -21,17 +45,203 @@
     </div>
   </div>
 </section>
+
+<script>
+  function initAutomationWorkflowVideo() {
+    const wrap = document.querySelector<HTMLElement>('#automation-demo [data-ad-wrap]');
+    const video = wrap?.querySelector<HTMLVideoElement>('[data-ad-video]');
+    if (!wrap || !video || wrap.dataset.adReady === '1') return;
+    wrap.dataset.adReady = '1';
+
+    // Respect prefers-reduced-motion: leave static poster visible without autoplay
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let completed = false;
+    let inView = false;
+
+    const tryPlay = () => {
+      if (completed || !inView || document.hidden) return;
+      const promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {
+          // Browser autoplay policy blocked playback; fail silently without console errors
+        });
+      }
+    };
+
+    const onEnded = () => {
+      completed = true;
+      video.pause();
+      // Ensure the final frame remains displayed permanently until page refresh
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = video.duration;
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (!completed && !video.paused) video.pause();
+      } else {
+        tryPlay();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          inView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+          if (inView) {
+            tryPlay();
+          } else if (!completed && !video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { threshold: [0, 0.5, 1] }
+    );
+
+    video.addEventListener('ended', onEnded);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    observer.observe(wrap);
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        observer.disconnect();
+        video.removeEventListener('ended', onEnded);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        delete wrap.dataset.adReady;
+      },
+      { once: true }
+    );
+  }
+
+  initAutomationWorkflowVideo();
+  document.addEventListener('astro:after-swap', initAutomationWorkflowVideo);
+</script>
+
 <style>
-.ad-sec{padding-top:clamp(1.6rem,3vw,2.6rem)}
-.flow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:clamp(22px,4vw,64px);border:1px solid #493574;background:radial-gradient(ellipse at 90% 30%,#281060,transparent 68%),#0d091b;border-radius:28px;padding:clamp(18px,3.4vw,52px);color:white}
-.tag{color:#c8baff;font-size:.78rem;letter-spacing:.12em;font-weight:700}
-h2{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.045em;line-height:1.1;margin:1rem 0}
-p{font-size:1rem;line-height:1.65;color:#e4e0f6;margin:0 0 1rem}
-.note,details p{color:#cec6e4;font-size:.9rem}
-.copy a{display:inline-flex;align-items:center;justify-content:center;gap:.65em;background:#b7a6ff;color:#100929;padding:.9em 1.25em;font-weight:700;border-radius:2em;text-decoration:none}
-.copy a:hover{background:#d4caff}
-:is(a,summary,video):focus-visible{outline:3px solid #80f7df;outline-offset:4px}
-video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #594987;box-sizing:border-box}
-summary{color:#dfd5ff;cursor:pointer;padding:.9em 0;font-weight:600}
-@media(max-width:850px){.flow{grid-template-columns:minmax(0,1fr)}}
+  .ad-sec {
+    padding-top: clamp(1.6rem, 3vw, 2.6rem);
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(22px, 4vw, 64px);
+    border: 1px solid #493574;
+    background: radial-gradient(ellipse at 90% 30%, #281060, transparent 68%), #0d091b;
+    border-radius: 28px;
+    padding: clamp(18px, 3.4vw, 52px);
+    color: white;
+  }
+  .tag {
+    color: #c8baff;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    margin: 1rem 0;
+  }
+  p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #e4e0f6;
+    margin: 0 0 1rem;
+  }
+  .note,
+  details p {
+    color: #cec6e4;
+    font-size: 0.9rem;
+  }
+  .copy a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65em;
+    background: #b7a6ff;
+    color: #100929;
+    padding: 0.9em 1.25em;
+    font-weight: 700;
+    border-radius: 2em;
+    text-decoration: none;
+  }
+  .copy a:hover {
+    background: #d4caff;
+  }
+  :is(a, summary):focus-visible {
+    outline: 3px solid #80f7df;
+    outline-offset: 4px;
+  }
+
+  /* Scoped video wrapper + opaque MITHOS branding overlay */
+  .ad-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    border: 1px solid #594987;
+    background: #0b0918;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .ad-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #0b0918;
+  }
+  /* Hide any WebKit native media controls just in case */
+  .ad-video::-webkit-media-controls,
+  .ad-video::-webkit-media-controls-enclosure,
+  .ad-video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+
+  /* Positioned precisely over the bottom-right Gemini sparkle (x:1136-1183, y:576-623 in 1280x720) */
+  .ad-brand-badge {
+    position: absolute;
+    right: 2.5%;
+    bottom: 11.5%;
+    width: 13.8%;
+    height: 10.4%;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.4%;
+    background: #0b0918;
+    border: 1px solid rgba(186, 165, 255, 0.36);
+    border-radius: clamp(5px, 0.8vw, 10px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+  }
+  .ad-brand-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70%;
+    object-fit: contain;
+  }
+
+  summary {
+    color: #dfd5ff;
+    cursor: pointer;
+    padding: 0.9em 0;
+    font-weight: 600;
+  }
+  @media (max-width: 850px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>
