@@ -1,0 +1,95 @@
+{
+  "name": "MITHOS | Support routing | offline",
+  "nodes": [
+    {
+      "name": "Run demo",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000009",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "name": "Sample input",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000010",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{\"message\":\"I was charged twice for order 204. Can you check?\"}}];"
+      },
+      "position": [
+        260,
+        220
+      ]
+    },
+    {
+      "name": "Fixed illustration",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000011",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{\"response\":\"{\\\"queue\\\":\\\"Billing\\\",\\\"reason\\\":\\\"Duplicate charge\\\"}\"}}];"
+      },
+      "position": [
+        520,
+        220
+      ]
+    },
+    {
+      "name": "Validate for review",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000012",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "let r;\ntry {r=JSON.parse($input.first().json.response)}catch{}\nconst message=$('Sample input').first().json.message;\nconst ok=['Billing','Delivery','Product'].includes(r?.queue) && typeof r.reason==='string' && r.reason.trim().length>0 && r.reason.length<=100 && !/[<>]/.test(r.reason);\nconst suggestion=ok?Object.fromEntries([\"queue\",\"reason\"].map(k=>[k,r[k]])):null;\nreturn [{json:{message,suggestion,status:ok?'Ready for human review':'Manual triage',actionTaken:false}}];"
+      },
+      "position": [
+        780,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Run demo": {
+      "main": [
+        [
+          {
+            "node": "Sample input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample input": {
+      "main": [
+        [
+          {
+            "node": "Fixed illustration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed illustration": {
+      "main": [
+        [
+          {
+            "node": "Validate for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

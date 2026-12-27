@@ -3,20 +3,23 @@ import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from '../../config/site'
 
 const serviceOptions = [
   'Static Website',
+  'Business Website',
   'Dynamic Website',
-  'AI Agent Development',
-  'Banner Design',
   'Logo Design',
+  'AI Agent Development',
+  'Monthly Care',
+  'Banner Design',
   'Website Redesign',
+  'Multiple Services',
   'Other Requirements',
 ];
 
 const budgetOptions = [
   'Below ₹5,000',
   '₹5,000 – ₹10,000',
-  '₹10,000 – ₹25,000',
-  '₹25,000 – ₹50,000',
-  'Above ₹50,000',
+  '₹10,000 – ₹20,000',
+  '₹20,000 – ₹40,000',
+  'Above ₹40,000',
   'Need a Custom Quote',
 ];
 
@@ -119,9 +122,25 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
           aria-hidden="true"
         />
 
-        <!-- Hidden portfolio reference metadata -->
+        <!-- Hidden portfolio reference & estimate quote metadata -->
         <input type="hidden" name="referenceProject" id="c-ref-project" value="" />
         <input type="hidden" name="referenceUrl" id="c-ref-url" value="" />
+        <input type="hidden" name="quotationSummary" id="c-quote-summary" value="" />
+        <input type="hidden" name="packageIds" id="c-package-ids" value="" />
+        <input type="hidden" name="packageNames" id="c-package-names" value="" />
+        <input type="hidden" name="oneTimeEstimate" id="c-onetime-estimate" value="" />
+        <input type="hidden" name="monthlyCareEstimate" id="c-monthly-estimate" value="" />
+
+        <!-- Removable selected estimate summary banner -->
+        <div class="quote-banner" data-quote-banner hidden>
+          <div class="quote-banner-head">
+            <span class="quote-banner-title">Selected Estimate Attached</span>
+            <button type="button" class="quote-banner-remove" data-quote-remove>
+              Remove
+            </button>
+          </div>
+          <p class="quote-banner-body" data-quote-banner-body></p>
+        </div>
 
         <!-- Quick Interactive Service Selection Chips -->
         <div class="chips-group">
@@ -230,6 +249,8 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
 </section>
 
 <script>
+  import { getStoredAttribution, trackEvent } from '../../scripts/analytics';
+
   const section = document.querySelector<HTMLElement>('#contact');
   const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
   const successPanel = document.querySelector<HTMLElement>('[data-success-panel]');
@@ -238,6 +259,14 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
   const serviceSelect = document.querySelector<HTMLSelectElement>('#enquiry-service');
   const refProjectInput = document.querySelector<HTMLInputElement>('#c-ref-project');
   const refUrlInput = document.querySelector<HTMLInputElement>('#c-ref-url');
+  const quoteSummaryInput = document.querySelector<HTMLInputElement>('#c-quote-summary');
+  const packageIdsInput = document.querySelector<HTMLInputElement>('#c-package-ids');
+  const packageNamesInput = document.querySelector<HTMLInputElement>('#c-package-names');
+  const oneTimeInput = document.querySelector<HTMLInputElement>('#c-onetime-estimate');
+  const monthlyInput = document.querySelector<HTMLInputElement>('#c-monthly-estimate');
+  const quoteBanner = document.querySelector<HTMLElement>('[data-quote-banner]');
+  const quoteBannerBody = document.querySelector<HTMLElement>('[data-quote-banner-body]');
+  const quoteRemoveBtn = document.querySelector<HTMLButtonElement>('[data-quote-remove]');
   const chips = document.querySelectorAll<HTMLButtonElement>('[data-service-chip]');
   const submitBtn = document.querySelector<HTMLButtonElement>('[data-submit-btn]');
   const submitLabel = document.querySelector<HTMLElement>('[data-submit-label]');
@@ -249,6 +278,66 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
   const retryBtn = document.querySelector<HTMLButtonElement>('[data-retry-btn]');
 
   let isSubmitting = false;
+  let formStarted = false;
+  let activeQuoteService = '';
+  let leadSentKey = '';
+
+  const clearQuoteData = () => {
+    if (quoteSummaryInput) quoteSummaryInput.value = '';
+    if (packageIdsInput) packageIdsInput.value = '';
+    if (packageNamesInput) packageNamesInput.value = '';
+    if (oneTimeInput) oneTimeInput.value = '';
+    if (monthlyInput) monthlyInput.value = '';
+    if (quoteBanner) quoteBanner.hidden = true;
+    if (quoteBannerBody) quoteBannerBody.textContent = '';
+    activeQuoteService = '';
+  };
+
+  quoteRemoveBtn?.addEventListener('click', () => {
+    clearQuoteData();
+  });
+
+  window.addEventListener('mithos:quote-selected', (ev) => {
+    const detail = (ev as CustomEvent<{
+      packageIds: string[];
+      packageNames: string[];
+      scopeLines: string[];
+      oneTimeText: string;
+      monthlyText: string;
+      enquiryService: string;
+      plainSummary: string;
+    }>).detail;
+    if (!detail) return;
+
+    if (quoteSummaryInput) quoteSummaryInput.value = detail.plainSummary;
+    if (packageIdsInput) packageIdsInput.value = detail.packageIds.join(', ');
+    if (packageNamesInput) packageNamesInput.value = detail.packageNames.join(', ');
+    if (oneTimeInput) oneTimeInput.value = detail.oneTimeText;
+    if (monthlyInput) monthlyInput.value = detail.monthlyText;
+    activeQuoteService = detail.enquiryService;
+
+    if (quoteBanner && quoteBannerBody) {
+      quoteBannerBody.textContent = `${detail.packageNames.join(' + ')} | One-time: ${detail.oneTimeText} | Monthly care: ${detail.monthlyText}`;
+      quoteBanner.hidden = false;
+    }
+
+    if (serviceSelect) {
+      const opt = Array.from(serviceSelect.options).find(
+        (o) => o.value.toLowerCase() === detail.enquiryService.toLowerCase()
+      );
+      if (opt) {
+        serviceSelect.value = opt.value;
+        syncChips(opt.value);
+        clearErrorBox(serviceSelect);
+      }
+    }
+  });
+
+  form?.addEventListener('focusin', () => {
+    if (formStarted) return;
+    formStarted = true;
+    trackEvent('contact_form_start', { button_location: 'contact_form' });
+  });
 
   const syncChips = (val: string) => {
     chips.forEach((chip) => {
@@ -290,12 +379,18 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
       const val = chip.dataset.serviceChip || '';
       if (serviceSelect) serviceSelect.value = val;
       syncChips(val);
+      if (activeQuoteService && activeQuoteService.toLowerCase() !== val.toLowerCase()) {
+        clearQuoteData();
+      }
       clearErrorBox(serviceSelect);
     });
   });
 
   serviceSelect?.addEventListener('change', () => {
     syncChips(serviceSelect.value);
+    if (activeQuoteService && activeQuoteService.toLowerCase() !== serviceSelect.value.toLowerCase()) {
+      clearQuoteData();
+    }
     clearErrorBox(serviceSelect);
   });
 
@@ -327,7 +422,9 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
     const reqField = document.querySelector<HTMLTextAreaElement>('#c-req');
     if (projectParam && reqField && !reqField.value.trim()) {
       const lowerSvc = svcParam.toLowerCase();
-      if (lowerSvc.includes('logo')) {
+      if (lowerSvc === 'ai agent development' && projectType === 'automation') {
+        reqField.value = 'Hi MITHOS, I saw your n8n demo (' + projectParam + '). Can we discuss a similar workflow for my business, including setup and running costs?';
+      } else if (lowerSvc.includes('logo')) {
         reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in a custom logo design for my business. Could you share pricing and turnaround time?`;
       } else if (lowerSvc.includes('banner')) {
         reqField.value = `Hi MITHOS, I viewed your ${projectParam} and I'm interested in custom banner/poster designs for my brand. Could you share pricing and turnaround time?`;
@@ -352,6 +449,11 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
     const requirements = String(fd.get('requirements') || '').trim();
     const referenceProject = String(fd.get('referenceProject') || '').trim();
     const referenceUrl = String(fd.get('referenceUrl') || '').trim();
+    const packageIds = String(fd.get('packageIds') || '').trim();
+    const packageNames = String(fd.get('packageNames') || '').trim();
+    const oneTimeEstimate = String(fd.get('oneTimeEstimate') || '').trim();
+    const monthlyCareEstimate = String(fd.get('monthlyCareEstimate') || '').trim();
+    const quotationSummary = String(fd.get('quotationSummary') || '').trim();
     const botcheck = fd.get('botcheck') !== null;
 
     let valid = true;
@@ -374,6 +476,11 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
       requirements,
       referenceProject,
       referenceUrl,
+      packageIds,
+      packageNames,
+      oneTimeEstimate,
+      monthlyCareEstimate,
+      quotationSummary,
       botcheck,
     };
   };
@@ -397,6 +504,13 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
       `Budget: ${d.budget}`,
       `Requirements: ${d.requirements}`,
     ];
+
+    if (d.packageNames) {
+      lines.push('');
+      lines.push(`Selected Packages: ${d.packageNames}`);
+      if (d.oneTimeEstimate) lines.push(`One-time Estimate: ${d.oneTimeEstimate}`);
+      if (d.monthlyCareEstimate) lines.push(`Monthly Care: ${d.monthlyCareEstimate}`);
+    }
 
     if (d.referenceProject || d.referenceUrl) {
       lines.push('');
@@ -457,6 +571,8 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
     setLoading(true);
 
     try {
+      const attr = getStoredAttribution();
+      const quoteSummary = quoteSummaryInput?.value.trim() || '';
       const payload: Record<string, unknown> = {
         access_key: accessKey,
         subject: `New Project Enquiry | MITHOS | ${data.service}`,
@@ -470,9 +586,20 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
         service: data.service,
         budget: data.budget,
         requirements: data.requirements,
+        lead_source: attr.leadSource,
+        submitted_at: new Date().toISOString(),
       };
       if (data.referenceProject) payload.reference_project = data.referenceProject;
       if (data.referenceUrl) payload.reference_url = data.referenceUrl;
+      if (data.packageIds) payload.package_ids = data.packageIds;
+      if (data.packageNames) payload.package_names = data.packageNames;
+      if (data.oneTimeEstimate) payload.one_time_estimate = data.oneTimeEstimate;
+      if (data.monthlyCareEstimate) payload.monthly_care_estimate = data.monthlyCareEstimate;
+      if (quoteSummary) payload.estimate_summary = quoteSummary;
+      if (attr.referringPage) payload.referring_page = attr.referringPage;
+      if (attr.campaignSource) payload.campaign_source = attr.campaignSource;
+      if (attr.campaignMedium) payload.campaign_medium = attr.campaignMedium;
+      if (attr.campaignName) payload.campaign_name = attr.campaignName;
 
       const res = await fetch('https://api.web3forms.com/submit', {
         credentials: "omit",
@@ -489,6 +616,10 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
       const result = await res.json().catch(() => ({ success: false }));
 
       if (!res.ok || !result?.success) {
+        trackEvent('contact_form_error', {
+          service_category: data.service,
+          status: 'server_rejected',
+        });
         showError(
           'Could Not Send Enquiry',
           result?.message || 'Something went wrong while sending your enquiry. Please retry or continue on WhatsApp.',
@@ -498,6 +629,22 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
       }
 
       // Confirmed success from Web3Forms
+      const currentLeadKey = `${data.service}:${data.packageIds}:${data.budget}`;
+      if (leadSentKey !== currentLeadKey) {
+        leadSentKey = currentLeadKey;
+        trackEvent('generate_lead', {
+          service_category: data.service,
+          estimate_range: data.budget,
+          lead_source: attr.leadSource,
+        });
+      }
+      trackEvent('contact_form_success', {
+        service_category: data.service,
+        estimate_range: data.budget,
+        lead_source: attr.leadSource,
+      });
+      clearQuoteData();
+      window.dispatchEvent(new CustomEvent('mithos:quote-reset'));
       if (successWa) {
         if (waHref) {
           successWa.href = waHref;
@@ -512,6 +659,10 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
         successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     } catch {
+      trackEvent('contact_form_error', {
+        service_category: data.service,
+        status: 'network_error',
+      });
       showError(
         'Network Error',
         'We could not reach our enquiry server. Please check your connection and retry, or continue on WhatsApp.',
@@ -659,6 +810,53 @@ const directMail = buildMailtoUrl(`New Project Enquiry | ${siteConfig.brandName}
     height: 1px;
     opacity: 0;
     pointer-events: none;
+  }
+
+  .quote-banner {
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(130, 87, 255, 0.14);
+    border: 1px solid rgba(186, 165, 255, 0.42);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .quote-banner[hidden] {
+    display: none;
+  }
+
+  .quote-banner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .quote-banner-title {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .quote-banner-remove {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    border-radius: 9999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .quote-banner-body {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    line-height: 1.45;
   }
 
   /* Success Card */

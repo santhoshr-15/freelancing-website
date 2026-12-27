@@ -1,0 +1,113 @@
+---
+import type { FullCaseStudy } from '../../data/caseStudies';
+import { buildWhatsAppUrl, siteConfig } from '../../config/site';
+
+interface Props {
+  study: FullCaseStudy;
+}
+
+const { study } = Astro.props;
+const { project, detail } = study;
+
+const enquiryQs = new URLSearchParams({
+  service: project.enquiryService,
+  project: project.title,
+  url: project.liveUrl,
+  type: project.category,
+});
+
+const waUrl = buildWhatsAppUrl(
+  `Hello ${siteConfig.brandName}, I viewed the ${project.title} case study and would like to discuss a similar project.`
+);
+---
+
+<section class="cs-cta-sec">
+  <div class="shell cs-cta-container">
+    <div class="cs-cta-card glass-card">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Start Your Project</span>
+      </div>
+      <h2 class="cs-cta-title">
+        Have a similar project <span class="gradient-text">in mind?</span>
+      </h2>
+      <p class="cs-cta-sub">
+        Let&apos;s plan a custom digital experience tailored to your business goals and budget.
+      </p>
+      <div class="cs-cta-actions">
+        <a href={`/?${enquiryQs.toString()}#contact`} class="btn-fx btn-gradient">
+          <span>Start a Similar Project</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href={`/?category=${detail.calculatorServiceId}#pricing`} class="btn-fx btn-glass">
+          <span>Get an Estimate</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        {waUrl && (
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-fx btn-glass"
+            data-track-location="case_study_cta"
+          >
+            <span>Message Us on WhatsApp</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+      <p class="cs-cta-note">{siteConfig.contact.whatsappNote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-cta-sec {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .cs-cta-container {
+    max-width: 68rem;
+  }
+
+  .cs-cta-card {
+    padding: clamp(2rem, 4vw, 3.5rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    background: radial-gradient(
+        circle at 50% 0%,
+        rgba(130, 87, 255, 0.24),
+        transparent 60%
+      ),
+      rgba(16, 14, 28, 0.9);
+    border-color: rgba(186, 165, 255, 0.34);
+  }
+
+  .cs-cta-title {
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+  }
+
+  .cs-cta-sub {
+    max-width: 48ch;
+    color: var(--text-secondary);
+    font-size: var(--text-base);
+  }
+
+  .cs-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.4rem;
+  }
+
+  .cs-cta-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+</style>

@@ -6,12 +6,15 @@ import ServiceToss from '../components/ServiceToss/ServiceToss.astro';
 import '../components/ServiceToss/rhythm.css';
 import WebsiteSolutionsSection from '../components/sections/WebsiteSolutionsSection.astro';
 import OurWorkPreview from '../components/sections/OurWorkPreview.astro';
+import AutomationDemo from '../components/sections/AutomationDemo.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
 import Journey from '../components/Journey/Journey.astro';
 import PricingSection from '../components/sections/PricingSection.astro';
 import WhyChooseUsSection from '../components/sections/WhyChooseUsSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { siteConfig } from '../config/site';
+import { heroStartingPrice } from '../config/pricing';
 ---
 
 <BaseLayout hideNav={true}>
@@ -20,11 +23,13 @@ import { siteConfig } from '../config/site';
     <link rel="preload" as="image" href="/midnight/service-art.webp" fetchpriority="high" />
   </Fragment>
 
-  <MidnightHero brand={siteConfig.brandName} price={5000} />
+  <MidnightHero brand={siteConfig.brandName} price={heroStartingPrice} />
   <ServicesMarquee />
   <ServiceToss />
   <WebsiteSolutionsSection />
   <OurWorkPreview />
+  <AutomationDemo />
+  <TestimonialsSection />
   <Journey />
   <PricingSection />
   <WhyChooseUsSection />

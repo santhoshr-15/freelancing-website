@@ -5,7 +5,11 @@ import { siteConfig } from '../config/site';
 
 <BaseLayout
   title={`Privacy Policy — ${siteConfig.brandName}`}
-  description={`Privacy policy for ${siteConfig.brandName}.`}
+  description={`Privacy policy for ${siteConfig.brandName}, explaining enquiry handling, WhatsApp messaging, optional analytics, and data deletion requests.`}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy/' },
+  ]}
 >
   <section class="legal-sec section-pad">
     <div class="shell legal-inner">
@@ -19,41 +23,65 @@ import { siteConfig } from '../config/site';
       <div class="legal-card glass-card">
         <h2>1. Overview</h2>
         <p>
-          This website represents <strong>{siteConfig.brandName}</strong> and provides
-          information about website design, AI agent development, banner design, and
-          logo design services.
+          This website represents <strong>{siteConfig.brandName}</strong>, a freelance
+          digital solutions studio based in Chennai, Tamil Nadu, India. It provides
+          information about website design and development, AI agent development,
+          business automation, banner design, logo design, and website redesign services.
         </p>
 
         <h2>2. Enquiry Form &amp; Web3Forms Data Processing</h2>
         <p>
           When you submit a project enquiry through our contact form, the details you
           enter (name, business name, email address, WhatsApp number, selected service,
-          estimated budget, project requirements, and any optional portfolio reference)
+          estimated budget, project requirements, optional calculator estimate summary,
+          optional portfolio reference, and best-effort referral/UTM source information)
           are securely transmitted to <strong>Web3Forms</strong> (<code>api.web3forms.com</code>)
-          solely to deliver your enquiry to our business email inbox so we can respond
-          with a quotation. We do not sell, rent, or use your enquiry details for
-          advertising.
+          solely to deliver your enquiry to our business inbox so we can prepare a
+          quotation. We do not sell, rent, or use your enquiry details for advertising.
         </p>
 
         <h2>3. WhatsApp Messaging</h2>
         <p>
           If you choose to continue on WhatsApp, your browser opens a prefilled
           WhatsApp Click to Chat message (<code>wa.me</code>) containing the details
-          you entered. You always review and decide whether to send the message.
-          Communication via WhatsApp is governed by WhatsApp&apos;s privacy policy.
-          We accept WhatsApp messages only — no phone calls.
+          you selected or entered. You always review and decide whether to send the
+          message. Communication via WhatsApp is governed by WhatsApp&apos;s privacy
+          policy. We accept WhatsApp messages only — no phone calls.
         </p>
 
-        <h2>3. Local Assets &amp; Tracking</h2>
+        <h2>4. Price Calculator &amp; Local Storage</h2>
         <p>
-          Typography and visual assets are self-hosted directly within the site build.
-          No third-party advertising trackers are included in this release.
+          Our Instant Price Calculator runs entirely inside your browser. Calculator
+          selections are not sent to any server unless you choose to copy them, print
+          them, open WhatsApp, or submit the enquiry form. Optional campaign attribution
+          for the current visit is stored temporarily in <code>sessionStorage</code>,
+          and your analytics consent choice (when analytics is enabled) is saved in
+          <code>localStorage</code>.
         </p>
 
-        <h2>4. External Services</h2>
+        <h2>5. Analytics &amp; Consent Controls</h2>
         <p>
-          Clicking WhatsApp or email contact links directs you to external applications
-          that operate under their own privacy policies.
+          Typography and visual assets are self-hosted within the site build, and no
+          advertising trackers are included. When optional privacy-respecting analytics
+          providers (such as Cloudflare Web Analytics or Google Analytics 4) are
+          configured for this site, they load <strong>only after you choose &ldquo;Allow
+          Analytics&rdquo;</strong> in the privacy banner. Customer names, email
+          addresses, phone numbers, free-text project requirements, and full WhatsApp
+          messages are never sent to analytics.
+        </p>
+
+        <h2>6. External Links &amp; Third-Party Services</h2>
+        <p>
+          Clicking live client website links, demo previews, WhatsApp links, or email
+          links opens external applications or websites that operate under their own
+          privacy policies and terms.
+        </p>
+
+        <h2>7. Data Access &amp; Deletion Requests</h2>
+        <p>
+          If you have submitted an enquiry and would like us to update or delete your
+          contact information from our inbox records, please reach out through our
+          contact section{siteConfig.contact.email ? ` or email us at ${siteConfig.contact.email}` : ''}.
         </p>
 
         <a href="/#contact" class="btn-fx btn-gradient" style="width:fit-content; margin-top:0.75rem;">

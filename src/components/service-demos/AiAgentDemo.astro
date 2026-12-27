@@ -1,0 +1,203 @@
+---
+/**
+ * Lightweight interactive simulated AI chatbot demonstration.
+ * Uses predefined sample business Q&A only — zero external API calls.
+ */
+const prompts = [
+  {
+    q: 'What are your consultation hours?',
+    a: 'Our clinic is open Monday to Saturday, 9:30 AM – 8:00 PM. Sunday visits are by prior confirmation only. Would you like to share your preferred day so our team can confirm?',
+  },
+  {
+    q: 'How much does a website cost?',
+    a: 'Starter websites start from ₹5,000, Business websites range from ₹10,000–₹18,000, and Dynamic websites range from ₹20,000–₹40,000+. Final pricing depends on exact scope. I can collect your requirements so the team can send a written quotation.',
+  },
+  {
+    q: 'Can you book an appointment for tomorrow?',
+    a: 'I cannot confirm live calendar slots directly, so I will note your preferred date and contact details and hand this request to our team to confirm by message.',
+  },
+  {
+    q: 'Where is your business located?',
+    a: 'We serve clients in Chennai, Tamil Nadu and work remotely with businesses across India. Share your requirement and preferred contact method to get started.',
+  },
+];
+---
+
+<div class="ai-demo glass-card" data-ai-demo>
+  <div class="ai-demo-head">
+    <div class="ai-demo-status">
+      <span class="ai-dot" aria-hidden="true"></span>
+      <strong>Interactive Assistant Preview</strong>
+    </div>
+    <span class="ai-sim-badge">Sample Simulation · No Live AI API</span>
+  </div>
+
+  <div class="ai-chat-window" data-ai-messages aria-live="polite">
+    <div class="ai-msg ai-msg-bot">
+      <p>Hello! Select a sample customer question below to see how a guarded business assistant replies and hands over uncertain requests cleanly.</p>
+    </div>
+  </div>
+
+  <div class="ai-prompts" role="group" aria-label="Sample customer questions">
+    {prompts.map((item) => (
+      <button
+        type="button"
+        class="ai-prompt-btn"
+        data-ai-q={item.q}
+        data-ai-a={item.a}
+      >
+        {item.q}
+      </button>
+    ))}
+  </div>
+
+  <p class="ai-demo-note">
+    This is a predefined interactive demonstration illustrating conversation flow and human-handover rules. No data is sent to any server.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ai-demo]').forEach((demo) => {
+    const windowEl = demo.querySelector<HTMLElement>('[data-ai-messages]');
+    const buttons = demo.querySelectorAll<HTMLButtonElement>('[data-ai-q]');
+    if (!windowEl) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.aiQ || '';
+        const a = btn.dataset.aiA || '';
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'ai-msg ai-msg-user';
+        const up = document.createElement('p');
+        up.textContent = q;
+        userMsg.appendChild(up);
+        windowEl.appendChild(userMsg);
+
+        const botMsg = document.createElement('div');
+        botMsg.className = 'ai-msg ai-msg-bot';
+        const bp = document.createElement('p');
+        bp.textContent = a;
+        botMsg.appendChild(bp);
+
+        window.setTimeout(() => {
+          windowEl.appendChild(botMsg);
+          windowEl.scrollTop = windowEl.scrollHeight;
+        }, 220);
+
+        windowEl.scrollTop = windowEl.scrollHeight;
+      });
+    });
+  });
+</script>
+
+<style>
+  .ai-demo {
+    padding: clamp(1.25rem, 2.5vw, 1.85rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: rgba(13, 11, 24, 0.9);
+    border-color: rgba(186, 165, 255, 0.28);
+  }
+
+  .ai-demo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ai-demo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+  }
+
+  .ai-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #36d399;
+    box-shadow: 0 0 0 3px rgba(54, 211, 153, 0.2);
+  }
+
+  .ai-sim-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.26rem 0.68rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.2);
+    border: 1px solid rgba(186, 165, 255, 0.32);
+    color: var(--accent-highlight);
+  }
+
+  .ai-chat-window {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-height: 190px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0.85rem;
+    border-radius: 14px;
+    background: rgba(7, 7, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .ai-msg {
+    max-width: 86%;
+    padding: 0.7rem 0.95rem;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .ai-msg-bot {
+    align-self: flex-start;
+    background: rgba(130, 87, 255, 0.16);
+    border: 1px solid rgba(186, 165, 255, 0.24);
+    color: var(--text-primary);
+  }
+
+  .ai-msg-user {
+    align-self: flex-end;
+    background: rgba(65, 105, 255, 0.24);
+    border: 1px solid rgba(65, 105, 255, 0.42);
+    color: #fff;
+  }
+
+  .ai-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ai-prompt-btn {
+    padding: 0.48rem 0.88rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: border-color 180ms ease, background 180ms ease;
+  }
+
+  .ai-prompt-btn:hover {
+    border-color: rgba(186, 165, 255, 0.6);
+    background: rgba(130, 87, 255, 0.2);
+  }
+
+  .ai-demo-note {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,19 +1,36 @@
 ---
 import { siteConfig } from '../../config/site';
 
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface ServiceSchemaInput {
+  name: string;
+  description: string;
+  url: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  serviceSchema?: ServiceSchemaInput;
 }
 
 const {
   title = siteConfig.seo.title,
   description = siteConfig.seo.description,
   noindex = false,
+  breadcrumbs,
+  serviceSchema,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).toString();
+const isHome = Astro.url.pathname === '/';
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -22,8 +39,61 @@ const orgSchema = {
   url: siteConfig.url,
   logo: new URL('/brand/mithos-stacked.png', siteConfig.url).href,
   address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
-  knowsAbout: ['Web design', 'Web development', 'AI agents', 'Logo design', 'Banner design'],
+  knowsAbout: [
+    'Web design',
+    'Web development',
+    'Static websites',
+    'Dynamic websites',
+    'E-commerce development',
+    'AI agents',
+    'Business automation',
+    'Logo design',
+    'Banner design',
+    'Website redesign',
+  ],
 };
+
+const websiteSchema = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteConfig.brandName,
+      url: siteConfig.url,
+    }
+  : null;
+
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: new URL(crumb.url, siteConfig.url).toString(),
+        })),
+      }
+    : null;
+
+const serviceLdSchema = serviceSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: serviceSchema.name,
+      description: serviceSchema.description,
+      url: new URL(serviceSchema.url, siteConfig.url).toString(),
+      provider: {
+        '@type': 'Organization',
+        name: siteConfig.brandName,
+        url: siteConfig.url,
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Chennai',
+      },
+    }
+  : null;
 ---
 
 <meta charset="utf-8" />
@@ -53,3 +123,6 @@ const orgSchema = {
 <meta name="twitter:description" content={description} />
 
 <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+{websiteSchema && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />}
+{breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+{serviceLdSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceLdSchema)} />}

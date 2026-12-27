@@ -1,0 +1,121 @@
+---
+import { siteConfig } from '../../config/site';
+
+const hasAnalytics = Boolean(
+  siteConfig.analytics.ga4MeasurementId ||
+    siteConfig.analytics.cfWebAnalyticsToken
+);
+---
+
+{hasAnalytics && (
+  <aside
+    class="consent-bar"
+    data-consent-banner
+    role="dialog"
+    aria-label="Analytics privacy preference"
+    hidden
+  >
+    <p class="consent-text">
+      We use privacy-respecting analytics only if you allow it, to understand which
+      services help visitors most. No personal contact details are sent to analytics.
+      <a href="/privacy/" class="consent-link">Privacy Policy</a>
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="consent-btn consent-decline" data-consent-decline>
+        Decline
+      </button>
+      <button type="button" class="consent-btn consent-accept" data-consent-accept>
+        Allow Analytics
+      </button>
+    </div>
+  </aside>
+)}
+
+{hasAnalytics && (
+  <script>
+    import { getConsentStatus, setConsentStatus } from '../../scripts/analytics';
+
+    const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+    if (banner && getConsentStatus() === 'unset') {
+      banner.hidden = false;
+    }
+
+    banner?.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
+      setConsentStatus('granted');
+      banner.hidden = true;
+    });
+
+    banner?.querySelector('[data-consent-decline]')?.addEventListener('click', () => {
+      setConsentStatus('denied');
+      banner.hidden = true;
+    });
+  </script>
+)}
+
+<style>
+  .consent-bar {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 95;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 0.95rem 1.2rem;
+    border-radius: 16px;
+    background: rgba(12, 10, 24, 0.96);
+    border: 1px solid rgba(186, 165, 255, 0.34);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .consent-bar[hidden] {
+    display: none;
+  }
+
+  .consent-text {
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: var(--text-secondary);
+    flex: 1 1 260px;
+  }
+
+  .consent-link {
+    color: var(--accent-highlight);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 0.25rem;
+  }
+
+  .consent-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .consent-btn {
+    padding: 0.48rem 0.95rem;
+    min-height: 36px;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .consent-decline {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: var(--text-secondary);
+  }
+
+  .consent-accept {
+    background: var(--gradient-signature);
+    color: #ffffff;
+  }
+</style>

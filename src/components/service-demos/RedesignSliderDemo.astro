@@ -1,0 +1,214 @@
+---
+/**
+ * Accessible interactive Before/After layout comparison slider.
+ * Illustrative concept comparison — no fabricated client performance claims.
+ */
+---
+
+<div class="rd-demo glass-card" data-rd-demo>
+  <div class="rd-head">
+    <span class="rd-badge">Illustrative Concept Comparison</span>
+    <h3 class="rd-title">Outdated Structure vs. Modern Responsive UX</h3>
+  </div>
+
+  <div class="rd-stage" style="--split: 50%;" data-rd-stage>
+    <!-- After layer (modern MITHOS-grade structure) -->
+    <div class="rd-layer rd-after" aria-hidden="true">
+      <div class="rd-mock-after">
+        <span class="rd-pill">Modern Redesign</span>
+        <h4>Clear Headline.<br /><span>Immediate Action.</span></h4>
+        <p>Balanced typography, fast mobile reading, clear pricing, and direct WhatsApp enquiry CTA.</p>
+        <span class="rd-mock-btn">Get a Quote ↗</span>
+      </div>
+    </div>
+
+    <!-- Before layer (clipped by slider) -->
+    <div class="rd-layer rd-before" aria-hidden="true">
+      <div class="rd-mock-before">
+        <span class="rd-old-tag">Before · Legacy Layout</span>
+        <h4>WELCOME TO OUR WEBSITE!!!</h4>
+        <p>Dense walls of text, tiny mobile links, hidden phone number, cluttered navigation bar, and unclear call to action make visitors leave quickly.</p>
+        <span class="rd-old-btn">click here for more info</span>
+      </div>
+    </div>
+
+    <div class="rd-divider" aria-hidden="true"></div>
+  </div>
+
+  <label class="rd-slider-label">
+    <span>Drag to compare layouts</span>
+    <input
+      type="range"
+      min="5"
+      max="95"
+      value="50"
+      class="rd-range"
+      aria-label="Compare before and after website layout concept"
+      data-rd-range
+    />
+  </label>
+
+  <p class="rd-note">
+    Conceptual example demonstrating layout clarity, hierarchy, and readability improvements. Not a measured client before/after screenshot.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rd-demo]').forEach((demo) => {
+    const stage = demo.querySelector<HTMLElement>('[data-rd-stage]');
+    const range = demo.querySelector<HTMLInputElement>('[data-rd-range]');
+    if (!stage || !range) return;
+
+    range.addEventListener('input', () => {
+      stage.style.setProperty('--split', `${range.value}%`);
+    });
+  });
+</script>
+
+<style>
+  .rd-demo {
+    padding: clamp(1.3rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: rgba(13, 11, 24, 0.9);
+  }
+
+  .rd-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .rd-title {
+    margin-top: 0.3rem;
+    font-size: 1.2rem;
+  }
+
+  .rd-stage {
+    position: relative;
+    min-height: 260px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(186, 165, 255, 0.28);
+  }
+
+  .rd-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.2rem);
+  }
+
+  .rd-after {
+    background: radial-gradient(circle at 85% 20%, rgba(130, 87, 255, 0.36), transparent 55%), #0c0a18;
+    color: #f7f7fa;
+  }
+
+  .rd-before {
+    background: #222229;
+    color: #b8b8c2;
+    clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+  }
+
+  .rd-mock-after,
+  .rd-mock-before {
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .rd-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.68rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.24);
+    color: var(--accent-highlight);
+  }
+
+  .rd-mock-after h4 {
+    font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+    line-height: 1.1;
+  }
+
+  .rd-mock-after h4 span {
+    color: var(--accent-highlight);
+  }
+
+  .rd-mock-after p {
+    font-size: 0.9rem;
+    color: #d6d4e5;
+    line-height: 1.5;
+  }
+
+  .rd-mock-btn {
+    padding: 0.5rem 1.05rem;
+    border-radius: 9999px;
+    background: var(--gradient-signature);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .rd-old-tag {
+    font-size: 0.7rem;
+    padding: 0.18rem 0.45rem;
+    background: #3a3a44;
+    color: #e0e0e8;
+  }
+
+  .rd-mock-before h4 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    letter-spacing: 0.04em;
+    color: #e4e4ec;
+  }
+
+  .rd-mock-before p {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .rd-old-btn {
+    text-decoration: underline;
+    font-size: 0.8rem;
+  }
+
+  .rd-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split, 50%);
+    width: 2px;
+    background: #baa5ff;
+    box-shadow: 0 0 14px rgba(186, 165, 255, 0.85);
+    pointer-events: none;
+  }
+
+  .rd-slider-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .rd-range {
+    width: 100%;
+    accent-color: #8257ff;
+    cursor: pointer;
+  }
+
+  .rd-note {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+</style>

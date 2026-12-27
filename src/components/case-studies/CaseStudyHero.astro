@@ -1,0 +1,219 @@
+---
+import type { FullCaseStudy } from '../../data/caseStudies';
+
+interface Props {
+  study: FullCaseStudy;
+}
+
+const { study } = Astro.props;
+const { project, detail } = study;
+const displayUrl = project.liveUrl
+  .replace(/^https?:\/\/(www\.)?/, '')
+  .replace(/\/$/, '');
+---
+
+<section class="cs-hero">
+  <div class="cs-hero-glow" aria-hidden="true"></div>
+
+  <div class="shell cs-hero-inner">
+    <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/work/">Our Work</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{project.title}</span>
+    </nav>
+
+    <div class="cs-hero-meta">
+      <span class="cs-badge">
+        {project.liveVerified && <span class="cs-live-dot" aria-hidden="true"></span>}
+        {project.projectType}
+      </span>
+      <span class="cs-meta-sep" aria-hidden="true">·</span>
+      <span class="cs-industry">{project.industry}</span>
+      <span class="cs-meta-sep" aria-hidden="true">·</span>
+      <span class="cs-type">{detail.websiteType}</span>
+    </div>
+
+    <h1 class="cs-title">{project.title}</h1>
+    {project.subtitle && <p class="cs-subtitle">{project.subtitle}</p>}
+
+    <div class="cs-hero-actions">
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-fx btn-gradient"
+        data-track-live="true"
+        data-project-id={project.slug}
+      >
+        <span>Visit Live Website</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="/work/" class="btn-fx btn-glass">
+        <span aria-hidden="true">←</span>
+        <span>Back to Portfolio</span>
+      </a>
+    </div>
+
+    <div class="cs-hero-frame glass-card">
+      <div class="cs-browser-bar" aria-hidden="true">
+        <span class="cs-dots"><i></i><i></i><i></i></span>
+        <span class="cs-url">{displayUrl}</span>
+      </div>
+      <div class="cs-hero-media">
+        <img
+          src={project.desktopImage}
+          alt={`${project.title} live website desktop screenshot`}
+          width="1440"
+          height="900"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-hero {
+    position: relative;
+    padding: clamp(7rem, 11vw, 9.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    overflow: clip;
+  }
+
+  .cs-hero-glow {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    width: min(92vw, 980px);
+    height: 460px;
+    background: radial-gradient(
+      ellipse,
+      rgba(130, 87, 255, 0.2),
+      rgba(65, 105, 255, 0.1) 48%,
+      transparent 74%
+    );
+    pointer-events: none;
+  }
+
+  .cs-hero-inner {
+    position: relative;
+    max-width: 68rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .cs-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .cs-breadcrumb a:hover {
+    color: var(--accent-highlight);
+  }
+
+  .cs-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .cs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(65, 105, 255, 0.18);
+    border: 1px solid rgba(186, 165, 255, 0.36);
+    color: #f4f1ff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cs-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #36d399;
+    box-shadow: 0 0 0 3px rgba(54, 211, 153, 0.2);
+  }
+
+  .cs-meta-sep {
+    color: var(--text-muted);
+  }
+
+  .cs-title {
+    font-size: clamp(2.4rem, 1.5rem + 4vw, 4.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+
+  .cs-subtitle {
+    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+    color: var(--text-secondary);
+    max-width: 56ch;
+    line-height: 1.5;
+  }
+
+  .cs-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.35rem;
+  }
+
+  .cs-hero-frame {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-radius: 22px;
+    background: #0a0912;
+  }
+
+  .cs-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cs-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .cs-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.22);
+    display: block;
+  }
+
+  .cs-url {
+    font-size: 0.74rem;
+    color: rgba(247, 247, 250, 0.56);
+  }
+
+  .cs-hero-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

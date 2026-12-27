@@ -1,0 +1,232 @@
+/* MITHOS Customer Testimonials Styles */
+.tm-sec {
+  position: relative;
+  overflow: clip;
+}
+
+.tm-ambient {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 880px);
+  height: 420px;
+  background: radial-gradient(
+    ellipse,
+    rgba(130, 87, 255, 0.14),
+    rgba(65, 105, 255, 0.06) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.tm-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+  max-width: 68rem;
+}
+
+.tm-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.tm-title {
+  font-size: clamp(1.95rem, 1.35rem + 2.4vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+.tm-viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.tm-track {
+  display: flex;
+  transition: transform 480ms var(--ease-out-expo);
+}
+
+.tm-card {
+  flex: 0 0 100%;
+  padding: clamp(1.75rem, 3.6vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  background: radial-gradient(
+      circle at 90% 8%,
+      rgba(130, 87, 255, 0.18),
+      transparent 50%
+    ),
+    rgba(16, 14, 28, 0.85);
+  border-color: rgba(186, 165, 255, 0.28);
+}
+
+.tm-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tm-service-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(130, 87, 255, 0.18);
+  border: 1px solid rgba(186, 165, 255, 0.3);
+  color: var(--accent-highlight);
+}
+
+.tm-stars {
+  display: inline-flex;
+  gap: 0.15rem;
+  color: #f4d06f;
+  font-size: 0.95rem;
+}
+
+.tm-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 0.95rem + 0.95vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.018em;
+  color: var(--text-primary);
+}
+
+.tm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.tm-author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.tm-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 1px solid rgba(186, 165, 255, 0.35);
+}
+
+.tm-avatar-fallback {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: var(--gradient-signature);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tm-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.tm-biz {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.tm-case-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-highlight);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tm-case-link:hover {
+  color: #fff;
+}
+
+.tm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.tm-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+
+.tm-nav-btn:hover {
+  border-color: rgba(186, 165, 255, 0.6);
+  background: rgba(130, 87, 255, 0.22);
+}
+
+.tm-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+  padding: 0;
+  transition: width 220ms ease, background 220ms ease;
+}
+
+.tm-dot.is-active {
+  width: 24px;
+  background: var(--gradient-signature);
+}
+
+.tm-pause-btn {
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.tm-pause-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(186, 165, 255, 0.45);
+}

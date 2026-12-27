@@ -107,3 +107,11 @@ Font licenses are preserved inside `licenses/`.
 - Run `npm ci` and `npm run build`. The build runs `scripts/check-build.mjs` on the generated pages. Deploy the full dist folder including _headers.
 - Configure public contact values in the Cloudflare build settings using .env.example. PUBLIC_ values can be read by visitors. Never store private credentials there.
 - After deployment verify the enquiry flow and response headers on the deployed origin. Submit /sitemap-index.xml in Google Search Console.
+
+## Phase 1 Customer Acquisition Upgrade
+
+- [Phase 1 Implementation Overview](docs/PHASE_1_IMPLEMENTATION.md)
+- [Pricing Configuration Guide](docs/PRICING_CONFIGURATION.md)
+- [Customer Testimonials Guide](docs/TESTIMONIALS_GUIDE.md)
+- [Analytics & Lead Tracking Setup](docs/ANALYTICS_SETUP.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)

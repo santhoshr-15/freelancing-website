@@ -9,6 +9,8 @@ import { origin } from './origin.mjs';
 const web3formsAccessKey = (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '').trim();
 const businessEmail = (import.meta.env.PUBLIC_BUSINESS_EMAIL ?? '').trim();
 const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').trim();
+const ga4MeasurementId = (import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '').trim();
+const cfWebAnalyticsToken = (import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN ?? '').trim();
 
 export const siteConfig = {
   // Official business brand name
@@ -19,6 +21,15 @@ export const siteConfig = {
 
   // Production site URL
   url: origin,
+
+  /**
+   * Optional build-time analytics configuration.
+   * When left empty, no external analytics scripts load.
+   */
+  analytics: {
+    ga4MeasurementId,
+    cfWebAnalyticsToken,
+  },
 
   /**
    * Public build-time contact configuration.

@@ -227,8 +227,30 @@ export function initMotionEngine(): void {
   }
   cleanup.push(() => cancelAnimationFrame(pointerFrame));
 
-  // 4. Secondary page floating nav & drawer (safely skipped on homepage where MidnightHero renders header)
+  // 4. Secondary page floating nav, services dropdown & drawer
   const nav = one<HTMLElement>('[data-site-nav]');
+  const navDropdown = one<HTMLDetailsElement>('[data-nav-dropdown]');
+  if (navDropdown) {
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (navDropdown.open && !navDropdown.contains(e.target as Node)) {
+          navDropdown.open = false;
+        }
+      },
+      { signal }
+    );
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && navDropdown.open) {
+          navDropdown.open = false;
+          navDropdown.querySelector('summary')?.focus();
+        }
+      },
+      { signal }
+    );
+  }
   const drawer = one<HTMLElement>('[data-mobile-drawer]');
   const toggle = one<HTMLButtonElement>('[data-menu-toggle]');
   if (nav) {

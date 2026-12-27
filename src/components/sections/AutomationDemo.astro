@@ -1,0 +1,36 @@
+<section id="automation-demo" class="section-pad" aria-labelledby="flow-title">
+  <div class="shell">
+    <div class="flow">
+      <div class="copy">
+        <p class="tag">SAMPLE WORK &nbsp; / &nbsp; n8n + Ollama</p>
+        <h2 id="flow-title">A booking enquiry.<br/><span class="gradient-text">A reply ready for review.</span></h2>
+        <p>A Chennai salon wants online bookings. See how a local AI model can identify the service and draft a follow-up question for your team.</p>
+        <p class="note">Simulated example with fictional data. A person reviews the draft. Nothing is sent automatically.</p>
+        <a href="#contact" data-select-service="AI Agent Development">Discuss my workflow <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="screen">
+        <video controls muted playsinline preload="none" width="1280" height="720" poster="/automation/lead-flow.webp" aria-label="14-second silent enquiry workflow demonstration" aria-describedby="flow-summary">
+          <source src="/automation/lead-flow.mp4" type="video/mp4" />
+          <a href="/automation/lead-flow.mp4">Watch the enquiry demo</a>
+        </video>
+        <details>
+          <summary>Read the workflow steps</summary>
+          <p id="flow-summary">A salon asks if clients can book online. The model suggests a website project. The workflow checks the service and draft format. The team reviews “Which services and time slots should clients see?” Invalid model output goes to manual review.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:clamp(22px,4vw,64px);border:1px solid #493574;background:radial-gradient(ellipse at 90% 30%,#281060,transparent 68%),#0d091b;border-radius:28px;padding:clamp(18px,3.4vw,52px);color:white}
+.tag{color:#c8baff;font-size:.78rem;letter-spacing:.12em;font-weight:700}
+h2{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.045em;line-height:1.1;margin:1rem 0}
+p{font-size:1rem;line-height:1.65;color:#e4e0f6;margin:0 0 1rem}
+.note,details p{color:#cec6e4;font-size:.9rem}
+.copy a{display:inline-flex;align-items:center;justify-content:center;gap:.65em;background:#b7a6ff;color:#100929;padding:.9em 1.25em;font-weight:700;border-radius:2em;text-decoration:none}
+.copy a:hover{background:#d4caff}
+:is(a,summary,video):focus-visible{outline:3px solid #80f7df;outline-offset:4px}
+video{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #594987;box-sizing:border-box}
+summary{color:#dfd5ff;cursor:pointer;padding:.9em 0;font-weight:600}
+@media(max-width:850px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,265 @@
+---
+import type { FullCaseStudy } from '../../data/caseStudies';
+
+interface Props {
+  study: FullCaseStudy;
+}
+
+const { study } = Astro.props;
+const { detail } = study;
+---
+
+<section class="cs-band">
+  <div class="shell cs-container">
+    <div class="cs-overview-grid">
+      <div class="cs-ov-main glass-card" data-reveal="rise">
+        <p class="cs-kicker">Project Overview</p>
+        <h2 class="cs-h2">About the Project</h2>
+        <p class="cs-body">{detail.businessIntro}</p>
+
+        <h3 class="cs-h3">Project Objectives</h3>
+        <ul class="cs-list">
+          {detail.objectives.map((obj) => (
+            <li>{obj}</li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="cs-ov-side glass-card" data-reveal="rise">
+        <div class="cs-spec">
+          <span class="cs-spec-label">Website Type</span>
+          <span class="cs-spec-val">{detail.websiteType}</span>
+        </div>
+
+        <div class="cs-spec">
+          <span class="cs-spec-label">Services Provided</span>
+          <ul class="cs-tag-list">
+            {detail.servicesProvided.map((svc) => (
+              <li>{svc}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="cs-spec">
+          <span class="cs-spec-label">Key Deliverables</span>
+          <ul class="cs-list cs-list-compact">
+            {detail.deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cs-narrative-grid">
+      <article class="cs-narrative-card glass-card" data-reveal="rise">
+        <p class="cs-kicker">The Challenge</p>
+        <h2 class="cs-h2">What the Business Needed</h2>
+        <p class="cs-body">{detail.challenge}</p>
+      </article>
+
+      <article class="cs-narrative-card glass-card" data-reveal="rise">
+        <p class="cs-kicker">Our Solution</p>
+        <h2 class="cs-h2">How MITHOS Approached It</h2>
+        <div class="cs-solution-list">
+          {detail.solutionPoints.map((pt, idx) => (
+            <div class="cs-sol-item">
+              <span class="cs-sol-idx">0{idx + 1}</span>
+              <div>
+                <h3 class="cs-sol-title">{pt.title}</h3>
+                <p class="cs-sol-detail">{pt.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cs-band {
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .cs-container {
+    max-width: 68rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cs-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .cs-overview-grid {
+      grid-template-columns: 1.35fr 0.85fr;
+    }
+  }
+
+  .cs-ov-main,
+  .cs-ov-side,
+  .cs-narrative-card {
+    padding: clamp(1.5rem, 2.8vw, 2.3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cs-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .cs-h2 {
+    font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .cs-h3 {
+    font-size: 1.05rem;
+    margin-top: 0.6rem;
+    color: var(--text-primary);
+  }
+
+  .cs-body {
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .cs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+  }
+
+  .cs-list li {
+    padding-left: 1.35rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .cs-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-highlight);
+    font-weight: 700;
+  }
+
+  .cs-list-compact {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .cs-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cs-spec:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .cs-spec-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .cs-spec-val {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .cs-tag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .cs-tag-list li {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.16);
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    color: var(--accent-highlight);
+  }
+
+  .cs-narrative-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cs-solution-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 720px) {
+    .cs-solution-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cs-sol-item {
+    display: flex;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cs-sol-idx {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-highlight);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .cs-sol-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .cs-sol-detail {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+</style>

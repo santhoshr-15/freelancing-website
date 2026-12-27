@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyHero from '../../components/case-studies/CaseStudyHero.astro';
+import ProjectOverview from '../../components/case-studies/ProjectOverview.astro';
+import ProjectGallery from '../../components/case-studies/ProjectGallery.astro';
+import ProjectCTA from '../../components/case-studies/ProjectCTA.astro';
+import { getAllCaseStudies, type FullCaseStudy } from '../../data/caseStudies';
+import { getTestimonialForProject } from '../../data/testimonials';
+
+export function getStaticPaths() {
+  return getAllCaseStudies().map((study) => ({
+    params: { slug: study.project.slug },
+    props: { study },
+  }));
+}
+
+interface Props {
+  study: FullCaseStudy;
+}
+
+const { study } = Astro.props;
+const { project, detail } = study;
+const testimonial = getTestimonialForProject(project.slug);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Our Work', url: '/work/' },
+  { name: project.title, url: `/work/${project.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${project.title} — Client Case Study | MITHOS`}
+  description={project.description}
+  breadcrumbs={breadcrumbs}
+>
+  <article data-case-study={project.slug}>
+    <CaseStudyHero study={study} />
+    <ProjectOverview study={study} />
+    <ProjectGallery project={project} />
+
+    <!-- Section 6 & 7: Technology Stack & Factual Project Outcome -->
+    <section class="cs-facts-sec">
+      <div class="shell cs-facts-inner">
+        <div class="cs-facts-grid">
+          <div class="cs-fact-card glass-card" data-reveal="rise">
+            <p class="cs-kicker">Technology &amp; Approach</p>
+            <h2 class="cs-h2">Confirmed Technical Scope</h2>
+            <ul class="cs-chip-list">
+              {detail.technologyNotes.map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="cs-fact-card glass-card" data-reveal="rise">
+            <p class="cs-kicker">Project Outcome</p>
+            <h2 class="cs-h2">Verified Deliverables</h2>
+            <ul class="cs-outcome-list">
+              {detail.outcomeFacts.map((fact) => (
+                <li>{fact}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section 8: Client Testimonial (rendered ONLY when approved genuine feedback exists) -->
+        {testimonial && (
+          <div class="cs-tm-card glass-card">
+            <p class="cs-kicker">Client Feedback</p>
+            <blockquote class="cs-tm-quote">&ldquo;{testimonial.testimonial}&rdquo;</blockquote>
+            <p class="cs-tm-author">
+              <strong>{testimonial.customerName}</strong> — {testimonial.businessName}
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <ProjectCTA study={study} />
+  </article>
+</BaseLayout>
+
+<script>
+  import { trackEvent } from '../../scripts/analytics';
+  const el = document.querySelector<HTMLElement>('[data-case-study]');
+  if (el?.dataset.caseStudy) {
+    trackEvent('case_study_view', { project_id: el.dataset.caseStudy });
+  }
+</script>
+
+<style>
+  .cs-facts-sec {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .cs-facts-inner {
+    max-width: 68rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cs-facts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 820px) {
+    .cs-facts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cs-fact-card,
+  .cs-tm-card {
+    padding: clamp(1.5rem, 2.8vw, 2.2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cs-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .cs-h2 {
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+    line-height: 1.18;
+  }
+
+  .cs-chip-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .cs-chip-list li {
+    font-size: 0.84rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(65, 105, 255, 0.14);
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    color: var(--text-primary);
+  }
+
+  .cs-outcome-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .cs-outcome-list li {
+    padding-left: 1.3rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .cs-outcome-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--accent-highlight);
+    font-size: 0.75rem;
+    top: 3px;
+  }
+
+  .cs-tm-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .cs-tm-author {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+</style>

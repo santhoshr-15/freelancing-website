@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '../../config/site';
+import { servicePages } from '../../data/serviceGuides';
 import BrandLogo from '../ui/BrandLogo.astro';
 ---
 
@@ -10,17 +11,45 @@ import BrandLogo from '../ui/BrandLogo.astro';
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      {siteConfig.navigation.map((item) => (
-        <a
-          href={item.href}
-          class:list={['nav-link', { 'is-active': item.href === '/work' && Astro.url.pathname.startsWith('/work') }]}
-          data-nav-link
-          data-section={item.sectionId}
-        >
-          <span>{item.label}</span>
-          <span class="nav-underline" aria-hidden="true"></span>
-        </a>
-      ))}
+      {siteConfig.navigation.map((item) =>
+        item.sectionId === 'services' ? (
+          <details class="nav-dropdown" data-nav-dropdown>
+            <summary
+              class:list={[
+                'nav-link nav-dropdown-trigger',
+                { 'is-active': Astro.url.pathname.startsWith('/services') },
+              ]}
+            >
+              <span>{item.label}</span>
+              <span class="nav-caret" aria-hidden="true">▾</span>
+            </summary>
+            <div class="nav-dropdown-panel" role="menu" aria-label="Services menu">
+              {servicePages.map((svc) => (
+                <a
+                  href={`/services/${svc.slug}/`}
+                  class="nav-dd-item"
+                  role="menuitem"
+                >
+                  {svc.shortTitle}
+                </a>
+              ))}
+              <a href="/#pricing" class="nav-dd-item nav-dd-calc" role="menuitem">
+                Build Estimate ↗
+              </a>
+            </div>
+          </details>
+        ) : (
+          <a
+            href={item.href}
+            class:list={['nav-link', { 'is-active': item.href === '/work' && Astro.url.pathname.startsWith('/work') }]}
+            data-nav-link
+            data-section={item.sectionId}
+          >
+            <span>{item.label}</span>
+            <span class="nav-underline" aria-hidden="true"></span>
+          </a>
+        )
+      )}
     </nav>
 
     <div class="nav-actions">
@@ -193,6 +222,71 @@ import BrandLogo from '../ui/BrandLogo.astro';
   .nav-link:hover .nav-underline,
   .nav-link.is-active .nav-underline {
     transform: scaleX(1);
+  }
+
+  /* Accessible Services Dropdown */
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown-trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+  }
+
+  .nav-dropdown-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-caret {
+    font-size: 0.72rem;
+    transition: transform 200ms ease;
+  }
+
+  .nav-dropdown[open] .nav-caret {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: -0.75rem;
+    min-width: 225px;
+    padding: 0.5rem;
+    border-radius: 16px;
+    background: rgba(12, 10, 24, 0.96);
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    z-index: 90;
+  }
+
+  .nav-dd-item {
+    padding: 0.52rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    transition: background 160ms ease, color 160ms ease;
+  }
+
+  .nav-dd-item:hover,
+  .nav-dd-item:focus-visible {
+    background: rgba(130, 87, 255, 0.2);
+    color: var(--text-primary);
+  }
+
+  .nav-dd-calc {
+    margin-top: 0.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--accent-highlight);
+    font-weight: 600;
+    border-radius: 0 0 10px 10px;
   }
 
   .nav-actions {

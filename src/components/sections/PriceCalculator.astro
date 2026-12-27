@@ -1,0 +1,357 @@
+---
+import '../../styles/calculator.css';
+import {
+  calculatorServices,
+  extraPagePricing,
+  calculatorDisclaimer,
+  formatInr,
+} from '../../config/calculator';
+import { siteConfig } from '../../config/site';
+---
+
+<section
+  id="calculator"
+  class="calc-sec section-pad"
+  data-calculator
+  data-wa-number={siteConfig.contact.whatsappNumber}
+  aria-labelledby="calc-heading"
+>
+  <div class="calc-ambient" aria-hidden="true"></div>
+
+  <div class="shell calc-shell">
+    <header class="calc-head" data-reveal="scale">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Project Estimator</span>
+      </div>
+      <h2 id="calc-heading" class="calc-title">
+        Your Project.<br />
+        <span class="gradient-text">Your Estimate.</span>
+      </h2>
+      <p class="calc-sub">
+        Choose what your business needs and get an instant estimate for your next
+        digital project.
+      </p>
+
+      <div class="calc-steps-bar" aria-label="Estimator steps">
+        <span class="calc-step-pill is-active"><span class="calc-step-num">01</span> Service</span>
+        <span class="calc-step-pill"><span class="calc-step-num">02</span> Scope &amp; Features</span>
+        <span class="calc-step-pill"><span class="calc-step-num">03</span> Request Quote</span>
+      </div>
+    </header>
+
+    <div class="calc-layout">
+      <!-- Left column: Interactive configurator (60%) -->
+      <div class="calc-controls">
+        <!-- Step 1: Service selection -->
+        <div class="calc-block glass-card">
+          <div class="calc-block-head">
+            <h3 class="calc-block-title">
+              <span class="calc-block-idx">01</span>
+              Choose Your Service
+            </h3>
+            <span class="calc-block-hint">Select one to begin</span>
+          </div>
+
+          <div class="calc-service-grid" role="group" aria-label="Project service options">
+            {calculatorServices.map((svc, idx) => (
+              <button
+                type="button"
+                class:list={['calc-svc-card', idx === 0 && 'is-selected']}
+                data-calc-service={svc.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="calc-svc-check" aria-hidden="true">✓</span>
+                <span class="calc-svc-name">{svc.name}</span>
+                <span class:list={['calc-svc-price', !svc.approved && 'is-custom']}>
+                  {svc.approved && svc.basePrice !== null
+                    ? `From ${formatInr(svc.basePrice)}${svc.priceSuffix}`
+                    : 'Custom quote'}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div class="calc-included" aria-live="polite">
+            <p class="calc-included-title">Included in base scope</p>
+            <ul class="calc-included-list" data-calc-included-list>
+              {calculatorServices[0].includedFeatures.map((feat) => (
+                <li>{feat}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 2: Pages (shown only for website-type services) -->
+        <div class="calc-block glass-card" data-calc-pages-block>
+          <div class="calc-block-head">
+            <h3 class="calc-block-title">
+              <span class="calc-block-idx">02</span>
+              Number of Pages
+            </h3>
+            <span class="calc-block-hint">First 3 pages included</span>
+          </div>
+
+          <div class="calc-pages-row">
+            <div class="calc-stepper" role="group" aria-label="Adjust page count">
+              <button
+                type="button"
+                class="calc-step-btn"
+                data-calc-pages-dec
+                aria-label="Decrease pages"
+              >
+                −
+              </button>
+              <span class="calc-pages-val" data-calc-pages-val aria-live="polite">
+                3 pages
+              </span>
+              <button
+                type="button"
+                class="calc-step-btn"
+                data-calc-pages-inc
+                aria-label="Increase pages"
+              >
+                +
+              </button>
+            </div>
+
+            <input
+              type="range"
+              class="calc-slider"
+              min={extraPagePricing.minPages}
+              max={extraPagePricing.maxPages}
+              value="3"
+              aria-label="Number of website pages"
+              data-calc-pages-slider
+            />
+          </div>
+
+          <p class="calc-pages-note" data-calc-pages-note>
+            First 3 pages are included in the base scope.
+          </p>
+        </div>
+
+        <!-- Step 3: Compatible add-ons -->
+        <div class="calc-block glass-card" data-calc-addons-block>
+          <div class="calc-block-head">
+            <h3 class="calc-block-title">
+              <span class="calc-block-idx">03</span>
+              Additional Features &amp; Add-ons
+            </h3>
+            <span class="calc-block-hint">Optional custom scope</span>
+          </div>
+
+          <div class="calc-upgrade-banner" data-calc-upgrade-banner hidden>
+            <p class="calc-upgrade-text" data-calc-upgrade-text></p>
+            <button
+              type="button"
+              class="btn-fx btn-gradient calc-upgrade-btn"
+              data-calc-upgrade-btn
+            >
+              <span>Switch to Dynamic Website</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="calc-addon-grid" data-calc-addons></div>
+        </div>
+
+        <!-- Step 4: Scope & Notes -->
+        <div class="calc-block glass-card">
+          <div class="calc-block-head">
+            <h3 class="calc-block-title">
+              <span class="calc-block-idx">04</span>
+              Project Complexity &amp; Notes
+            </h3>
+          </div>
+
+          <div class="calc-seg" role="group" aria-label="Project complexity">
+            <button
+              type="button"
+              class="calc-seg-btn is-active"
+              data-calc-complexity="standard"
+              aria-pressed="true"
+            >
+              Standard Business
+            </button>
+            <button
+              type="button"
+              class="calc-seg-btn"
+              data-calc-complexity="enhanced"
+              aria-pressed="false"
+            >
+              Enhanced Design
+            </button>
+            <button
+              type="button"
+              class="calc-seg-btn"
+              data-calc-complexity="custom"
+              aria-pressed="false"
+            >
+              Custom Scope
+            </button>
+          </div>
+
+          <label class="f-static" for="calc-notes-field">
+            Optional Requirements Note
+          </label>
+          <textarea
+            id="calc-notes-field"
+            class="calc-notes-input"
+            rows="2"
+            placeholder="Share any specific goals, timeline, or example websites…"
+            data-calc-notes
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Right column: Sticky Quotation Summary (40%) -->
+      <aside class="calc-summary-col" aria-label="Project estimate summary">
+        <div class="calc-summary glass-card">
+          <!-- Print-only MITHOS quotation header -->
+          <div class="calc-print-header">
+            <div class="calc-print-head-row">
+              <div>
+                <div class="calc-print-brand">{siteConfig.brandName}</div>
+                <p class="calc-print-tagline">Digital Solutions &amp; Creative Technology Studio</p>
+                <p class="calc-print-meta">Chennai, Tamil Nadu, India · mithos.webcrew.workers.dev</p>
+              </div>
+              <div class="calc-print-badge-wrap">
+                <span class="calc-print-badge">PROJECT ESTIMATE</span>
+                <p class="calc-print-date" data-calc-print-date></p>
+              </div>
+            </div>
+            <div class="calc-print-accent-bar"></div>
+          </div>
+
+          <!-- Mobile collapsible toggle -->
+          <button
+            type="button"
+            class="calc-summary-toggle"
+            data-calc-summary-toggle
+            aria-expanded="true"
+            aria-controls="calc-summary-body"
+          >
+            <span>Estimate Summary</span>
+            <span data-calc-summary-toggle-val>₹5,000</span>
+          </button>
+
+          <div id="calc-summary-body" class="calc-summary-body" data-calc-summary-body>
+            <div class="calc-sum-head">
+              <span class="calc-sum-kicker">
+                <span class="calc-screen-only">Live Quotation Summary</span>
+                <span class="calc-print-only-inline">Selected Scope &amp; Breakdown</span>
+              </span>
+              <button type="button" class="calc-reset-btn" data-calc-reset>
+                Reset
+              </button>
+            </div>
+
+            <p class="calc-sum-service" data-calc-sum-service>Static Website</p>
+
+            <ul class="calc-line-list" data-calc-sum-lines>
+              <li class="calc-line-item">
+                <span class="calc-line-label">Static Website (Base)</span>
+                <span class="calc-line-amount">₹5,000</span>
+              </li>
+            </ul>
+
+            <div class="calc-total-box" aria-live="polite">
+              <span class="calc-total-label" data-calc-total-label>
+                Estimated Project Total
+              </span>
+              <p class="calc-total-value" data-calc-total-val>₹5,000</p>
+              <p class="calc-total-sub" data-calc-total-sub>
+                Based on confirmed starting rates
+              </p>
+            </div>
+
+            <!-- Print-only included features & optional notes -->
+            <div class="calc-print-details">
+              <p class="calc-print-section-title">Included in Base Scope</p>
+              <ul class="calc-print-included" data-calc-print-included>
+                {calculatorServices[0].includedFeatures.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+              <div class="calc-print-notes-wrap" data-calc-print-notes-wrap hidden>
+                <p class="calc-print-section-title">Project Notes</p>
+                <p class="calc-print-notes-text" data-calc-print-notes></p>
+              </div>
+            </div>
+
+            <p class="calc-recurring-notes" data-calc-recurring hidden></p>
+
+            <div class="calc-sum-actions">
+              <button
+                type="button"
+                class="btn-fx btn-gradient"
+                data-calc-request
+                data-magnetic
+              >
+                <span>Request Final Quote</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </button>
+
+              <a
+                href="/#contact"
+                class="btn-fx btn-glass"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-calc-wa
+                data-track-location="calculator"
+                hidden
+              >
+                <span>Continue on WhatsApp</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <div class="calc-utility-row">
+                <button type="button" class="calc-util-btn" data-calc-copy>
+                  Copy Summary
+                </button>
+                <button type="button" class="calc-util-btn" data-calc-print>
+                  Save / Print PDF
+                </button>
+              </div>
+            </div>
+
+            <p class="calc-toast" data-calc-toast role="status" aria-live="polite"></p>
+
+            <p class="calc-disclaimer">{calculatorDisclaimer}</p>
+
+            <!-- Print-only footer contact block -->
+            <div class="calc-print-footer">
+              <div>
+                <strong>Next Step:</strong> Submit your requirements at
+                <span>mithos.webcrew.workers.dev/#contact</span> to receive a confirmed quotation.
+              </div>
+              <div class="calc-print-contact">
+                {siteConfig.contact.email && <span>Email: {siteConfig.contact.email} · </span>}
+                <span>{siteConfig.contact.whatsappNote}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile compact sticky estimate bar (shown only while calculator is in view) -->
+  <div class="calc-mobile-bar" data-calc-mobile-bar aria-label="Estimated cost bar">
+    <div class="calc-mobile-bar-meta">
+      <span class="calc-mobile-bar-label">Estimate</span>
+      <span class="calc-mobile-bar-val" data-calc-mobile-val>₹5,000</span>
+    </div>
+    <button type="button" class="btn-fx btn-gradient" data-calc-mobile-btn>
+      <span>Request Quote</span>
+      <span class="btn-arrow" aria-hidden="true">↗</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  import { initPriceCalculator } from '../../scripts/calculator';
+  initPriceCalculator();
+  document.addEventListener('astro:after-swap', initPriceCalculator);
+</script>

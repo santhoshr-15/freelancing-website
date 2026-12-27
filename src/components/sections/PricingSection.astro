@@ -1,405 +1,280 @@
 ---
-import { pricingPlans, pricingNote, pricingClarification, customQuoteServices } from '../../config/pricing';
+import '../../styles/pricing.css';
+import {
+  pricingCategories,
+  pricingNote,
+  pricingClarification,
+  customQuoteServices,
+  helpMeChooseOptions,
+  formatINR,
+} from '../../config/pricing';
+
+function priceParts(pkg: (typeof pricingCategories)[number]['packages'][number]) {
+  const minStr = formatINR(pkg.minimumINR);
+  const maxStr =
+    pkg.upperGuideINR !== null && pkg.upperGuideINR !== pkg.minimumINR
+      ? formatINR(pkg.upperGuideINR)
+      : null;
+  return {
+    minStr,
+    maxStr,
+    plus: pkg.openEnded ? '+' : '',
+    billing: pkg.billing === 'monthly' ? '/month' : '',
+  };
+}
 ---
 
-<section id="pricing" class="pricing-sec section-pad">
-  <div class="pricing-ambient" aria-hidden="true"></div>
+<section id="pricing" class="mp-sec section-pad mp-motion" data-pricing-root aria-labelledby="mp-heading">
+  <div class="mp-ambient" aria-hidden="true"></div>
 
-  <div class="shell pricing-inner">
-    <div class="pricing-head" data-reveal="scale">
-      <div class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>Website Pricing</span>
+  <div class="shell mp-shell">
+    <!-- Editorial Header with small synchronized tilted artwork -->
+    <header class="mp-header">
+      <div class="mp-head-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Pricing</span>
+        </div>
+        <h2 id="mp-heading" class="mp-title">
+          What do you need?<br />
+          <span class="gradient-text">Build your estimate.</span>
+        </h2>
+        <p class="mp-sub">
+          Choose a service, compare packages and request a quote in rupees.
+        </p>
       </div>
-      <h2 class="pricing-title">
-        Premium Quality.<br />
-        <span class="gradient-text">Transparent Pricing.</span>
-      </h2>
-      <p class="pricing-sub">
-        Choose a starting point that fits your business. We&apos;ll customize the
-        solution around your requirements.
-      </p>
-    </div>
 
-    <div class="pricing-grid" data-stagger-group>
-      {pricingPlans.map((plan) => (
-        <article
-          class:list={['price-card glass-card spotlight-surface', { 'is-popular': plan.highlighted }]}
-          data-tilt="5"
-          data-stagger-item
+      <div class="mp-art-slot" aria-hidden="true">
+        <img
+          src="/midnight/websites-poster.webp"
+          alt=""
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+          class="mp-art-img"
+          data-mp-art-img
+        />
+        <div class="mp-care-status" data-mp-care-status hidden>
+          <span class="mp-care-check">✓</span>
+          <span>Optional Care</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4-Category Selector (2x2 on mobile, horizontal pill bar on desktop) -->
+    <div class="mp-tabs" role="tablist" aria-label="Pricing service categories">
+      {pricingCategories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`mp-tab-${cat.id}`}
+          aria-controls={`mp-panel-${cat.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? 0 : -1}
+          class:list={['mp-tab', idx === 0 && 'is-active']}
+          data-mp-tab={cat.id}
         >
-          {plan.badge && (
-            <div class="popular-badge" aria-label={plan.badge}>
-              <span>{plan.badge}</span>
-            </div>
-          )}
-
-          <div class="price-head">
-            <h3 class="plan-name">{plan.name}</h3>
-            <p class="plan-summary">{plan.summary}</p>
-          </div>
-
-          <div class="price-amount-block">
-            <span class="price-prefix">{plan.pricePrefix}</span>
-            <p class="price-figure">
-              <span class="price-currency">{plan.currencySymbol}</span><span class="price-num" data-count-to={plan.priceAmount}>{plan.priceAmount.toLocaleString('en-IN')}</span>{plan.priceSuffix && <span class="price-suffix">{plan.priceSuffix}</span>}
-            </p>
-          </div>
-
-          <ul class="plan-features">
-            {plan.features.map((feat) => (
-              <li>
-                <span class="check-icon" aria-hidden="true">✓</span>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="price-cta-wrap">
-            <a
-              href="#contact"
-              class:list={['btn-fx price-cta', plan.highlighted ? 'btn-gradient' : 'btn-glass']}
-              data-select-service={plan.inquiryService}
-              data-magnetic
-              data-cursor="Select"
-            >
-              <span>{plan.ctaLabel}</span>
-              <span class="btn-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
+          {cat.label}
+        </button>
       ))}
     </div>
 
-    <div class="pricing-notes" data-reveal="rise">
-      <p class="pricing-main-note">{pricingNote}</p>
-      <p class="pricing-sub-note">{pricingClarification}</p>
-      <div class="custom-quote-row">
-        <span class="custom-label">Custom quotation pricing:</span>
-        <div class="custom-pills">
-          {customQuoteServices.map((svc) => (
-            <a href="#contact" class="custom-pill" data-select-service={svc}>
-              {svc}
-            </a>
-          ))}
+    <!-- All 4 panels rendered in static HTML for JS-off progressive enhancement -->
+    {pricingCategories.map((cat) => (
+      <div
+        id={`mp-panel-${cat.id}`}
+        role="tabpanel"
+        aria-labelledby={`mp-tab-${cat.id}`}
+        class="mp-panel"
+        data-mp-panel={cat.id}
+      >
+        <div class="mp-panel-head">
+          <h3 class="mp-panel-title">{cat.label}</h3>
+          <p class="mp-scope-note">{cat.scopeNote}</p>
+        </div>
+
+        <div class:list={['mp-grid', cat.packages.length === 4 && 'mp-grid-4']}>
+          {cat.packages.map((pkg) => {
+            const p = priceParts(pkg);
+            return (
+              <article
+                class:list={['mp-card', pkg.badge === 'Recommended' && 'is-recommended']}
+                data-mp-card={pkg.id}
+                data-mp-cat={cat.id}
+                data-picked="false"
+              >
+                <div class="mp-card-top">
+                  <h4 class="mp-card-name">{pkg.name}</h4>
+                  {pkg.badge && <span class="mp-badge">{pkg.badge}</span>}
+                </div>
+
+                <span class="mp-card-picked-flag" aria-hidden="true">
+                  ✓ Added to estimate
+                </span>
+
+                <p class="mp-card-desc">{pkg.positioning}</p>
+
+                <div class="mp-price-wrap">
+                  <p class="mp-price">
+                    <span class="mp-nowrap">{p.minStr}{!p.maxStr ? p.plus : ''}</span>{p.maxStr && (
+                      <>
+                        {'–'}
+                        <span class="mp-nowrap">{p.maxStr}{p.plus}</span>
+                      </>
+                    )}{p.billing && <span class="mp-price-billing"> {p.billing}</span>}
+                  </p>
+                </div>
+
+                <ul class="mp-features">
+                  {pkg.features.map((feat) => (
+                    <li>{feat}</li>
+                  ))}
+                </ul>
+
+                {pkg.qualifier && <p class="mp-qualifier">{pkg.qualifier}</p>}
+
+                <div class="mp-card-actions">
+                  <button
+                    type="button"
+                    class="mp-pick-btn"
+                    data-mp-pick={pkg.id}
+                    aria-pressed="false"
+                  >
+                    Add to estimate
+                  </button>
+                  <a
+                    href={`/?service=${encodeURIComponent(pkg.enquiryService)}#contact`}
+                    class="mp-direct-link"
+                    data-mp-direct={pkg.id}
+                  >
+                    Request this package →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <!-- Compare Features disclosure derived from the same package catalog -->
+        <details class="mp-details">
+          <summary>Compare features — {cat.label}</summary>
+          <div class="mp-details-body">
+            <div class="mp-compare-scroll">
+              <table class="mp-compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    {cat.packages.map((pkg) => (
+                      <th scope="col">{pkg.name}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {cat.comparisonRows.map((row) => (
+                    <tr>
+                      <th scope="row">{row.label}</th>
+                      {cat.packages.map((pkg) => (
+                        <td data-plan={pkg.name}>
+                          {pkg.comparison[row.key] ?? 'Confirm in quote'}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    ))}
+
+    <!-- Needs-based Help Me Choose disclosure -->
+    <div class="mp-disclosures">
+      <details class="mp-details">
+        <summary>Help me choose the right package</summary>
+        <div class="mp-details-body">
+          <div class="mp-helper-list" role="group" aria-label="Choose by business need">
+            {helpMeChooseOptions.map((opt) => (
+              <button
+                type="button"
+                class="mp-helper-btn"
+                data-mp-helper
+                data-mp-helper-cat={opt.categoryId}
+                data-mp-helper-pkg={opt.packageId}
+                data-mp-helper-reason={opt.reason}
+              >
+                {opt.need}
+              </button>
+            ))}
+          </div>
+          <p class="mp-helper-reason" data-mp-helper-reason hidden></p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Editable Estimate Summary (One-time & Monthly strictly separated) -->
+    <section class="mp-summary" aria-label="Your project estimate summary">
+      <div class="mp-sum-top" aria-live="polite">
+        <div class="mp-sum-totals">
+          <div class="mp-sum-metric">
+            <span class="mp-sum-label">One-time estimate</span>
+            <strong class="mp-sum-val" data-mp-onetime>None selected</strong>
+          </div>
+          <div class="mp-sum-metric">
+            <span class="mp-sum-label">Monthly care</span>
+            <strong class="mp-sum-val" data-mp-monthly>None selected</strong>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div class="mp-sum-chips" data-mp-chosen>
+        <p class="mp-sum-empty">
+          No packages added yet. Select one or more services above, or request a custom quote.
+        </p>
+      </div>
+
+      <p class="mp-qualifier" data-mp-open-note hidden>
+        A + means final scope can exceed the upper guide figure depending on confirmed requirements.
+      </p>
+
+      <div class="mp-custom-row">
+        <span>Quoted separately:</span>
+        {customQuoteServices.map((svc) => (
+          <a
+            href={`/?service=${encodeURIComponent(svc)}#contact`}
+            class="mp-custom-pill"
+            data-select-service={svc}
+          >
+            {svc} — Custom quote
+          </a>
+        ))}
+      </div>
+
+      <p class="mp-sum-disclaimer">
+        {pricingNote} {pricingClarification}
+      </p>
+
+      <div class="mp-sum-actions">
+        <button type="button" class="btn-fx btn-gradient" data-mp-request>
+          <span>Request a custom quote</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="btn-fx btn-glass" data-mp-copy disabled>
+          <span>Copy estimate</span>
+        </button>
+        <button type="button" class="btn-fx btn-glass" data-mp-reset disabled>
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <p class="mp-feedback" data-mp-feedback role="status" aria-live="polite"></p>
+    </section>
   </div>
 </section>
 
-<style>
-  .pricing-sec {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .pricing-ambient {
-    position: absolute;
-    left: 50%;
-    top: 40%;
-    transform: translate(-50%, -50%);
-    width: min(88vw, 900px);
-    height: 520px;
-    background: radial-gradient(
-      ellipse,
-      rgba(130, 87, 255, 0.16),
-      rgba(65, 105, 255, 0.08) 45%,
-      transparent 72%
-    );
-    pointer-events: none;
-  }
-
-  .pricing-inner {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(2.4rem, 4vw, 3.4rem);
-  }
-
-  .pricing-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    max-width: 960px;
-    margin-inline: auto;
-    gap: 0;
-  }
-
-  .pricing-head .eyebrow {
-    margin-bottom: clamp(12px, 1vw, 16px);
-  }
-
-  .pricing-title {
-    font-size: clamp(1.875rem, 1.35rem + 2.4vw, 3.85rem);
-    line-height: 1.09;
-    letter-spacing: -0.036em;
-    margin-bottom: clamp(16px, 1.4vw, 20px);
-    text-wrap: balance;
-  }
-
-  .pricing-sub {
-    font-size: var(--text-lg);
-    line-height: 1.6;
-    color: var(--text-secondary);
-    max-width: 700px;
-    margin-inline: auto;
-  }
-
-  /* Equal two-column grid with CSS Subgrid row synchronization on desktop/tablet */
-  #pricing .pricing-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(1.5rem, 2.5vw, 2rem);
-    max-width: 68rem;
-    width: 100%;
-    margin-inline: auto;
-  }
-
-  @media (min-width: 768px) {
-    #pricing .pricing-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto auto 1fr auto;
-      align-items: stretch;
-    }
-
-    #pricing .price-card {
-      grid-row: span 4;
-      display: grid;
-      grid-template-rows: subgrid;
-    }
-  }
-
-  #pricing .price-card {
-    position: relative;
-    padding: clamp(1.75rem, 2.8vw, 2.4rem);
-    padding-top: clamp(2.85rem, 3.4vw, 3.1rem); /* Equal reserved top header space for independent badge */
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    transition: transform 280ms var(--ease-out-expo), box-shadow 360ms ease;
-  }
-
-  @media (min-width: 768px) {
-    #pricing .price-card {
-      display: grid;
-    }
-  }
-
-  @media (max-width: 767px) {
-    #pricing .price-card {
-      padding-top: 2rem;
-    }
-    #pricing .price-card.is-popular {
-      padding-top: 3.15rem;
-    }
-  }
-
-  #pricing .price-card.is-popular {
-    background: radial-gradient(at 95% 4%, rgba(96, 53, 225, 0.38), transparent 54%), linear-gradient(145deg, #251e4b, #12101c);
-    border-color: rgba(186, 165, 255, 0.42);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 32px 80px -30px rgba(130, 87, 255, 0.48);
-  }
-
-  /* Independent top-right badge — never shifts heading down */
-  #pricing .popular-badge {
-    position: absolute;
-    top: 1.15rem;
-    right: 1.4rem;
-    z-index: 2;
-    padding: 0.32rem 0.85rem;
-    border-radius: var(--radius-pill);
-    background: #d5c9ff;
-    color: #200c49;
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .price-head {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding-bottom: 1.35rem;
-  }
-
-  .plan-name {
-    font-size: clamp(1.5rem, 1.15rem + 1vw, 2.15rem); /* ~30-34px desktop, single line on both cards */
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-  }
-
-  .plan-summary {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    line-height: 1.58;
-    max-width: 42ch;
-  }
-
-  #pricing .price-amount-block {
-    padding-block: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    border-bottom: 1px dashed rgba(207, 190, 255, 0.42);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.3rem;
-  }
-
-  .price-prefix {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-highlight);
-  }
-
-  .price-figure {
-    font-family: var(--font-display);
-    font-size: clamp(2.35rem, 1.85rem + 1.8vw, 3.25rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--text-primary);
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0;
-  }
-
-  .price-currency {
-    font-size: 0.78em;
-    color: var(--accent-highlight);
-    margin-right: 0.04em;
-  }
-
-  #pricing .price-num {
-    font-variant-numeric: tabular-nums;
-    display: inline-block;
-    text-align: left;
-    min-width: auto;
-  }
-
-  .price-suffix {
-    color: var(--accent-violet);
-    margin-left: 0.03em;
-  }
-
-  #pricing .plan-features {
-    list-style: none;
-    margin: 0;
-    padding: 1.35rem 0 1.6rem;
-    display: grid;
-    grid-auto-rows: minmax(1.75rem, auto);
-    align-content: start;
-    gap: 0.75rem;
-  }
-
-  .plan-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    font-size: var(--text-sm);
-    line-height: 1.45;
-    color: var(--text-primary);
-  }
-
-  .check-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 9999px;
-    background: rgba(130, 87, 255, 0.2);
-    border: 1px solid rgba(186, 165, 255, 0.38);
-    color: var(--accent-highlight);
-    font-size: 0.72rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .price-cta-wrap {
-    align-self: end;
-    width: 100%;
-  }
-
-  #pricing .price-cta {
-    width: 100%;
-    min-height: 50px;
-    padding: 0.95rem 1.4rem;
-  }
-
-  .pricing-notes {
-    max-width: 52rem;
-    margin-inline: auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 1.55rem 1.8rem;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-  }
-
-  .pricing-main-note {
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .pricing-sub-note {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    max-width: 58ch;
-  }
-
-  .custom-quote-row {
-    margin-top: 0.45rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem 1rem;
-  }
-
-  .custom-label {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-  }
-
-  .custom-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.45rem;
-  }
-
-  .custom-pill {
-    font-size: 0.78rem;
-    padding: 0.3rem 0.75rem;
-    border-radius: 9999px;
-    background: rgba(130, 87, 255, 0.12);
-    border: 1px solid rgba(186, 165, 255, 0.28);
-    color: var(--accent-highlight);
-    transition: background 220ms ease, color 220ms ease;
-  }
-
-  .custom-pill:hover {
-    background: var(--gradient-signature);
-    color: #fff;
-  }
-</style>
+<script>
+  import { initPricingSection } from '../../scripts/pricing';
+  initPricingSection();
+  document.addEventListener('astro:after-swap', initPricingSection);
+</script>

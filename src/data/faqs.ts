@@ -7,7 +7,7 @@ export const faqs: FaqEntry[] = [
   {
     question: 'How much does a website cost?',
     answer:
-      'Static websites start at ₹5,000 and dynamic websites start at ₹10,000+. The final price depends on extra features, number of pages, custom integrations, and project requirements, which are confirmed in your quotation.',
+      'Starter websites start at ₹5,000 (up to 3 responsive pages), Business websites range from ₹10,000–₹18,000 (5–7 pages), and Dynamic websites range from ₹20,000–₹40,000+. Final pricing is confirmed in writing based on your exact requirements.',
   },
   {
     question: 'What is the difference between static and dynamic websites?',
@@ -47,12 +47,12 @@ export const faqs: FaqEntry[] = [
   {
     question: 'Can you build an AI agent for my business?',
     answer:
-      'Yes. AI chatbots, voice agents, support automation, booking assistants, and lead-generation agents are available through custom quotation pricing tailored to your workflow.',
+      'Yes. Basic Automation ranges from ₹3,000–₹5,000, AI Chatbots range from ₹8,000–₹15,000, and Advanced AI Automation ranges from ₹20,000–₹50,000+. Third-party AI model API and platform usage charges apply separately.',
   },
   {
     question: 'How much does a logo or banner design cost?',
     answer:
-      'Logo design and banner design are priced via custom quotation depending on design complexity, number of creatives, formats required, and brand scope.',
+      'Logo Starter is ₹999, Professional Logo is ₹2,499, and the Brand Identity Kit ranges from ₹4,999–₹7,999. Banner design is priced via custom quotation depending on campaign sizes and formats required.',
   },
   {
     question: 'Can I request additional features later?',

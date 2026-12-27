@@ -1,0 +1,119 @@
+{
+  "name": "MITHOS | Enquiry review | offline",
+  "nodes": [
+    {
+      "id": "664751ea-4830-45ac-b2ed-000000000001",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "664751ea-4830-45ac-b2ed-000000000002",
+      "name": "Sample enquiry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        200
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{message:\"We run a salon in Chennai. Can clients book online?\"}}];"
+      }
+    },
+    {
+      "id": "664751ea-4830-45ac-b2ed-000000000003",
+      "name": "Simulated AI result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        200
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{response:JSON.stringify({service:\"Website\",draft:\"Which services and time slots should clients see?\"})}}];"
+      }
+    },
+    {
+      "id": "664751ea-4830-45ac-b2ed-000000000004",
+      "name": "Validate suggestion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        200
+      ],
+      "parameters": {
+        "jsCode": "let result;\ntry { result=JSON.parse($input.first().json.response); } catch {}\nconst valid=['Website','Branding','Automation'].includes(result?.service)\n  && typeof result.draft==='string' && result.draft.trim().length>0 && result.draft.length<=280\n  && !/[<>]/.test(result.draft);\nreturn [{json:{service:valid?result.service:'Manual triage',draft:valid?result.draft.trim():'',\n  status:'Human review required',sent:false}}];"
+      }
+    },
+    {
+      "id": "664751ea-4830-45ac-b2ed-000000000005",
+      "name": "Review draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        200
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{enquiry:$('Sample enquiry').first().json.message,...$input.first().json}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample enquiry": {
+      "main": [
+        [
+          {
+            "node": "Simulated AI result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulated AI result": {
+      "main": [
+        [
+          {
+            "node": "Validate suggestion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate suggestion": {
+      "main": [
+        [
+          {
+            "node": "Review draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

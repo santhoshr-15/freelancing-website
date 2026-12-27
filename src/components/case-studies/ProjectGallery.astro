@@ -1,0 +1,351 @@
+---
+import type { PortfolioProject } from '../../data/projects';
+
+interface Props {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props;
+---
+
+<section class="cs-gallery-sec" data-cs-gallery>
+  <div class="shell cs-gallery-inner">
+    <div class="cs-gallery-head">
+      <div>
+        <p class="cs-kicker">Visual Showcase</p>
+        <h2 class="cs-h2">Desktop, Mobile &amp; Full-Page Views</h2>
+      </div>
+
+      <div class="cs-mode-switch" role="tablist" aria-label="Switch preview view">
+        <button
+          type="button"
+          role="tab"
+          class="cs-mode-btn is-active"
+          aria-selected="true"
+          data-cs-mode="desktop"
+        >
+          Desktop
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="cs-mode-btn"
+          aria-selected="false"
+          data-cs-mode="mobile"
+        >
+          Mobile
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="cs-mode-btn"
+          aria-selected="false"
+          data-cs-mode="fullpage"
+        >
+          Full Page
+        </button>
+      </div>
+    </div>
+
+    <div class="cs-stage glass-card">
+      <div class="cs-view is-active" data-cs-panel="desktop">
+        <button
+          type="button"
+          class="cs-zoom-btn"
+          data-cs-zoom={project.desktopImage}
+          data-cs-zoom-alt={`${project.title} desktop view`}
+          aria-label="Open full-size desktop preview"
+        >
+          <img
+            src={project.desktopImage}
+            alt={`${project.title} desktop website preview`}
+            width="1440"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="cs-zoom-hint">Click to zoom ⤢</span>
+        </button>
+      </div>
+
+      <div class="cs-view cs-view-mobile" data-cs-panel="mobile" hidden>
+        <button
+          type="button"
+          class="cs-zoom-btn cs-mobile-frame"
+          data-cs-zoom={project.mobileImage}
+          data-cs-zoom-alt={`${project.title} mobile view`}
+          aria-label="Open full-size mobile preview"
+        >
+          <img
+            src={project.mobileImage}
+            alt={`${project.title} mobile website preview`}
+            width="390"
+            height="844"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="cs-zoom-hint">Click to zoom ⤢</span>
+        </button>
+      </div>
+
+      <div class="cs-view cs-view-fullpage" data-cs-panel="fullpage" hidden>
+        <div class="cs-fullpage-scroll">
+          <img
+            src={project.fullPageImage}
+            alt={`${project.title} full-page scrolling screenshot`}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="cs-fullpage-tip">Scroll inside the frame to inspect the complete page layout.</p>
+      </div>
+    </div>
+
+    <!-- Accessible Lightbox -->
+    <div class="cs-lightbox" data-cs-lightbox role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview" hidden>
+      <div class="cs-lb-backdrop" data-cs-lb-close></div>
+      <button type="button" class="cs-lb-close" data-cs-lb-close aria-label="Close enlarged view">×</button>
+      <div class="cs-lb-content">
+        <img data-cs-lb-img alt="" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-cs-gallery]');
+  if (gallery) {
+    const modeBtns = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-cs-mode]'));
+    const panels = Array.from(gallery.querySelectorAll<HTMLElement>('[data-cs-panel]'));
+    const lb = gallery.querySelector<HTMLElement>('[data-cs-lightbox]');
+    const lbImg = gallery.querySelector<HTMLImageElement>('[data-cs-lb-img]');
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.csMode || 'desktop';
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((panel) => {
+          const match = panel.dataset.csPanel === mode;
+          panel.hidden = !match;
+          panel.classList.toggle('is-active', match);
+        });
+      });
+    });
+
+    const closeLightbox = () => {
+      if (!lb) return;
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    gallery.querySelectorAll<HTMLButtonElement>('[data-cs-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!lb || !lbImg) return;
+        lbImg.src = btn.dataset.csZoom || '';
+        lbImg.alt = btn.dataset.csZoomAlt || '';
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    gallery.querySelectorAll('[data-cs-lb-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb && !lb.hidden) closeLightbox();
+    });
+  }
+</script>
+
+<style>
+  .cs-gallery-sec {
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .cs-gallery-inner {
+    max-width: 68rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .cs-gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cs-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+    margin-bottom: 0.35rem;
+  }
+
+  .cs-h2 {
+    font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .cs-mode-switch {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    gap: 0.2rem;
+  }
+
+  .cs-mode-btn {
+    padding: 0.48rem 1.05rem;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease;
+  }
+
+  .cs-mode-btn.is-active {
+    background: var(--gradient-signature);
+    color: #fff;
+  }
+
+  .cs-stage {
+    padding: clamp(1rem, 2.2vw, 1.6rem);
+    background: #0b0a14;
+  }
+
+  .cs-view[hidden] {
+    display: none;
+  }
+
+  .cs-zoom-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #070709;
+    cursor: zoom-in;
+  }
+
+  .cs-zoom-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 420ms var(--ease-out-expo);
+  }
+
+  .cs-zoom-btn:hover img {
+    transform: scale(1.015);
+  }
+
+  .cs-zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 0.35rem 0.78rem;
+    border-radius: 9999px;
+    background: rgba(7, 7, 12, 0.84);
+    border: 1px solid rgba(186, 165, 255, 0.36);
+    color: #f7f7fa;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .cs-view-mobile {
+    display: flex;
+    justify-content: center;
+  }
+
+  .cs-mobile-frame {
+    max-width: 340px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+  }
+
+  .cs-fullpage-scroll {
+    max-height: 620px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .cs-fullpage-scroll img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cs-fullpage-tip {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Lightbox */
+  .cs-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+  }
+
+  .cs-lightbox[hidden] {
+    display: none;
+  }
+
+  .cs-lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 4, 8, 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .cs-lb-content {
+    position: relative;
+    z-index: 2;
+    max-width: min(94vw, 1280px);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(186, 165, 255, 0.35);
+  }
+
+  .cs-lb-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .cs-lb-close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(16, 16, 24, 0.9);
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+</style>

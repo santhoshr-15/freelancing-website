@@ -1,0 +1,220 @@
+---
+interface Props {
+  mode: 'logo' | 'banner';
+}
+
+const { mode } = Astro.props;
+---
+
+<div class="cr-demo glass-card">
+  <div class="cr-head">
+    <span class="cr-badge">Brand System Showcase · Authorized MITHOS Assets</span>
+    <h3 class="cr-title">
+      {mode === 'logo'
+        ? 'Responsive Logo Variations & Identity Tokens'
+        : 'Offer-Focused Campaign Layout Formats'}
+    </h3>
+  </div>
+
+  {mode === 'logo' ? (
+    <div class="cr-grid">
+      <div class="cr-tile cr-dark">
+        <span class="cr-tile-label">Primary Header Wordmark (Dark Surface)</span>
+        <img src="/brand/mithos-header.svg" alt="MITHOS horizontal wordmark" width="220" height="39" />
+      </div>
+      <div class="cr-tile cr-light">
+        <span class="cr-tile-label">Icon Mark (Light Surface / Favicon)</span>
+        <img src="/brand/mithos-favicon.svg" alt="MITHOS icon symbol" width="56" height="56" />
+      </div>
+      <div class="cr-tile cr-dark">
+        <span class="cr-tile-label">Signature Colour Palette</span>
+        <div class="cr-swatches">
+          <span class="cr-sw" style="background:#070709"><i>#070709</i></span>
+          <span class="cr-sw" style="background:#4169FF"><i>#4169FF</i></span>
+          <span class="cr-sw" style="background:#8257FF"><i>#8257FF</i></span>
+          <span class="cr-sw" style="background:#BAA5FF"><i>#BAA5FF</i></span>
+        </div>
+      </div>
+      <div class="cr-tile cr-dark">
+        <span class="cr-tile-label">File Formats Delivered</span>
+        <div class="cr-formats">
+          <span>SVG (Vector)</span>
+          <span>PNG (Transparent)</span>
+          <span>Favicon Pack</span>
+          <span>Dark &amp; Light</span>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="cr-banner-grid">
+      <div class="cr-format-card cr-wide">
+        <span class="cr-format-ratio">16:9</span>
+        <strong>Website Hero Banner</strong>
+        <p>Wide headline, product frame &amp; primary CTA side by side.</p>
+      </div>
+      <div class="cr-format-card cr-square">
+        <span class="cr-format-ratio">1:1</span>
+        <strong>Instagram Feed Post</strong>
+        <p>Single clear offer with balanced margins for mobile feeds.</p>
+      </div>
+      <div class="cr-format-card cr-portrait">
+        <span class="cr-format-ratio">4:5 / 9:16</span>
+        <strong>Story &amp; Offer Poster</strong>
+        <p>Thumb-friendly hierarchy keeping dates clear of app controls.</p>
+      </div>
+    </div>
+  )}
+
+  <p class="cr-note">
+    {mode === 'logo'
+      ? 'Displayed using MITHOS’s own authorized brand assets as a real example of responsive logo engineering.'
+      : 'Illustrative format concepts showing how campaign messaging adapts across web and social placements.'}
+  </p>
+</div>
+
+<style>
+  .cr-demo {
+    padding: clamp(1.3rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background: rgba(13, 11, 24, 0.9);
+  }
+
+  .cr-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+  }
+
+  .cr-title {
+    margin-top: 0.3rem;
+    font-size: 1.2rem;
+  }
+
+  .cr-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 680px) {
+    .cr-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cr-tile {
+    padding: 1.35rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 132px;
+  }
+
+  .cr-dark {
+    background: #0a0912;
+  }
+
+  .cr-light {
+    background: #f4f3fa;
+    color: #130637;
+  }
+
+  .cr-tile-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  .cr-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .cr-sw {
+    width: 58px;
+    height: 46px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.2rem;
+  }
+
+  .cr-sw i {
+    font-style: normal;
+    font-size: 0.56rem;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 0.08rem 0.24rem;
+    border-radius: 4px;
+    color: #fff;
+  }
+
+  .cr-formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .cr-formats span {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(130, 87, 255, 0.16);
+    border: 1px solid rgba(186, 165, 255, 0.28);
+    color: var(--accent-highlight);
+  }
+
+  .cr-banner-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .cr-banner-grid {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+  }
+
+  .cr-format-card {
+    padding: 1.3rem;
+    border-radius: 14px;
+    border: 1px dashed rgba(186, 165, 255, 0.36);
+    background: linear-gradient(145deg, rgba(65, 105, 255, 0.12), rgba(130, 87, 255, 0.12));
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cr-format-ratio {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--accent-highlight);
+  }
+
+  .cr-format-card p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+  }
+
+  .cr-note {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+</style>

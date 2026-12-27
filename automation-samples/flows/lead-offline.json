@@ -1,0 +1,95 @@
+{
+  "name": "MITHOS | Booking enquiry | offline",
+  "nodes": [
+    {
+      "name": "Run demo",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000001",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "name": "Sample input",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000002",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{\"message\":\"We run a salon in Chennai. Can clients book online?\"}}];"
+      },
+      "position": [
+        260,
+        220
+      ]
+    },
+    {
+      "name": "Fixed illustration",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000003",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{\"response\":\"{\\\"service\\\":\\\"Website\\\",\\\"draft\\\":\\\"Which services and time slots should clients see?\\\"}\"}}];"
+      },
+      "position": [
+        520,
+        220
+      ]
+    },
+    {
+      "name": "Validate for review",
+      "id": "0d1923bd-8d4b-4ff6-940b-000000000004",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "let r;\ntry {r=JSON.parse($input.first().json.response)}catch{}\nconst message=$('Sample input').first().json.message;\nconst ok=['Website','Branding','Automation'].includes(r?.service) && typeof r.draft==='string' && r.draft.trim().length>0 && r.draft.length<=280 && !/[<>]/.test(r.draft);\nconst suggestion=ok?Object.fromEntries([\"service\",\"draft\"].map(k=>[k,r[k]])):null;\nreturn [{json:{message,suggestion,status:ok?'Ready for human review':'Manual triage',actionTaken:false}}];"
+      },
+      "position": [
+        780,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Run demo": {
+      "main": [
+        [
+          {
+            "node": "Sample input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample input": {
+      "main": [
+        [
+          {
+            "node": "Fixed illustration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixed illustration": {
+      "main": [
+        [
+          {
+            "node": "Validate for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

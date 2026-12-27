@@ -1,0 +1,332 @@
+---
+/**
+ * Interactive Business Automation Workflow Demonstration.
+ * Pure CSS/JS with Play, Pause & Replay controls — no real messages sent.
+ */
+const workflows = {
+  lead: {
+    label: 'Lead Management',
+    steps: [
+      { title: 'Customer submits enquiry', detail: 'Website form captures requirements' },
+      { title: 'Information validated', detail: 'Checks required fields & spam guard' },
+      { title: 'Lead is recorded', detail: 'Organized with source & service tag' },
+      { title: 'Confirmation prepared', detail: 'Instant acknowledgement drafted' },
+      { title: 'Team notified', detail: 'Alert delivered for prompt review' },
+      { title: 'Follow-up scheduled', detail: 'Reminder queued if no reply yet' },
+    ],
+  },
+  onboarding: {
+    label: 'Customer Onboarding',
+    steps: [
+      { title: 'Project confirmed', detail: 'Scope & quotation approved' },
+      { title: 'Welcome pack drafted', detail: 'Checklist & next steps prepared' },
+      { title: 'Content request sent', detail: 'Logo, photos & copy collected' },
+      { title: 'Kickoff reminder set', detail: 'Team aligned on first milestone' },
+    ],
+  },
+  invoice: {
+    label: 'Invoice Reminders',
+    steps: [
+      { title: 'Milestone completed', detail: 'Deliverable shared for review' },
+      { title: 'Invoice entry logged', detail: 'Due date tracked automatically' },
+      { title: 'Gentle reminder drafted', detail: 'Scheduled prior to due date' },
+      { title: 'Receipt confirmed', detail: 'Status updated cleanly' },
+    ],
+  },
+};
+---
+
+<div class="wf-demo glass-card" data-wf-demo data-workflows={JSON.stringify(workflows)}>
+  <div class="wf-head">
+    <div>
+      <span class="wf-badge">Sample Workflow Simulation</span>
+      <h3 class="wf-title">Interactive Automation Preview</h3>
+    </div>
+
+    <div class="wf-controls">
+      <button type="button" class="wf-ctrl-btn" data-wf-play>Play</button>
+      <button type="button" class="wf-ctrl-btn" data-wf-pause>Pause</button>
+      <button type="button" class="wf-ctrl-btn" data-wf-replay>Replay</button>
+    </div>
+  </div>
+
+  <div class="wf-tabs" role="tablist" aria-label="Choose automation example">
+    <button type="button" role="tab" class="wf-tab is-active" aria-selected="true" data-wf-key="lead">
+      Lead Management
+    </button>
+    <button type="button" role="tab" class="wf-tab" aria-selected="false" data-wf-key="onboarding">
+      Onboarding
+    </button>
+    <button type="button" role="tab" class="wf-tab" aria-selected="false" data-wf-key="invoice">
+      Invoice Reminders
+    </button>
+  </div>
+
+  <ol class="wf-pipeline" data-wf-pipeline aria-live="polite">
+    {workflows.lead.steps.map((step, idx) => (
+      <li class:list={['wf-node', idx === 0 && 'is-active']} data-wf-node>
+        <span class="wf-num">{String(idx + 1).padStart(2, '0')}</span>
+        <div class="wf-node-body">
+          <strong>{step.title}</strong>
+          <span>{step.detail}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <p class="wf-note">
+    Illustrative flow using sample data only. No real emails, messages, or invoices are sent from this preview.
+  </p>
+</div>
+
+<script>
+  interface WorkflowDef {
+    label: string;
+    steps: Array<{ title: string; detail: string }>;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-wf-demo]').forEach((root) => {
+    const raw = root.dataset.workflows;
+    if (!raw) return;
+    const workflows = JSON.parse(raw) as Record<string, WorkflowDef>;
+    const pipeline = root.querySelector<HTMLOListElement>('[data-wf-pipeline]');
+    const tabBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-wf-key]'));
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-wf-play]');
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-wf-pause]');
+    const replayBtn = root.querySelector<HTMLButtonElement>('[data-wf-replay]');
+
+    let activeKey = 'lead';
+    let currentIndex = 0;
+    let timer: number | null = null;
+
+    const getNodes = () => Array.from(root.querySelectorAll<HTMLElement>('[data-wf-node]'));
+
+    const highlight = (idx: number) => {
+      const nodes = getNodes();
+      nodes.forEach((n, i) => {
+        n.classList.toggle('is-active', i === idx);
+        n.classList.toggle('is-done', i < idx);
+      });
+    };
+
+    const stopTimer = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      timer = window.setInterval(() => {
+        const nodes = getNodes();
+        if (!nodes.length) return;
+        currentIndex = (currentIndex + 1) % nodes.length;
+        highlight(currentIndex);
+      }, 1150);
+    };
+
+    const renderWorkflow = (key: string) => {
+      const def = workflows[key];
+      if (!def || !pipeline) return;
+      activeKey = key;
+      currentIndex = 0;
+      pipeline.innerHTML = '';
+      def.steps.forEach((step, idx) => {
+        const li = document.createElement('li');
+        li.className = `wf-node${idx === 0 ? ' is-active' : ''}`;
+        li.dataset.wfNode = '1';
+
+        const num = document.createElement('span');
+        num.className = 'wf-num';
+        num.textContent = String(idx + 1).padStart(2, '0');
+
+        const body = document.createElement('div');
+        body.className = 'wf-node-body';
+        const strong = document.createElement('strong');
+        strong.textContent = step.title;
+        const span = document.createElement('span');
+        span.textContent = step.detail;
+        body.append(strong, span);
+
+        li.append(num, body);
+        pipeline.appendChild(li);
+      });
+      tabBtns.forEach((b) => {
+        const active = b.dataset.wfKey === key;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopTimer();
+        renderWorkflow(btn.dataset.wfKey || 'lead');
+      });
+    });
+
+    playBtn?.addEventListener('click', startTimer);
+    pauseBtn?.addEventListener('click', stopTimer);
+    replayBtn?.addEventListener('click', () => {
+      currentIndex = 0;
+      highlight(0);
+      startTimer();
+    });
+
+    // Expose activeKey check to keep TS clean
+    void activeKey;
+  });
+</script>
+
+<style>
+  .wf-demo {
+    padding: clamp(1.3rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    background: rgba(13, 11, 24, 0.9);
+    border-color: rgba(186, 165, 255, 0.28);
+  }
+
+  .wf-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+
+  .wf-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-highlight);
+    margin-bottom: 0.3rem;
+  }
+
+  .wf-title {
+    font-size: 1.2rem;
+  }
+
+  .wf-controls {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+
+  .wf-ctrl-btn {
+    padding: 0.42rem 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wf-ctrl-btn:hover {
+    border-color: rgba(186, 165, 255, 0.65);
+    background: rgba(130, 87, 255, 0.22);
+  }
+
+  .wf-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .wf-tab {
+    padding: 0.42rem 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wf-tab.is-active {
+    background: var(--gradient-signature);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .wf-pipeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 720px) {
+    .wf-pipeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wf-pipeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .wf-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 260ms ease, background 260ms ease, transform 260ms ease;
+  }
+
+  .wf-node.is-done {
+    border-color: rgba(54, 211, 153, 0.35);
+    background: rgba(54, 211, 153, 0.06);
+  }
+
+  .wf-node.is-active {
+    border-color: rgba(186, 165, 255, 0.85);
+    background: linear-gradient(135deg, rgba(65, 105, 255, 0.2), rgba(130, 87, 255, 0.22));
+    transform: translateY(-2px);
+  }
+
+  .wf-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-highlight);
+    padding: 0.2rem 0.45rem;
+    border-radius: 6px;
+    background: rgba(130, 87, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  .wf-node-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.84rem;
+  }
+
+  .wf-node-body strong {
+    color: var(--text-primary);
+  }
+
+  .wf-node-body span {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+  }
+
+  .wf-note {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+</style>

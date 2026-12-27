@@ -8,6 +8,33 @@ import {
   bannerGalleryItems,
 } from '../../data/projects';
 
+const automationSamples = [
+  {
+    id: 'lead',
+    title: 'Booking enquiries',
+    label: 'Sales',
+    copy: 'Turn a salon’s website enquiry into a useful follow-up question.',
+    steps:
+      'A Chennai salon asks about online booking. The model suggests Website. After checking the service and draft format, the team reviews “Which services and time slots should clients see?” Nothing is sent.',
+  },
+  {
+    id: 'support',
+    title: 'Support ticket routing',
+    label: 'Support',
+    copy: 'Suggest the right team for a customer who reports a duplicate charge.',
+    steps:
+      'Order 204 appears to have been charged twice. The model suggests Billing. The workflow checks the queue against an approved list and leaves the ticket for a person to review. No refund is issued.',
+  },
+  {
+    id: 'invoice',
+    title: 'Invoice checks',
+    label: 'Operations',
+    copy: 'Extract an invoice number and check the total before entering a bill.',
+    steps:
+      'The model reads sample invoice text. The workflow checks INV-042 against the source and verifies ₹2,000 + ₹360 = ₹2,360. Mismatches need manual review. No payment is made.',
+  },
+];
+
 const allProjects = getPublishedProjects();
 const clientProjects = allProjects.filter((p) => p.category === 'client');
 const conceptProjects = allProjects.filter((p) => p.category === 'concepts');
@@ -16,7 +43,8 @@ const banners = bannerGalleryItems.filter((item) => item.published && item.src);
 
 // Dynamic category counts calculated directly from actual data
 const categoryCounts: Record<string, number> = {
-  all: clientProjects.length + conceptProjects.length + logos.length + banners.length,
+  all: clientProjects.length + conceptProjects.length + logos.length + banners.length + automationSamples.length,
+  automation: automationSamples.length,
   client: clientProjects.length,
   concepts: conceptProjects.length,
   logos: logos.length,
@@ -34,7 +62,7 @@ for (const c of conceptProjects) {
 }
 
 // Hide unfinished creative collection tabs when no real assets exist
-const visibleCategories = portfolioCategories.filter((cat) => {
+const visibleCategories = [...portfolioCategories, { id: 'automation', label: 'AI Automation' }].filter((cat) => {
   if (cat.id === 'logos') return logos.length > 0;
   if (cat.id === 'banners') return banners.length > 0;
   return true;
@@ -49,7 +77,7 @@ const portfolioPayload = JSON.stringify({
 
 <BaseLayout
   title="Web Design Portfolio | Client Websites & Samples | MITHOS"
-  description="Explore completed client websites and industry-specific website concepts built for healthcare, wedding halls, cafés, fashion brands, and construction businesses."
+  description="Explore MITHOS client websites, website concepts and n8n automation demos for enquiries, support and invoice checks."
 >
   <section class="work-hero">
     <div class="shell work-hero-inner">
@@ -61,8 +89,7 @@ const portfolioPayload = JSON.stringify({
         Ideas We&apos;ve <span class="gradient-text">Brought to Life.</span>
       </h1>
       <p class="work-sub">
-        Browse completed live client websites and sample website concepts tailored for different
-        industries and business needs.
+        Explore client websites, design concepts and sample AI workflows built with n8n.
       </p>
 
       <!-- Primary Category Filter Tabs (with dynamic counts) -->
@@ -168,19 +195,27 @@ const portfolioPayload = JSON.stringify({
               <h3 class="wk-title">{project.title}</h3>
               <p class="wk-desc">{project.description}</p>
               <div class="wk-actions">
+                <a
+                  href={`/work/${project.slug}/`}
+                  class="wk-action wk-action-primary"
+                >
+                  <span>View Case Study</span>
+                  <span class="wk-arrow" aria-hidden="true">→</span>
+                </a>
                 <button
                   type="button"
-                  class="wk-action wk-action-primary"
+                  class="wk-action wk-action-ext"
                   data-open-project={project.slug}
                 >
                   <span>View Project</span>
-                  <span class="wk-arrow" aria-hidden="true">→</span>
                 </button>
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="wk-action wk-action-ext"
+                  data-track-live="true"
+                  data-project-id={project.slug}
                 >
                   <span>Visit Live Website</span>
                   <span class="wk-arrow" aria-hidden="true">↗</span>
@@ -272,6 +307,41 @@ const portfolioPayload = JSON.stringify({
                   <span class="wk-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="work-band" id="ai-automation" data-section-group="automation" aria-labelledby="automation-heading">
+    <div class="shell">
+      <div class="wb-head">
+        <div>
+          <p class="wb-kicker">SAMPLE SHOWCASE</p>
+          <h2 class="wb-title" id="automation-heading">AI Automation <span class="wb-count">{automationSamples.length}</span></h2>
+        </div>
+        <p class="wb-note">Three ways to use n8n and Ollama. These short animations use fictional data and show where a person reviews the result.</p>
+      </div>
+      <div class="work-grid work-grid-concepts">
+        {automationSamples.map((item) => (
+          <article class="wk-card flow-card">
+            <div class="wk-browser-bar" aria-hidden="true">
+              <span class="wk-dots"><i></i><i></i><i></i></span>
+              <span>n8n / {item.label}</span>
+            </div>
+            <video controls playsinline muted preload="none" width="1280" height="720"
+              poster={`/workflows/${item.id}.webp`} src={`/workflows/${item.id}.mp4`}
+              aria-label={`${item.title} — 14 second silent sample`} aria-describedby={`steps-${item.id}`}></video>
+            <div class="flow-body">
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+              <details>
+                <summary>How it works</summary>
+                <p id={`steps-${item.id}`}>{item.steps}</p>
+              </details>
+              <a href={`/?service=AI+Agent+Development&type=automation&project=${encodeURIComponent(item.title)}#contact`}
+                aria-label={`Request a similar workflow for ${item.title}`}>Request a similar workflow ↗</a>
             </div>
           </article>
         ))}
@@ -422,13 +492,18 @@ const portfolioPayload = JSON.stringify({
 
   const clientGroup = document.querySelector<HTMLElement>('[data-section-group="client"]');
   const conceptsGroup = document.querySelector<HTMLElement>('[data-section-group="concepts"]');
+  const automationGroup = document.querySelector<HTMLElement>('[data-section-group="automation"]');
+  const demos = Array.from(document.querySelectorAll<HTMLVideoElement>('#ai-automation video'));
+  demos.forEach(video => video.addEventListener('play', () => {
+    demos.forEach(other => { if (other !== video) other.pause(); });
+  }));
   const logosGroup = document.querySelector<HTMLElement>('[data-section-group="logos"]');
   const bannersGroup = document.querySelector<HTMLElement>('[data-section-group="banners"]');
 
   const conceptCards = Array.from(document.querySelectorAll<HTMLElement>('[data-category="concepts"]'));
   const conceptCountBadge = document.querySelector<HTMLElement>('[data-visible-concept-count]');
 
-  const validCats = new Set(['all', 'client', 'concepts', 'logos', 'banners']);
+  const validCats = new Set(['all', 'client', 'concepts', 'logos', 'banners', 'automation']);
   let activeCategory = 'all';
   let activeIndustry = 'all';
 
@@ -455,6 +530,10 @@ const portfolioPayload = JSON.stringify({
 
     if (clientGroup) clientGroup.hidden = !(activeCategory === 'all' || activeCategory === 'client');
     if (conceptsGroup) conceptsGroup.hidden = !(activeCategory === 'all' || activeCategory === 'concepts');
+    if (automationGroup) {
+      automationGroup.hidden = !['all', 'automation'].includes(activeCategory);
+      if (automationGroup.hidden) demos.forEach(video => video.pause());
+    }
     if (logosGroup) logosGroup.hidden = !(activeCategory === 'all' || activeCategory === 'logos');
     if (bannersGroup) bannersGroup.hidden = !(activeCategory === 'all' || activeCategory === 'banners');
 
@@ -1446,4 +1525,14 @@ const portfolioPayload = JSON.stringify({
   @media (min-width: 1024px) { .banner-masonry { columns: 3; } }
   .bn-card { break-inside: avoid; margin-bottom: 1.2rem; border-radius: 18px; overflow: hidden; }
   .bn-card img { width: 100%; height: auto; display: block; }
+
+  #ai-automation {scroll-margin-top: 110px}
+  .flow-card {min-width:0}
+  .flow-card video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090719}
+  .flow-body {padding:1.3rem;display:flex;flex-direction:column;flex:1;gap:.85rem}
+  .flow-body h3 {font-size:1.3rem;letter-spacing:-.035em;color:#fff;margin:0}
+  .flow-body p {margin:0;color:#d0cde2;line-height:1.65}
+  .flow-body summary {cursor:pointer;color:#e9e5ff;padding:.55rem 0}
+  .flow-body a {color:#c3b1ff;font-weight:650;margin-top:auto;padding:.5rem 0;text-underline-offset:.25em}
+  .flow-card :is(video,a,summary):focus-visible {outline:2px solid #c3b1ff;outline-offset:-2px}
 </style>

@@ -1,0 +1,131 @@
+---
+import '../../styles/testimonials.css';
+import { getApprovedTestimonials } from '../../data/testimonials';
+
+const items = getApprovedTestimonials();
+const hasMultiple = items.length > 1;
+---
+
+{items.length > 0 && (
+  <section id="testimonials" class="tm-sec section-pad" aria-labelledby="tm-heading" data-testimonials>
+    <div class="tm-ambient" aria-hidden="true"></div>
+
+    <div class="shell tm-shell">
+      <header class="tm-head" data-reveal="scale">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Client Experiences</span>
+        </div>
+        <h2 id="tm-heading" class="tm-title">
+          Real People.<br />
+          <span class="gradient-text">Real Experiences.</span>
+        </h2>
+      </header>
+
+      <div class="tm-viewport" aria-roledescription={hasMultiple ? 'carousel' : undefined}>
+        <div class="tm-track" data-tm-track>
+          {items.map((item) => (
+            <article class="tm-card glass-card" data-tm-slide>
+              <div class="tm-top-row">
+                <span class="tm-service-pill">{item.service}</span>
+                {typeof item.rating === 'number' && (
+                  <div class="tm-stars" aria-label={`Rated ${item.rating} out of 5`}>
+                    {Array.from({ length: item.rating }).map(() => (
+                      <span aria-hidden="true">★</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <blockquote class="tm-quote">&ldquo;{item.testimonial}&rdquo;</blockquote>
+
+              <div class="tm-footer">
+                <div class="tm-author">
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.customerName}
+                      class="tm-avatar"
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="tm-avatar-fallback" aria-hidden="true">
+                      {item.customerName.charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <div>
+                    <p class="tm-name">{item.customerName}</p>
+                    <p class="tm-biz">
+                      {item.designation ? `${item.designation}, ` : ''}
+                      {item.businessName}
+                    </p>
+                  </div>
+                </div>
+
+                {item.projectSlug && (
+                  <a href={`/work/${item.projectSlug}/`} class="tm-case-link">
+                    View Case Study →
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {hasMultiple && (
+        <div class="tm-controls">
+          <button type="button" class="tm-nav-btn" data-tm-prev aria-label="Previous testimonial">
+            ←
+          </button>
+          <div class="tm-dots" role="tablist" aria-label="Choose testimonial">
+            {items.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['tm-dot', idx === 0 && 'is-active']}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-label={`Show testimonial from ${item.customerName}`}
+                data-tm-dot={idx}
+              />
+            ))}
+          </div>
+          <button type="button" class="tm-nav-btn" data-tm-next aria-label="Next testimonial">
+            →
+          </button>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{hasMultiple && (
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-testimonials]');
+    if (root) {
+      const track = root.querySelector<HTMLElement>('[data-tm-track]');
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-tm-slide]'));
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tm-dot]'));
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-tm-prev]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-tm-next]');
+      let index = 0;
+
+      const update = (next: number) => {
+        index = (next + slides.length) % slides.length;
+        if (track) track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+        dots.forEach((dot, idx) => {
+          const active = idx === index;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+      };
+
+      prevBtn?.addEventListener('click', () => update(index - 1));
+      nextBtn?.addEventListener('click', () => update(index + 1));
+      dots.forEach((dot, idx) => dot.addEventListener('click', () => update(idx)));
+    }
+  </script>
+)}

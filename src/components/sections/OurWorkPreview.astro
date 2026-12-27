@@ -75,15 +75,20 @@ const showCreativeCollections = hasPublishedLogos || hasPublishedBanners;
               </div>
 
               <div class="ow-actions">
-                <a href={`/work?project=${project.slug}`} class="ow-action ow-action-primary">
-                  <span>View Project</span>
+                <a href={`/work/${project.slug}/`} class="ow-action ow-action-primary">
+                  <span>View Case Study</span>
                   <span class="ow-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href={`/work?project=${project.slug}`} class="ow-action ow-action-ext">
+                  <span>View Project</span>
                 </a>
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="ow-action ow-action-ext"
+                  data-track-live="true"
+                  data-project-id={project.slug}
                 >
                   <span>Visit Live Website</span>
                   <span class="ow-arrow" aria-hidden="true">↗</span>

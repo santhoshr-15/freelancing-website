@@ -1,8 +1,7 @@
 ---
 import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from '../../config/site';
 import BrandLogo from '../ui/BrandLogo.astro';
-import { serviceCards } from "../../data/services";
-import { guides } from "../../data/serviceGuides";
+import { servicePages } from "../../data/serviceGuides";
 
 const year = new Date().getFullYear();
 const waUrl = buildWhatsAppUrl(`Hi ${siteConfig.brandName}, I would like to discuss a project.`);
@@ -71,7 +70,7 @@ const mailUrl = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
       <div class="footer-col">
         <p class="footer-col-head">Services</p>
         <ul class="footer-list">
-          {serviceCards.map(card => <li><a href={`/services/${guides[card.id].slug}/`}>{card.title}</a></li>)}
+          {servicePages.map(svc => <li><a href={`/services/${svc.slug}/`}>{svc.shortTitle}</a></li>)}
         </ul>
       </div>
 
@@ -79,9 +78,10 @@ const mailUrl = buildMailtoUrl(`Project Enquiry — ${siteConfig.brandName}`);
         <p class="footer-col-head">Explore</p>
         <ul class="footer-list">
           <li><a href="/#home">Home</a></li>
+          <li><a href="/work/">Our Work &amp; Case Studies</a></li>
           <li><a href="/#solutions">Website Solutions</a></li>
           <li><a href="/#process">How We Work</a></li>
-          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#pricing">Pricing &amp; Estimator</a></li>
           <li><a href="/#faq">FAQ</a></li>
         </ul>
       </div>
