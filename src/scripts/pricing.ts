@@ -53,8 +53,6 @@ export function initPricingSection(): void {
 
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mp-tab]'));
   const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-mp-panel]'));
-  const artImg = root.querySelector<HTMLImageElement>('[data-mp-art-img]');
-  const careStatus = root.querySelector<HTMLElement>('[data-mp-care-status]');
   const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-mp-card]'));
   const pickBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mp-pick]'));
   const directLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-mp-direct]'));
@@ -106,17 +104,6 @@ export function initPricingSection(): void {
         panel.classList.add('mp-in');
       }
     });
-
-    if (artImg && careStatus) {
-      if (cat.artwork) {
-        artImg.src = cat.artwork;
-        artImg.hidden = false;
-        careStatus.hidden = true;
-      } else {
-        artImg.hidden = true;
-        careStatus.hidden = false;
-      }
-    }
 
     if (!viewedCategories.has(id)) {
       viewedCategories.add(id);
