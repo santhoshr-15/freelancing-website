@@ -74,9 +74,21 @@
     const onEnded = () => {
       completed = true;
       video.pause();
-      // Ensure the final frame remains displayed permanently until page refresh
+      // Ensure the final frame remains displayed permanently until hover replay or refresh
       if (Number.isFinite(video.duration) && video.duration > 0) {
         video.currentTime = video.duration;
+      }
+    };
+
+    const onPointerEnter = () => {
+      if (!completed || document.hidden) return;
+      completed = false;
+      video.currentTime = 0;
+      const promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {
+          // Browser autoplay policy blocked replay; fail silently
+        });
       }
     };
 
@@ -102,7 +114,12 @@
       { threshold: [0, 0.5, 1] }
     );
 
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     video.addEventListener('ended', onEnded);
+    if (supportsHover) {
+      wrap.addEventListener('pointerenter', onPointerEnter);
+    }
     document.addEventListener('visibilitychange', onVisibilityChange);
     observer.observe(wrap);
 
@@ -111,6 +128,9 @@
       () => {
         observer.disconnect();
         video.removeEventListener('ended', onEnded);
+        if (supportsHover) {
+          wrap.removeEventListener('pointerenter', onPointerEnter);
+        }
         document.removeEventListener('visibilitychange', onVisibilityChange);
         delete wrap.dataset.adReady;
       },
